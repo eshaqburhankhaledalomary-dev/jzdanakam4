@@ -645,7 +645,7 @@
             </div>
 
             <button type="button" class="auth-skip-btn" onclick="skipAuthLogin()">نەخێر خۆم داخیل ناکەم</button>
-            <div class="auth-hint">کۆدی پشتڕاستکردنەوە لە ناو بەرنامەدا دروست دەبێت و لە مینیوی ☰ دەتوانیت هەژمار بگۆڕیت یان بیسڕیتەوە.</div>
+            <div class="auth-hint">نۆتیفیکەیشنی دەرەکی بۆ ئەرک و زیکرەکان بەبێ هیچ بەرنامەیەکی دەرەکی کار دەکات.</div>
         </div>
     </div>
 
@@ -991,9 +991,7 @@
     </div>
 
     <script>
-        const KEY = 'jzdanakam_v2026_otp_full_v1';
-        const NTFY_SERVER = 'https://ntfy.sh';
-        const NTFY_TOPICS = ['Jzdanakam_public_2026'];
+        const KEY = 'jzdanakam_v2026_zikr_ext_v1';
         const ZIKRS = [
             'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ',
             'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
@@ -1056,7 +1054,7 @@
             document.getElementById('otpDisplayHint').textContent = `کۆدی پشتڕاستکردنەوە: ${pendingOtpCode}`;
             document.getElementById('otpCodeInput').value = '';
             document.getElementById('otpVerifyBox').style.display = 'block';
-            sendExternalNotification('کۆدی پشتڕاستکردنەوەی Jzdanakam', `کۆد: ${pendingOtpCode} بۆ ${cleaned}`, 1);
+            sendNativeNotification('کۆدی پشتڕاستکردنەوەی Jzdanakam', `کۆد: ${pendingOtpCode} بۆ ${cleaned}`, 1);
         }
 
         function verifyOtpAndLogin() {
@@ -1073,12 +1071,14 @@
             pendingAuthValue = '';
             save();
             syncAuthGate();
+            syncZikrExternalSchedules();
         }
 
         function skipAuthLogin() {
             state.auth = { decided: true, mode: 'guest', value: '', verified: false };
             save();
             syncAuthGate();
+            syncZikrExternalSchedules();
         }
 
         function logoutAccount() {
@@ -1204,11 +1204,11 @@
             try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
         }
 
-        async function scheduleSystemLocalNotif(title, body, delaySec = 1) {
+        async function scheduleNativeLocalNotif(title, body, delaySec = 1, customId = null) {
             const capNotif = getCapLocalNotif();
             if (!capNotif || typeof capNotif.schedule !== 'function') return;
             try {
-                const notifId = Math.floor(100000 + Math.random() * 899999);
+                const notifId = customId || Math.floor(100000 + Math.random() * 899999);
                 await capNotif.schedule({
                     notifications: [{
                         id: notifId,
@@ -1220,23 +1220,24 @@
             } catch (e) {}
         }
 
-        function sendExternalNotification(title, body, delaySec = 1) {
+        function sendNativeNotification(title, body, delaySec = 1, customId = null) {
             playPleasantAlarmMelody();
             triggerHaptic([50, 35, 50]);
-            scheduleSystemLocalNotif(title, body, delaySec);
+            scheduleNativeLocalNotif(title, body, delaySec, customId);
+        }
 
-            const cleanMsg = String(body || '').trim();
-            if (cleanMsg) {
-                Promise.allSettled(
-                    NTFY_TOPICS.map(topic =>
-                        fetch(`${NTFY_SERVER}/${encodeURIComponent(topic)}`, {
-                            method: 'POST',
-                            headers: { 'Title': 'Jzdanakam', 'Priority': 'high' },
-                            body: `${title}: ${cleanMsg}`
-                        })
-                    )
-                ).catch(() => {});
-            }
+        async function syncZikrExternalSchedules() {
+            const capNotif = getCapLocalNotif();
+            if (!capNotif || typeof capNotif.schedule !== 'function') return;
+            try {
+                const batch = ZIKRS.map((zikrLine, idx) => ({
+                    id: 710001 + idx,
+                    title: 'زیکر - Jzdanakam',
+                    body: zikrLine,
+                    schedule: { at: new Date(Date.now() + (idx + 1) * 5 * 60 * 1000) }
+                }));
+                await capNotif.schedule({ notifications: batch });
+            } catch (e) {}
         }
 
         async function requestNotifPerm() {
@@ -1244,7 +1245,8 @@
             if (capNotif && typeof capNotif.requestPermissions === 'function') {
                 await capNotif.requestPermissions().catch(() => {});
             }
-            sendExternalNotification('نۆتیفیکەیشنی دەرەکی چالاک کرا', 'ئاگاداریی ئەرک و زیکرەکان بە دەنگی ئەلەرم چالاکن ✓', 1);
+            await syncZikrExternalSchedules();
+            sendNativeNotification('زیکر و نۆتیفیکەیشنی دەرەکی', ZIKRS[zikrIdx % ZIKRS.length], 1, 709999);
         }
 
         function openMenuDrawer() {
@@ -1271,17 +1273,20 @@
 
         function nextZikr() {
             zikrIdx = (zikrIdx + 1) % ZIKRS.length;
-            document.getElementById('zikrText').textContent = ZIKRS[zikrIdx];
+            const currentZikr = ZIKRS[zikrIdx];
+            document.getElementById('zikrText').textContent = currentZikr;
             playSmoothTasbihTone(false);
             triggerHaptic(18);
+            scheduleNativeLocalNotif('زیکر - Jzdanakam', currentZikr, 1, 709998);
         }
 
-        function sendPeriodicZikrExternal() {
+        function sendPeriodicZikrNative() {
             const z = ZIKRS[zikrIdx % ZIKRS.length];
             zikrIdx = (zikrIdx + 1) % ZIKRS.length;
             const zikrEl = document.getElementById('zikrText');
             if (zikrEl) zikrEl.textContent = z;
-            sendExternalNotification('زیکری ٥ خولەک - Jzdanakam', z, 1);
+            sendNativeNotification('زیکری ٥ خولەک - Jzdanakam', z, 1, 709997);
+            syncZikrExternalSchedules();
         }
 
         function applyTasbihPos() {
@@ -1571,7 +1576,8 @@
 
             const targetMs = new Date(`${date}T${time}:00`).getTime();
             const diffSec = Math.max(1, Math.floor((targetMs - Date.now()) / 1000));
-            sendExternalNotification('ئەرک - ' + title, `${date} لە کات ${time}`, diffSec);
+            sendNativeNotification('ئەرک - ' + title, `${date} لە کات ${time}`, diffSec);
+            syncZikrExternalSchedules();
         }
 
         function toggleTask(id) {
@@ -1581,7 +1587,7 @@
 
         function triggerTaskLockNow(id) {
             const t = state.tasks.find(x => x.id === id);
-            if (t) sendExternalNotification(t.title, `بەروار: ${t.date} • کات: ${t.time}`, 1);
+            if (t) sendNativeNotification(t.title, `بەروار: ${t.date} • کات: ${t.time}`, 1);
         }
 
         function delTask(id) {
@@ -1623,7 +1629,7 @@
                             return item;
                         });
                         save();
-                        sendExternalNotification('بۆرسەی جیهانی', 'نرخی دراوە جیهانییەکان نوێ کرانەوە ✓', 1);
+                        sendNativeNotification('بۆرسەی جیهانی', 'نرخی دراوە جیهانییەکان نوێ کرانەوە ✓', 1);
                     }
                 }
             } catch (e) {}
@@ -1813,7 +1819,7 @@
 
                 save();
                 closeRestoreModal();
-                sendExternalNotification('هێنانەوەی باکئەپ', `خەرجی/داهات: ${restoredCash.length} • قەرز: ${restoredDebts.length} ✓`, 1);
+                sendNativeNotification('هێنانەوەی باکئەپ', `خەرجی/داهات: ${restoredCash.length} • قەرز: ${restoredDebts.length} ✓`, 1);
             } catch (err) {
                 alert('دەق یان فایلی باکئەپەکە دروست نییە.');
             }
@@ -2023,8 +2029,9 @@
         load();
         initMemoryGame();
         init2048Game();
+        syncZikrExternalSchedules();
         setInterval(() => syncDailyDate(false), 60000);
-        setInterval(sendPeriodicZikrExternal, 5 * 60 * 1000);
+        setInterval(sendPeriodicZikrNative, 5 * 60 * 1000);
         setInterval(() => {
             const now = new Date();
             const curDate = getLocalISO(now);
@@ -2033,7 +2040,7 @@
                 if (!t.done && !t.notified && t.date === curDate && t.time && t.time <= curTime) {
                     t.notified = true;
                     save();
-                    sendExternalNotification(t.title, `کاتی ئەرکەکەت هاتووە (${t.time})`, 1);
+                    sendNativeNotification(t.title, `کاتی ئەرکەکەت هاتووە (${t.time})`, 1);
                     break;
                 }
             }

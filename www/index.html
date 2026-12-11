@@ -22,21 +22,21 @@
             --success: #10b981;
             --success-bg: #d1fae5;
             --bg-body: linear-gradient(135deg, #fdf4ff 0%, #eff6ff 35%, #ecfdf5 70%, #fffbeb 100%);
-            --card-bg: rgba(255, 255, 255, 0.92);
+            --card-bg: rgba(255, 255, 255, 0.94);
             --input-bg: #f8fafc;
             --text-main: #0f172a;
             --text-muted: #64748b;
-            --border: rgba(203, 213, 225, 0.7);
+            --border: rgba(203, 213, 225, 0.75);
             --shadow: 0 12px 28px -6px rgba(124, 58, 237, 0.12);
         }
 
         body.dark {
             --bg-body: radial-gradient(circle at top left, #2e1065 0%, #1e1b4b 30%, #090d16 65%, #022c22 100%);
-            --card-bg: rgba(30, 41, 59, 0.88);
-            --input-bg: rgba(15, 23, 42, 0.88);
+            --card-bg: rgba(30, 41, 59, 0.9);
+            --input-bg: rgba(15, 23, 42, 0.9);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --border: rgba(99, 102, 241, 0.3);
+            --border: rgba(99, 102, 241, 0.32);
             --danger-bg: rgba(244, 63, 94, 0.2);
             --success-bg: rgba(16, 185, 129, 0.2);
             --blue-bg: rgba(14, 165, 233, 0.2);
@@ -58,16 +58,14 @@
             color: var(--text-main);
             font-size: 14px;
             line-height: 1.45;
-            padding-bottom: 42px;
-            user-select: none;
-            -webkit-user-select: none;
+            padding-bottom: 52px;
             min-height: 100vh;
             overscroll-behavior-y: contain;
         }
 
         #floatingTasbih {
             position: fixed;
-            bottom: 24px;
+            bottom: calc(22px + env(safe-area-inset-bottom));
             left: 14px;
             width: 64px;
             height: 64px;
@@ -85,8 +83,8 @@
             touch-action: none;
         }
 
-        .ft-count { font-size: 16px; font-weight: 900; line-height: 1.05; pointer-events: none; }
-        .ft-lbl { font-size: 9px; font-weight: 800; margin-top: 1px; pointer-events: none; }
+        .ft-count { font-size: 16px; font-weight: 900; line-height: 1.05; pointer-events: none; direction: ltr; }
+        .ft-lbl { font-size: 9px; font-weight: 800; margin-top: 2px; pointer-events: none; }
 
         .ft-reset {
             position: absolute;
@@ -98,7 +96,7 @@
             background: #0f172a;
             color: #fbbf24;
             border: 1.5px solid #fbbf24;
-            font-size: 10.5px;
+            font-size: 11px;
             font-weight: 900;
             display: flex;
             align-items: center;
@@ -117,12 +115,12 @@
         }
 
         .menu-panel {
-            width: 270px;
-            max-width: 82vw;
+            width: 286px;
+            max-width: 85vw;
             height: 100%;
             background: var(--card-bg);
             color: var(--text-main);
-            padding: max(48px, calc(env(safe-area-inset-top) + 16px)) 14px 20px 14px;
+            padding: max(44px, calc(env(safe-area-inset-top) + 14px)) 14px 24px 14px;
             box-shadow: 12px 0 32px rgba(0,0,0,0.35);
             border-left: 1px solid var(--border);
             overflow-y: auto;
@@ -157,7 +155,7 @@
         }
 
         #appAlertToast {
-            top: max(58px, calc(env(safe-area-inset-top) + 10px));
+            top: max(54px, calc(env(safe-area-inset-top) + 10px));
             left: 14px;
             right: 14px;
             max-width: 560px;
@@ -214,14 +212,12 @@
             font-size: 12px;
             direction: ltr;
             outline: none;
-            user-select: text;
-            -webkit-user-select: text;
             resize: vertical;
         }
 
         .hero-header {
             background: linear-gradient(135deg, #4c1d95 0%, #2563eb 38%, #0d9488 75%, #059669 100%);
-            padding: max(58px, calc(env(safe-area-inset-top) + 12px)) 14px 16px 14px;
+            padding: max(48px, calc(env(safe-area-inset-top) + 12px)) 14px 16px 14px;
             border-bottom-left-radius: 28px;
             border-bottom-right-radius: 28px;
             color: white;
@@ -238,18 +234,32 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
             font-size: 16px;
             font-weight: 900;
         }
 
-        .brand-icon-img {
+        .brand-badge {
             width: 34px;
             height: 34px;
             border-radius: 10px;
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
+            background: rgba(15, 23, 42, 0.45);
+            color: #fde047;
+            font-size: 15px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .brand-badge img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            border: 1.5px solid rgba(255, 255, 255, 0.7);
-            background: #0f172a;
+            display: block;
         }
 
         .header-actions { display: flex; align-items: center; gap: 6px; }
@@ -297,7 +307,6 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
-            margin-bottom: 10px;
         }
 
         .wallet-box {
@@ -309,58 +318,6 @@
 
         .wallet-label { font-size: 11px; font-weight: 700; margin-bottom: 3px; }
         .wallet-value { font-size: 16px; font-weight: 900; direction: ltr; text-align: right; }
-
-        .market-stack { display: flex; flex-direction: column; gap: 7px; }
-        .market-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-
-        .gold-banner, .gas-banner, .fx-banner {
-            background: rgba(15, 23, 42, 0.48);
-            border: 1px solid rgba(251, 191, 36, 0.5);
-            border-radius: 14px;
-            padding: 8px 11px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            gap: 6px;
-        }
-
-        .gas-banner {
-            border-color: rgba(52, 211, 153, 0.55);
-            background: rgba(6, 78, 59, 0.45);
-        }
-
-        .fx-banner { border-color: rgba(56, 189, 248, 0.55); }
-
-        .ticker-label {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 11.5px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        .live-dot {
-            display: inline-block;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #34d399;
-            box-shadow: 0 0 6px #34d399;
-        }
-
-        .ticker-val {
-            font-size: 13.5px;
-            font-weight: 900;
-            direction: ltr;
-            color: #fde047;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .gas-banner .ticker-val { color: #6ee7b7; }
-        .fx-pills { display: flex; gap: 6px; direction: ltr; font-size: 11px; font-weight: 900; }
-        .fx-pill { padding: 2px 7px; border-radius: 8px; background: rgba(255,255,255,0.12); color: #fde047; }
 
         .container { max-width: 580px; margin: 0 auto; padding: 12px; }
 
@@ -405,6 +362,7 @@
 
         input, select {
             width: 100%;
+            min-width: 0;
             padding: 11px 12px;
             border-radius: 13px;
             border: 1.5px solid var(--border);
@@ -413,9 +371,9 @@
             font-size: 13.5px;
             font-weight: 700;
             outline: none;
-            user-select: text;
-            -webkit-user-select: text;
         }
+
+        .ltr-num { direction: ltr; text-align: left; }
 
         .btn-save {
             width: 100%;
@@ -457,7 +415,7 @@
         .total-box.d-tak { background: var(--gold-bg); }
         .total-num { font-size: 13.5px; font-weight: 900; direction: ltr; text-align: right; margin-top: 2px; }
 
-        .tx-row, .task-row, .debt-row {
+        .tx-row, .task-row, .debt-row, .borsa-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -471,7 +429,7 @@
 
         .tx-name { font-size: 13.5px; font-weight: 800; }
         .tx-sub { font-size: 11px; color: var(--text-muted); }
-        .tx-right { display: flex; align-items: center; gap: 5px; }
+        .tx-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
         .tx-val { font-size: 13.5px; font-weight: 900; direction: ltr; }
 
         .act-btn {
@@ -564,7 +522,9 @@
         <div class="menu-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
                 <div style="display:flex; align-items:center; gap:8px; font-weight:900; font-size:15px;">
-                    <img src="./icon.png" alt="Jzdanakam" style="width:30px; height:30px; border-radius:8px; object-fit:cover;">
+                    <span class="brand-badge">
+                        <img src="./icon.png" alt="Jzdanakam" onerror="this.style.display='none'; this.parentElement.textContent='J';">
+                    </span>
                     <span>بەشەکانی Jzdanakam</span>
                 </div>
                 <button class="act-btn" onclick="closeMenuDrawer()">✕</button>
@@ -579,7 +539,11 @@
                 <span>›</span>
             </button>
             <button class="menu-item" data-sec="tasks" onclick="selectMenuSection('tasks', this)">
-                <span>🔔 ئەرک و ئاگاداری</span>
+                <span>🔔 ئەرک و نۆتیفیکەیشنی لۆک سکرین</span>
+                <span>›</span>
+            </button>
+            <button class="menu-item" data-sec="borsa" onclick="selectMenuSection('borsa', this)">
+                <span>📈 بۆرسەی جیهانی</span>
                 <span>›</span>
             </button>
             <button class="menu-item" data-sec="games" onclick="selectMenuSection('games', this)">
@@ -587,7 +551,7 @@
                 <span>›</span>
             </button>
             <button class="menu-item" data-sec="backup" onclick="selectMenuSection('backup', this)">
-                <span>💾 باکئەپ (کۆپی و هێنانەوە)</span>
+                <span>💾 باکئەپ (جیا لە قەرز و خەرجی)</span>
                 <span>›</span>
             </button>
         </div>
@@ -595,7 +559,7 @@
 
     <div id="appAlertToast">
         <div>
-            <div style="font-size:11px; color:#fde047; font-weight:800;" id="alertTitle">🔔 ئاگادارکردنەوە</div>
+            <div style="font-size:11px; color:#fde047; font-weight:800;" id="alertTitle">🔔 نۆتیفیکەیشنی لۆک سکرین</div>
             <div id="alertBody" style="font-size:13px; font-weight:900; margin-top:2px;"></div>
         </div>
         <button onclick="document.getElementById('appAlertToast').style.display='none'" style="background:#fde047; color:#0f172a; border:none; border-radius:9px; padding:6px 11px; font-weight:900; cursor:pointer;">باشە ✓</button>
@@ -611,14 +575,14 @@
 
     <div id="restoreModal" onclick="if(event.target===this) closeRestoreModal()">
         <div class="modal-box">
-            <div style="font-weight:900; font-size:15px; margin-bottom:10px;">📤 هێنانەوەی باکئەپ (Restore)</div>
+            <div style="font-weight:900; font-size:15px; margin-bottom:10px;">📤 هێنانەوەی باکئەپ (بێ تێکەڵبوونی قەرز و خەرجی)</div>
             <div class="field">
                 <label>هەڵبژاردنی فایلی باکئەپ (.json)</label>
                 <input type="file" id="restoreFileInput" accept=".json,application/json,text/plain" onchange="handleRestoreFile(event)">
             </div>
             <div class="field">
                 <label>یان پەیستکردنی دەقی باکئەپ (JSON)</label>
-                <textarea id="restoreJsonText" placeholder='{"txs":[...],"tasks":[...]}'></textarea>
+                <textarea id="restoreJsonText" placeholder='{"cashTxs":[...],"debtTxs":[...],"tasks":[...]}'></textarea>
             </div>
             <div class="row-2" style="margin-bottom:0;">
                 <button class="btn-save" style="padding:10px;" onclick="applyRestoreFromText()">هێنانەوە ✓</button>
@@ -630,7 +594,9 @@
     <div class="hero-header">
         <div class="top-bar">
             <div class="brand">
-                <img src="./icon.png" alt="Jzdanakam" class="brand-icon-img">
+                <span class="brand-badge">
+                    <img src="./icon.png" alt="Jzdanakam" onerror="this.style.display='none'; this.parentElement.textContent='J';">
+                </span>
                 <span style="direction:ltr;">Jzdanakam</span>
             </div>
             <div class="header-actions">
@@ -654,34 +620,6 @@
                 <div class="wallet-value" id="balUSD">$0.00</div>
             </div>
         </div>
-
-        <div class="market-stack">
-            <div class="market-row-2">
-                <div class="gold-banner" onclick="fetchGoldOunce()">
-                    <div class="ticker-label">
-                        <span class="live-dot"></span>
-                        <span>🥇 ئۆنسەی زێڕ:</span>
-                    </div>
-                    <span class="ticker-val" id="goldOzPrice">...</span>
-                </div>
-
-                <div class="gas-banner" onclick="fetchOrEditGas()">
-                    <div class="ticker-label">
-                        <span class="live-dot"></span>
-                        <span>⛽ گاز:</span>
-                    </div>
-                    <span class="ticker-val" id="gasPrice">$3.15</span>
-                </div>
-            </div>
-
-            <div class="fx-banner" onclick="editFx()">
-                <span style="font-size:12px; font-weight:800;">💵 $100:</span>
-                <div class="fx-pills">
-                    <span class="fx-pill" id="fxBuy">کڕین: 151,470</span>
-                    <span class="fx-pill" id="fxSell">فرۆشتن: 151,720</span>
-                </div>
-            </div>
-        </div>
     </div>
 
     <div class="container">
@@ -695,7 +633,7 @@
                 <div class="row-2">
                     <div>
                         <label>بڕی پارە</label>
-                        <input type="text" id="amount" inputmode="decimal" placeholder="0" oninput="formatNumInput(this)">
+                        <input type="text" id="amount" class="ltr-num" inputmode="decimal" lang="en" placeholder="0" oninput="formatNumInput(this)">
                     </div>
                     <div>
                         <label>دراو</label>
@@ -718,7 +656,7 @@
 
             <div class="card">
                 <div class="card-header">
-                    <span>🧾 تۆمارەکان</span>
+                    <span>🧾 تۆمارەکانی خەرجی و داهات</span>
                     <span style="font-size:12px; color:var(--text-muted);" id="txCount">0 تۆمار</span>
                 </div>
                 <div id="txList"></div>
@@ -729,7 +667,7 @@
             <div class="card">
                 <div class="card-header">
                     <span>📊 پوختەی قەرزەکان</span>
-                    <button class="btn-outline-mini" style="padding:5px 9px; font-size:11px;" onclick="selectMenuSection('home')">گەڕانەوە بۆ سەرەکی</button>
+                    <button class="btn-outline-mini" style="padding:5px 9px; font-size:11px;" onclick="selectMenuSection('home')">سەرەکی</button>
                 </div>
                 <div class="totals-grid">
                     <div class="total-box d-giv">
@@ -754,7 +692,7 @@
                 <div class="row-2">
                     <div>
                         <label>بڕی قەرز</label>
-                        <input type="text" id="debtAmount" inputmode="decimal" placeholder="0" oninput="formatNumInput(this)">
+                        <input type="text" id="debtAmount" class="ltr-num" inputmode="decimal" lang="en" placeholder="0" oninput="formatNumInput(this)">
                     </div>
                     <div>
                         <label>دراو</label>
@@ -780,19 +718,58 @@
         <div id="sec-tasks" class="section-panel">
             <div class="card">
                 <div class="card-header">
-                    <span>🔔 ئەرک و نۆتیفیکەیشنی شاشە کوژاوە</span>
+                    <span>🔔 کات دانانی ئەرک و نۆتیفیکەیشنی لۆک سکرین</span>
                     <button class="btn-mini" onclick="requestNotifPerm()">چالاککردن</button>
                 </div>
                 <div class="field">
-                    <label>ئەرکی نوێ</label>
-                    <input type="text" id="taskTitle" placeholder="ناوی ئەرک بنووسە..." onkeypress="if(event.key==='Enter') addTask()">
+                    <label>ناوی ئەرک</label>
+                    <input type="text" id="taskTitle" placeholder="ناوی ئەرک بنووسە...">
                 </div>
-                <button class="btn-save" onclick="addTask()">زیادکردنی ئەرک +</button>
+                <div class="row-2">
+                    <div>
+                        <label>بەروار</label>
+                        <input type="date" id="taskDate">
+                    </div>
+                    <div>
+                        <label>کات (بە دڵی خۆت)</label>
+                        <input type="time" id="taskTime">
+                    </div>
+                </div>
+                <button class="btn-save" onclick="addTask()">دانانی کاتی نۆتیفیکەیشن +</button>
             </div>
 
             <div class="card">
-                <div class="card-header">📋 لیستی ئەرکەکان</div>
+                <div class="card-header">📋 لیستی ئەرکە کاتدارەکان</div>
                 <div id="taskList"></div>
+            </div>
+        </div>
+
+        <div id="sec-borsa" class="section-panel">
+            <div class="card">
+                <div class="card-header">
+                    <span>📈 بۆرسەی جیهانی</span>
+                    <button class="btn-mini" onclick="refreshGlobalBorsa()">نوێکردنەوە</button>
+                </div>
+                <div id="borsaList"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">✏️ زیادکردن یان دەستکاریکردنی نرخی بۆرسە</div>
+                <div class="row-2">
+                    <div>
+                        <label>هێما (بۆ نموونە: GOLD)</label>
+                        <input type="text" id="borsaSymbol" class="ltr-num" placeholder="XAU/USD">
+                    </div>
+                    <div>
+                        <label>نرخ (USD)</label>
+                        <input type="text" id="borsaPrice" class="ltr-num" inputmode="decimal" lang="en" placeholder="0.00">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>ناوی کوردی</label>
+                    <input type="text" id="borsaName" placeholder="بۆ نموونە: زێڕی جیهانی">
+                </div>
+                <button class="btn-save" onclick="saveBorsaItem()">پاشەکەوتکردنی نرخ ✓</button>
             </div>
         </div>
 
@@ -838,10 +815,9 @@
 
         <div id="sec-backup" class="section-panel">
             <div class="card">
-                <div class="card-header">💾 باکئەپ و ئایکۆن</div>
-                <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
-                    <img src="./icon.png" alt="App Icon" style="width:52px; height:52px; border-radius:12px; object-fit:cover;">
-                    <span style="font-size:12px; color:var(--text-muted);">ئایکۆنی بەرنامە لە <strong>./icon.png</strong> جێگیر کراوە.</span>
+                <div class="card-header">💾 باکئەپ و هێنانەوە (جیاکردنەوەی قەرز و خەرجی)</div>
+                <div class="tx-sub" style="margin-bottom:10px;">
+                    لەم باکئەپەدا خەرجی/داهات (`cashTxs`) و قەرزەکان (`debtTxs`) بە جیا هەڵدەگیرێن تا هەرگیز تێکەڵ نەبن.
                 </div>
                 <div class="row-2" style="margin-bottom:0;">
                     <button class="btn-outline-mini" onclick="exportBackup()">📥 کۆپیکردنی باکئەپ</button>
@@ -852,7 +828,7 @@
     </div>
 
     <script>
-        const KEY = 'jzdanakam_v2026_cap_notif';
+        const KEY = 'jzdanakam_v2026_clean_v4';
         const NTFY_SERVER = 'https://ntfy.sh';
         const NTFY_TOPICS = ['Jzdanakam_eshaq_2001', 'jzdanakam_eshar_9821'];
         const ZIKRS = [
@@ -862,14 +838,20 @@
             'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ'
         ];
 
+        const DEFAULT_BORSA = [
+            { symbol: 'XAU/USD', name: 'زێڕی جیهانی (ئۆنسە)', price: 2745.50 },
+            { symbol: 'WTI OIL', name: 'نەوتی خاو', price: 71.40 },
+            { symbol: 'EUR/USD', name: 'یۆرۆ / دۆلار', price: 1.0840 },
+            { symbol: 'GBP/USD', name: 'پاوەند / دۆلار', price: 1.2760 },
+            { symbol: 'BTC/USD', name: 'بیتکۆین', price: 96400.00 }
+        ];
+
         let state = {
-            txs: [],
+            cashTxs: [],
+            debtTxs: [],
             tasks: [],
+            borsa: structuredClone(DEFAULT_BORSA),
             dark: false,
-            buy: 151470,
-            sell: 151720,
-            goldOz: 2650.00,
-            gasPrice: 3.15,
             tasbih: 0,
             tasbihPos: null
         };
@@ -892,25 +874,54 @@
 
         function parseAmt(v) {
             const n = parseFloat(toEngDigits(v).replace(/,/g, '').trim());
-            return isNaN(n) ? 0 : n;
+            return isNaN(n) || !isFinite(n) ? 0 : n;
         }
 
         function formatNumInput(el) {
             const clean = toEngDigits(el.value).replace(/[^0-9.]/g, '');
             if (!clean) { el.value = ''; return; }
-            const num = parseFloat(clean);
-            el.value = isNaN(num) ? '' : num.toLocaleString('en-US');
+            const n = parseFloat(clean);
+            el.value = isNaN(n) ? '' : n.toLocaleString('en-US');
         }
 
         function getLocalISO(d = new Date()) {
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         }
 
-        function triggerVibrate(ms = 35) {
+        function playSound(freq = 760, durationMs = 140) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.14, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durationMs / 1000);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + durationMs / 1000);
+                setTimeout(() => ctx.close().catch(() => {}), durationMs + 50);
+            } catch (e) {}
+        }
+
+        function triggerHaptic(ms = 40) {
             try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
         }
 
-        async function scheduleSystemLocalNotif(title, body, delaySec = 3) {
+        function feedbackTasbih(isReset = false) {
+            if (isReset) {
+                playSound(440, 180);
+                triggerHaptic([35, 30, 35]);
+            } else {
+                playSound(880, 90);
+                triggerHaptic(35);
+            }
+        }
+
+        async function scheduleSystemLocalNotif(title, body, delaySec = 1) {
             const capNotif = getCapLocalNotif();
             if (!capNotif || typeof capNotif.schedule !== 'function') return;
             try {
@@ -926,36 +937,16 @@
             } catch (e) {}
         }
 
-        async function syncDaily930SystemNotif() {
-            const capNotif = getCapLocalNotif();
-            if (!capNotif || typeof capNotif.schedule !== 'function') return;
-            const openTasks = state.tasks.filter(t => !t.done);
-            if (!openTasks.length) return;
-            const target = new Date();
-            target.setHours(9, 30, 0, 0);
-            if (target.getTime() <= Date.now()) {
-                target.setDate(target.getDate() + 1);
-            }
-            try {
-                await capNotif.schedule({
-                    notifications: [{
-                        id: 930930,
-                        title: 'ئەرکەکانی سەعات ٩:٣٠ - Jzdanakam',
-                        body: openTasks.map(x => x.title).join('، '),
-                        schedule: { at: target, every: 'day' }
-                    }]
-                });
-            } catch (e) {}
-        }
+        function notifyLockScreen(title, body) {
+            playSound(980, 260);
+            triggerHaptic([80, 50, 80]);
 
-        function notifyInApp(title, body) {
-            triggerVibrate(60);
             const toast = document.getElementById('appAlertToast');
-            document.getElementById('alertTitle').textContent = title;
+            document.getElementById('alertTitle').textContent = '🔒 لۆک سکرین • ' + title;
             document.getElementById('alertBody').textContent = body;
             toast.style.display = 'flex';
 
-            scheduleSystemLocalNotif(title, body, 2);
+            scheduleSystemLocalNotif(title, body, 1);
 
             try {
                 if ('Notification' in window && Notification.permission === 'granted') {
@@ -969,7 +960,7 @@
                     NTFY_TOPICS.map(topic =>
                         fetch(`${NTFY_SERVER}/${encodeURIComponent(topic)}`, {
                             method: 'POST',
-                            headers: { 'Title': 'Jzdanakam', 'Priority': 'high' },
+                            headers: { 'Title': 'Jzdanakam LockScreen', 'Priority': 'high' },
                             body: `${title}: ${cleanMsg}`
                         })
                     )
@@ -985,8 +976,7 @@
             if ('Notification' in window) {
                 await Notification.requestPermission().catch(() => {});
             }
-            await syncDaily930SystemNotif();
-            notifyInApp('ئاگادارکردنەوەی شاشە کوژاوە', 'مۆڵەتی نۆتیفیکەیشنی Jzdanakam چالاک کرا ✓');
+            notifyLockScreen('نۆتیفیکەیشنی لۆک سکرین', 'مۆڵەتی نۆتیفیکەیشنی ئەرکەکان چالاک کرا ✓');
         }
 
         function openMenuDrawer() {
@@ -1014,7 +1004,8 @@
         function nextZikr() {
             zikrIdx = (zikrIdx + 1) % ZIKRS.length;
             document.getElementById('zikrText').textContent = ZIKRS[zikrIdx];
-            triggerVibrate(25);
+            playSound(660, 80);
+            triggerHaptic(25);
         }
 
         function applyTasbihPos() {
@@ -1035,7 +1026,7 @@
             resetBtn.addEventListener('click', e => {
                 e.stopPropagation();
                 state.tasbih = 0;
-                triggerVibrate(50);
+                feedbackTasbih(true);
                 save();
             });
 
@@ -1063,7 +1054,7 @@
                 dragging = false;
                 if (!moved) {
                     state.tasbih = (state.tasbih || 0) + 1;
-                    triggerVibrate(45);
+                    feedbackTasbih(false);
                 }
                 save();
             };
@@ -1076,57 +1067,34 @@
             const iso = getLocalISO(now);
             document.getElementById('todayDate').textContent = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
             const txDateEl = document.getElementById('txDate');
+            const taskDateEl = document.getElementById('taskDate');
+            const taskTimeEl = document.getElementById('taskTime');
             if (txDateEl && (force || !txDateEl.value || txDateEl.value === lastDateISO)) {
                 txDateEl.value = iso;
             }
-            lastDateISO = iso;
-        }
-
-        async function fetchGoldOunce() {
-            try {
-                const res = await fetch(`https://api.gold-api.com/price/XAU?_t=${Date.now()}`, { cache: 'no-store' });
-                if (!res.ok) throw new Error('gold');
-                const data = await res.json();
-                const p = Number(data.price);
-                if (p > 0) {
-                    state.goldOz = p;
-                    localStorage.setItem(KEY, JSON.stringify(state));
-                    render();
-                }
-            } catch (e) { render(); }
-        }
-
-        async function fetchGasLive() {
-            try {
-                const res = await fetch(`https://api.gold-api.com/price/NG?_t=${Date.now()}`, { cache: 'no-store' });
-                if (!res.ok) throw new Error('gas');
-                const data = await res.json();
-                const p = Number(data.price);
-                if (p > 0) {
-                    state.gasPrice = p;
-                    localStorage.setItem(KEY, JSON.stringify(state));
-                    render();
-                    return true;
-                }
-            } catch (e) {}
-            return false;
-        }
-
-        async function fetchOrEditGas() {
-            const ok = await fetchGasLive();
-            if (!ok) {
-                const val = prompt('نرخی گاز (Natural Gas $):', state.gasPrice);
-                if (val !== null) {
-                    const n = parseAmt(val);
-                    if (n > 0) { state.gasPrice = n; save(); }
-                }
+            if (taskDateEl && (force || !taskDateEl.value)) {
+                taskDateEl.value = iso;
             }
+            if (taskTimeEl && (force || !taskTimeEl.value)) {
+                taskTimeEl.value = now.toTimeString().slice(0, 5);
+            }
+            lastDateISO = iso;
         }
 
         function load() {
             try {
                 const raw = localStorage.getItem(KEY);
-                if (raw) state = { ...state, ...JSON.parse(raw) };
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = {
+                        ...state,
+                        ...parsed,
+                        cashTxs: Array.isArray(parsed.cashTxs) ? parsed.cashTxs : [],
+                        debtTxs: Array.isArray(parsed.debtTxs) ? parsed.debtTxs : [],
+                        tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+                        borsa: Array.isArray(parsed.borsa) && parsed.borsa.length ? parsed.borsa : structuredClone(DEFAULT_BORSA)
+                    };
+                }
             } catch (e) {}
             document.body.classList.toggle('dark', Boolean(state.dark));
             document.getElementById('darkBtn').textContent = state.dark ? '☀️' : '🌙';
@@ -1159,24 +1127,24 @@
             if (btn) btn.classList.add('active');
         }
 
-        function editFx() {
-            const b = parseAmt(prompt('نرخی کڕین ($100):', state.buy) ?? state.buy);
-            const s = parseAmt(prompt('نرخی فرۆشتن ($100):', state.sell) ?? state.sell);
-            if (b > 0) state.buy = b;
-            if (s > 0) state.sell = s;
-            save();
-        }
-
         function saveCashTx() {
             const amt = parseAmt(document.getElementById('amount').value);
             const cur = document.getElementById('currency').value;
             const title = toEngDigits(document.getElementById('title').value).trim() || (currentCashType === 'expense' ? 'خەرجی' : 'داهات');
             const date = document.getElementById('txDate').value || getLocalISO();
             if (amt <= 0) return;
-            state.txs.unshift({ id: Date.now(), kind: 'cash', type: currentCashType, amount: amt, currency: cur, title, date, settled: false });
+            state.cashTxs.unshift({
+                id: 'cash_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                kind: 'cash',
+                type: currentCashType,
+                amount: amt,
+                currency: cur,
+                title,
+                date
+            });
             document.getElementById('amount').value = '';
             document.getElementById('title').value = '';
-            triggerVibrate(30);
+            triggerHaptic(30);
             save();
         }
 
@@ -1185,20 +1153,29 @@
             const cur = document.getElementById('debtCurrency').value;
             const person = toEngDigits(document.getElementById('debtPerson').value).trim();
             if (!person || amt <= 0) return;
-            state.txs.unshift({ id: Date.now(), kind: 'debt', type: currentDebtType, amount: amt, currency: cur, title: person, date: getLocalISO(), settled: false });
+            state.debtTxs.unshift({
+                id: 'debt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                kind: 'debt',
+                type: currentDebtType,
+                amount: amt,
+                currency: cur,
+                title: person,
+                date: getLocalISO(),
+                settled: false
+            });
             document.getElementById('debtAmount').value = '';
             document.getElementById('debtPerson').value = '';
-            triggerVibrate(30);
+            triggerHaptic(30);
             save();
         }
 
         function settleDebt(id) {
-            const x = state.txs.find(t => t.id === id);
+            const x = state.debtTxs.find(t => t.id === id);
             if (x) { x.settled = !x.settled; save(); }
         }
 
         function openReceipt(id) {
-            const x = state.txs.find(t => t.id === id);
+            const x = state.debtTxs.find(t => t.id === id);
             if (!x) return;
             const amtStr = x.currency === 'USD' ? '$' + x.amount.toLocaleString('en-US') : Math.round(x.amount).toLocaleString('en-US') + ' IQD';
             document.getElementById('receiptBody').innerHTML = `
@@ -1211,36 +1188,126 @@
             document.getElementById('receiptModal').style.display = 'flex';
         }
 
-        function delTx(id) {
-            state.txs = state.txs.filter(t => t.id !== id);
+        function delCashTx(id) {
+            state.cashTxs = state.cashTxs.filter(t => t.id !== id);
+            save();
+        }
+
+        function delDebtTx(id) {
+            state.debtTxs = state.debtTxs.filter(t => t.id !== id);
             save();
         }
 
         function addTask() {
             const title = toEngDigits(document.getElementById('taskTitle').value).trim();
+            const date = document.getElementById('taskDate').value || getLocalISO();
+            const time = document.getElementById('taskTime').value || new Date().toTimeString().slice(0, 5);
             if (!title) return;
-            state.tasks.unshift({ id: Date.now(), title, done: false, date: getLocalISO() });
+
+            const newTask = {
+                id: 'task_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                title,
+                date,
+                time,
+                done: false,
+                notified: false
+            };
+            state.tasks.unshift(newTask);
             document.getElementById('taskTitle').value = '';
             save();
-            syncDaily930SystemNotif();
-            notifyInApp('ئەرکی نوێ', title);
+
+            const targetMs = new Date(`${date}T${time}:00`).getTime();
+            const diffSec = Math.max(1, Math.floor((targetMs - Date.now()) / 1000));
+            scheduleSystemLocalNotif('ئەرک - ' + title, `${date} لە کات ${time}`, diffSec);
+            notifyLockScreen('ئەرک تۆمار کرا', `${title} (${date} • ${time})`);
         }
 
         function toggleTask(id) {
             const t = state.tasks.find(x => x.id === id);
-            if (t) { t.done = !t.done; save(); syncDaily930SystemNotif(); }
+            if (t) { t.done = !t.done; save(); }
+        }
+
+        function triggerTaskLockNow(id) {
+            const t = state.tasks.find(x => x.id === id);
+            if (t) notifyLockScreen(t.title, `بەروار: ${t.date} • کات: ${t.time}`);
         }
 
         function delTask(id) {
             state.tasks = state.tasks.filter(x => x.id !== id);
             save();
-            syncDaily930SystemNotif();
+        }
+
+        function saveBorsaItem() {
+            const symbol = toEngDigits(document.getElementById('borsaSymbol').value).trim().toUpperCase();
+            const price = parseAmt(document.getElementById('borsaPrice').value);
+            const name = toEngDigits(document.getElementById('borsaName').value).trim() || symbol;
+            if (!symbol || price <= 0) return;
+
+            const idx = state.borsa.findIndex(b => b.symbol.toUpperCase() === symbol);
+            const item = { symbol, name, price };
+            if (idx >= 0) state.borsa[idx] = item;
+            else state.borsa.unshift(item);
+
+            document.getElementById('borsaSymbol').value = '';
+            document.getElementById('borsaPrice').value = '';
+            document.getElementById('borsaName').value = '';
+            save();
+        }
+
+        function delBorsaItem(idx) {
+            state.borsa.splice(idx, 1);
+            save();
+        }
+
+        async function refreshGlobalBorsa() {
+            try {
+                const res = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data?.rates?.EUR && data?.rates?.GBP) {
+                        state.borsa = state.borsa.map(item => {
+                            if (item.symbol === 'EUR/USD') return { ...item, price: 1 / data.rates.EUR };
+                            if (item.symbol === 'GBP/USD') return { ...item, price: 1 / data.rates.GBP };
+                            return item;
+                        });
+                        save();
+                        notifyLockScreen('بۆرسەی جیهانی', 'نرخی دراوە جیهانییەکان نوێ کرانەوە ✓');
+                    }
+                }
+            } catch (e) {}
         }
 
         function exportBackup() {
-            const txt = JSON.stringify(state, null, 2);
+            const cleanBackup = {
+                app: 'Jzdanakam',
+                version: 4,
+                exportedAt: new Date().toISOString(),
+                cashTxs: state.cashTxs.map(t => ({
+                    id: String(t.id),
+                    kind: 'cash',
+                    type: t.type === 'income' ? 'income' : 'expense',
+                    amount: parseAmt(t.amount),
+                    currency: t.currency === 'USD' ? 'USD' : 'IQD',
+                    title: String(t.title || ''),
+                    date: String(t.date || getLocalISO())
+                })),
+                debtTxs: state.debtTxs.map(d => ({
+                    id: String(d.id),
+                    kind: 'debt',
+                    type: d.type === 'debt_taken' ? 'debt_taken' : 'debt_given',
+                    amount: parseAmt(d.amount),
+                    currency: d.currency === 'USD' ? 'USD' : 'IQD',
+                    title: String(d.title || ''),
+                    date: String(d.date || getLocalISO()),
+                    settled: Boolean(d.settled)
+                })),
+                tasks: state.tasks,
+                borsa: state.borsa,
+                tasbih: parseAmt(state.tasbih)
+            };
+            const txt = JSON.stringify(cleanBackup, null, 2);
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
-            alert('باکئەپی داتاکان کۆپی کرا ✓');
+            alert('باکئەپی جیاکراوەی قەرز و خەرجی کۆپی کرا ✓');
         }
 
         function openRestoreModal() {
@@ -1257,18 +1324,71 @@
             try {
                 const parsed = JSON.parse(String(rawText || '').trim());
                 if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
-                state = {
-                    ...state,
-                    ...parsed,
-                    txs: Array.isArray(parsed.txs) ? parsed.txs : (Array.isArray(parsed.transactions) ? parsed.transactions : state.txs),
-                    tasks: Array.isArray(parsed.tasks) ? parsed.tasks : state.tasks
-                };
-                document.body.classList.toggle('dark', Boolean(state.dark));
-                document.getElementById('darkBtn').textContent = state.dark ? '☀️' : '🌙';
-                applyTasbihPos();
+
+                let restoredCash = [];
+                let restoredDebts = [];
+
+                if (Array.isArray(parsed.cashTxs)) {
+                    restoredCash = parsed.cashTxs.filter(x => x.kind !== 'debt').map((t, i) => ({
+                        id: String(t.id || 'rcash_' + Date.now() + '_' + i),
+                        kind: 'cash',
+                        type: t.type === 'income' ? 'income' : 'expense',
+                        amount: parseAmt(t.amount),
+                        currency: t.currency === 'USD' ? 'USD' : 'IQD',
+                        title: String(t.title || ''),
+                        date: String(t.date || getLocalISO())
+                    }));
+                }
+
+                if (Array.isArray(parsed.debtTxs)) {
+                    restoredDebts = parsed.debtTxs.map((d, i) => ({
+                        id: String(d.id || 'rdebt_' + Date.now() + '_' + i),
+                        kind: 'debt',
+                        type: d.type === 'debt_taken' ? 'debt_taken' : 'debt_given',
+                        amount: parseAmt(d.amount),
+                        currency: d.currency === 'USD' ? 'USD' : 'IQD',
+                        title: String(d.title || ''),
+                        date: String(d.date || getLocalISO()),
+                        settled: Boolean(d.settled)
+                    }));
+                }
+
+                if (!restoredCash.length && !restoredDebts.length && Array.isArray(parsed.txs)) {
+                    for (const x of parsed.txs) {
+                        if (x.kind === 'debt') {
+                            restoredDebts.push({
+                                id: String(x.id || 'rdebt_' + Date.now() + '_' + Math.random()),
+                                kind: 'debt',
+                                type: x.type === 'debt_taken' ? 'debt_taken' : 'debt_given',
+                                amount: parseAmt(x.amount),
+                                currency: x.currency === 'USD' ? 'USD' : 'IQD',
+                                title: String(x.title || ''),
+                                date: String(x.date || getLocalISO()),
+                                settled: Boolean(x.settled)
+                            });
+                        } else {
+                            restoredCash.push({
+                                id: String(x.id || 'rcash_' + Date.now() + '_' + Math.random()),
+                                kind: 'cash',
+                                type: x.type === 'income' ? 'income' : 'expense',
+                                amount: parseAmt(x.amount),
+                                currency: x.currency === 'USD' ? 'USD' : 'IQD',
+                                title: String(x.title || ''),
+                                date: String(x.date || getLocalISO())
+                            });
+                        }
+                    }
+                }
+
+                state.cashTxs = restoredCash;
+                state.debtTxs = restoredDebts;
+                if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
+                if (Array.isArray(parsed.borsa) && parsed.borsa.length) state.borsa = parsed.borsa;
+                if (typeof parsed.tasbih === 'number') state.tasbih = parsed.tasbih;
+
                 save();
                 closeRestoreModal();
-                notifyInApp('هێنانەوەی باکئەپ', 'داتاکان بە سەرکەوتوویی هێنرانەوە ✓');
+                notifyLockScreen('هێنانەوەی باکئەپ', 'قەرز و خەرجی بە جیا و بێ تێکەڵبوون هێنرانەوە ✓');
             } catch (err) {
                 alert('دەق یان فایلی باکئەپەکە دروست نییە.');
             }
@@ -1370,34 +1490,35 @@
             document.getElementById('tasbihCount').textContent = state.tasbih || 0;
             let iqd = 0, usd = 0, gIQD = 0, gUSD = 0, tIQD = 0, tUSD = 0;
 
-            for (const x of state.txs) {
-                if (x.kind === 'debt') {
-                    if (!x.settled) {
-                        if (x.type === 'debt_given') { if (x.currency === 'USD') gUSD += x.amount; else gIQD += x.amount; }
-                        else { if (x.currency === 'USD') tUSD += x.amount; else tIQD += x.amount; }
+            for (const x of state.cashTxs) {
+                const sign = x.type === 'income' ? 1 : -1;
+                if (x.currency === 'USD') usd += sign * parseAmt(x.amount);
+                else iqd += sign * parseAmt(x.amount);
+            }
+
+            for (const d of state.debtTxs) {
+                if (!d.settled) {
+                    if (d.type === 'debt_given') {
+                        if (d.currency === 'USD') gUSD += parseAmt(d.amount);
+                        else gIQD += parseAmt(d.amount);
+                    } else {
+                        if (d.currency === 'USD') tUSD += parseAmt(d.amount);
+                        else tIQD += parseAmt(d.amount);
                     }
-                } else {
-                    const sign = x.type === 'income' ? 1 : -1;
-                    if (x.currency === 'USD') usd += sign * x.amount; else iqd += sign * x.amount;
                 }
             }
 
             document.getElementById('balIQD').textContent = Math.round(iqd).toLocaleString('en-US') + ' IQD';
             document.getElementById('balUSD').textContent = '$' + usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            document.getElementById('goldOzPrice').textContent = '$' + Number(state.goldOz || 2650).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            document.getElementById('gasPrice').textContent = '$' + Number(state.gasPrice || 3.15).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
-            document.getElementById('fxBuy').textContent = 'کڕین: ' + Math.round(state.buy).toLocaleString('en-US');
-            document.getElementById('fxSell').textContent = 'فرۆشتن: ' + Math.round(state.sell).toLocaleString('en-US');
 
             document.getElementById('dGivenIQD').textContent = Math.round(gIQD).toLocaleString('en-US') + ' IQD';
             document.getElementById('dGivenUSD').textContent = '$' + gUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             document.getElementById('dTakenIQD').textContent = Math.round(tIQD).toLocaleString('en-US') + ' IQD';
             document.getElementById('dTakenUSD').textContent = '$' + tUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-            const cashList = state.txs.filter(x => x.kind !== 'debt');
-            document.getElementById('txCount').textContent = cashList.length + ' تۆمار';
-            document.getElementById('txList').innerHTML = cashList.length
-                ? cashList.map(t => `
+            document.getElementById('txCount').textContent = state.cashTxs.length + ' تۆمار';
+            document.getElementById('txList').innerHTML = state.cashTxs.length
+                ? state.cashTxs.map(t => `
                     <div class="tx-row">
                         <div>
                             <div class="tx-name">${t.title}</div>
@@ -1405,26 +1526,25 @@
                         </div>
                         <div class="tx-right">
                             <div class="tx-val" style="color:${t.type === 'income' ? 'var(--success)' : 'var(--danger)'}">
-                                ${t.type === 'income' ? '+' : '-'}${t.currency === 'USD' ? '$' + t.amount.toLocaleString('en-US') : Math.round(t.amount).toLocaleString('en-US')}
+                                ${t.type === 'income' ? '+' : '-'}${t.currency === 'USD' ? '$' + parseAmt(t.amount).toLocaleString('en-US') : Math.round(parseAmt(t.amount)).toLocaleString('en-US')}
                             </div>
-                            <button class="act-btn" onclick="delTx(${t.id})">✕</button>
+                            <button class="act-btn" onclick="delCashTx('${t.id}')">✕</button>
                         </div>
                     </div>
                 `).join('')
                 : '<div class="empty">هیچ تۆمارێک نییە.</div>';
 
-            const debtList = state.txs.filter(x => x.kind === 'debt');
-            document.getElementById('debtList').innerHTML = debtList.length
-                ? debtList.map(d => `
+            document.getElementById('debtList').innerHTML = state.debtTxs.length
+                ? state.debtTxs.map(d => `
                     <div class="debt-row">
                         <div>
                             <div class="tx-name" style="${d.settled ? 'text-decoration:line-through; opacity:0.6;' : ''}">${d.type === 'debt_given' ? '🔵' : '🟠'} ${d.title}</div>
-                            <div class="tx-sub">${d.currency === 'USD' ? '$' + d.amount.toLocaleString('en-US') : Math.round(d.amount).toLocaleString('en-US') + ' IQD'} • ${d.date}</div>
+                            <div class="tx-sub">${d.currency === 'USD' ? '$' + parseAmt(d.amount).toLocaleString('en-US') : Math.round(parseAmt(d.amount)).toLocaleString('en-US') + ' IQD'} • ${d.date}</div>
                         </div>
                         <div class="tx-right">
-                            <button class="btn-outline-mini" style="padding:5px 8px;" onclick="settleDebt(${d.id})">${d.settled ? '↺' : '✓'}</button>
-                            <button class="btn-outline-mini" style="padding:5px 8px;" onclick="openReceipt(${d.id})">پسوڵە</button>
-                            <button class="act-btn" onclick="delTx(${d.id})">✕</button>
+                            <button class="btn-outline-mini" style="padding:5px 8px;" onclick="settleDebt('${d.id}')">${d.settled ? '↺' : '✓'}</button>
+                            <button class="btn-outline-mini" style="padding:5px 8px;" onclick="openReceipt('${d.id}')">پسوڵە</button>
+                            <button class="act-btn" onclick="delDebtTx('${d.id}')">✕</button>
                         </div>
                     </div>
                 `).join('')
@@ -1433,31 +1553,57 @@
             document.getElementById('taskList').innerHTML = state.tasks.length
                 ? state.tasks.map(t => `
                     <div class="task-row">
-                        <div onclick="toggleTask(${t.id})" style="cursor:pointer; flex:1;">
+                        <div onclick="toggleTask('${t.id}')" style="cursor:pointer; flex:1;">
                             <div class="tx-name" style="${t.done ? 'text-decoration:line-through; opacity:0.6;' : ''}">${t.done ? '✓ ' : '• '}${t.title}</div>
-                            <div class="tx-sub">${t.date}</div>
+                            <div class="tx-sub">${t.date} • کات: ${t.time || '--:--'}</div>
                         </div>
-                        <button class="act-btn" onclick="delTask(${t.id})">✕</button>
+                        <div class="tx-right">
+                            <button class="btn-outline-mini" style="padding:5px 8px;" onclick="triggerTaskLockNow('${t.id}')">🔒</button>
+                            <button class="act-btn" onclick="delTask('${t.id}')">✕</button>
+                        </div>
                     </div>
                 `).join('')
                 : '<div class="empty">هیچ ئەرکێک نییە.</div>';
+
+            document.getElementById('borsaList').innerHTML = state.borsa.length
+                ? state.borsa.map((b, i) => {
+                    const p = parseAmt(b.price);
+                    const valStr = p >= 100
+                        ? '$' + p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                        : '$' + p.toFixed(4);
+                    return `
+                        <div class="borsa-row">
+                            <div>
+                                <div class="tx-name">${b.symbol} — ${b.name || ''}</div>
+                                <div class="tx-sub">بۆرسەی جیهانی</div>
+                            </div>
+                            <div class="tx-right">
+                                <span class="tx-val" style="color:var(--blue);">${valStr}</span>
+                                <button class="act-btn" onclick="delBorsaItem(${i})">✕</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('')
+                : '<div class="empty">هیچ نرخێک لە بۆرسەدا نییە.</div>';
         }
 
         load();
         initMemoryGame();
         init2048Game();
-        fetchGoldOunce();
-        fetchGasLive();
-        setInterval(fetchGoldOunce, 10000);
-        setInterval(fetchGasLive, 15000);
         setInterval(() => syncDailyDate(false), 60000);
         setInterval(() => {
             const now = new Date();
-            if (now.getHours() === 9 && now.getMinutes() === 30 && now.getSeconds() === 0) {
-                const open = state.tasks.filter(t => !t.done);
-                if (open.length) notifyInApp('ئەرکەکانی سەعات ٩:٣٠', open.map(x => x.title).join('، '));
+            const curDate = getLocalISO(now);
+            const curTime = now.toTimeString().slice(0, 5);
+            for (const t of state.tasks) {
+                if (!t.done && !t.notified && t.date === curDate && t.time && t.time <= curTime) {
+                    t.notified = true;
+                    save();
+                    notifyLockScreen(t.title, `کاتی ئەرکەکەت هاتووە (${t.time})`);
+                    break;
+                }
             }
-        }, 1000);
+        }, 10000);
     </script>
 </body>
 </html>

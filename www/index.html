@@ -2,7 +2,7 @@
 <html lang="ckb" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Jzdanakam" />
@@ -10,10 +10,10 @@
   <style>
     :root {
       --bg-top: #071936;
-      --bg-mid: #0c2c59;
-      --bg-bot: #071326;
-      --card: rgba(13, 39, 78, 0.88);
-      --card-2: rgba(7, 24, 52, 0.92);
+      --bg-mid: #0b2954;
+      --bg-bot: #061122;
+      --card: rgba(13, 39, 78, 0.9);
+      --card-2: rgba(7, 23, 49, 0.94);
       --text: #f8fafc;
       --muted: #9fb3c8;
       --cyan: #22d3ee;
@@ -29,99 +29,157 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bot) 100%);
       color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
-      padding: 14px 12px 64px;
+    }
+
+    body {
+      padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
     }
 
     .app {
-      max-width: 540px;
+      width: 100%;
+      max-width: 480px;
       margin: 0 auto;
     }
 
-    .hero {
-      background: linear-gradient(135deg, rgba(29, 78, 216, 0.55), rgba(8, 145, 178, 0.35));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .hero-top {
+    /* Top Bar & Three-Line Menu */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 800;
     }
 
     .brand p {
-      margin: 3px 0 0;
-      font-size: 0.78rem;
+      margin: 2px 0 0;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
-    .rate-box {
+    .menu-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
       background: var(--card-2);
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .drawer {
+      display: none;
+      background: var(--card);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .drawer.open {
+      display: block;
+    }
+
+    .drawer-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .nav-tab {
+      background: var(--card);
+      color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 8px 10px;
-      min-width: 142px;
-    }
-
-    .rate-box label {
-      display: block;
-      font-size: 0.68rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .rate-box input {
-      width: 100%;
-      background: #041024;
-      color: #67e8f9;
-      border: 1px solid rgba(34, 211, 238, 0.4);
-      border-radius: 9px;
-      padding: 6px 8px;
-      font-size: 0.95rem;
+      padding: 10px;
+      font-size: 0.86rem;
       font-weight: 800;
-      outline: none;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, #22d3ee, #2563eb);
+      color: #041024;
+      border-color: transparent;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.5), rgba(8, 145, 178, 0.32));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 10px;
     }
 
     .balances {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .bal-card {
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 11px 12px;
+      border-radius: 14px;
+      padding: 10px 11px;
+      min-width: 0;
     }
 
     .bal-label {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
     .bal-val {
-      font-size: 1.08rem;
+      font-size: 1rem;
       font-weight: 800;
       margin-top: 4px;
       color: #38bdf8;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .mini-stats {
@@ -133,49 +191,53 @@
     .mini-box {
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 9px 10px;
+      border-radius: 12px;
+      padding: 8px 9px;
+      min-width: 0;
     }
 
     .mini-box .k {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--muted);
     }
 
     .mini-box .v {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 800;
       margin-top: 3px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border-radius: 18px;
+      padding: 13px;
+      margin-bottom: 10px;
     }
 
     .card h2 {
-      margin: 0 0 11px;
-      font-size: 0.98rem;
+      margin: 0 0 10px;
+      font-size: 0.94rem;
       font-weight: 800;
     }
 
     .type-toggle {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 9px;
     }
 
     .type-btn {
       background: var(--card-2);
       color: var(--muted);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 8px;
-      font-size: 0.84rem;
+      border-radius: 11px;
+      padding: 8px 6px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -201,12 +263,12 @@
     .row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-bottom: 9px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .full {
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
 
     input, select, button {
@@ -215,12 +277,14 @@
 
     .field {
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
+      padding: 9px 10px;
+      font-size: 0.84rem;
       outline: none;
     }
 
@@ -237,9 +301,9 @@
     .btn {
       width: 100%;
       border: none;
-      border-radius: 13px;
-      padding: 12px;
-      font-size: 0.94rem;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.9rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -266,16 +330,16 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 9px 10px;
-      font-size: 0.78rem;
+      padding: 9px 8px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .filters {
       display: flex;
-      gap: 7px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 9px;
       overflow-x: auto;
     }
 
@@ -284,8 +348,8 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.76rem;
+      padding: 6px 11px;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -301,21 +365,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
+      border-radius: 13px;
+      padding: 10px 11px;
       margin-bottom: 8px;
     }
 
     .item-title {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
     }
 
     .item-meta {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -324,11 +388,13 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
-    .badge-red { color: #f87171; font-weight: 800; font-size: 0.86rem; }
-    .badge-green { color: #34d399; font-weight: 800; font-size: 0.86rem; }
-    .badge-amber { color: #fbbf24; font-weight: 800; font-size: 0.86rem; }
+    .badge-red { color: #f87171; font-weight: 800; font-size: 0.82rem; }
+    .badge-green { color: #34d399; font-weight: 800; font-size: 0.82rem; }
+    .badge-amber { color: #fbbf24; font-weight: 800; font-size: 0.82rem; }
+    .badge-cyan { color: #22d3ee; font-weight: 800; font-size: 0.84rem; direction: ltr; }
 
     .small-btn {
       background: rgba(255, 255, 255, 0.08);
@@ -353,13 +419,13 @@
     .empty {
       text-align: center;
       color: var(--muted);
-      font-size: 0.82rem;
-      padding: 14px 8px;
+      font-size: 0.8rem;
+      padding: 12px 6px;
     }
 
     .toast {
       position: fixed;
-      bottom: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       background: #0f172a;
@@ -367,14 +433,14 @@
       border: 1px solid rgba(34, 211, 238, 0.45);
       border-radius: 12px;
       padding: 9px 14px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       z-index: 900;
       display: none;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      max-width: 90%;
+      text-align: center;
     }
 
-    /* Lock-Screen Style Alert Overlay */
     .lock-overlay {
       position: fixed;
       inset: 0;
@@ -390,32 +456,31 @@
 
     .lock-card {
       width: 100%;
-      max-width: 420px;
-      background: rgba(15, 23, 42, 0.94);
+      max-width: 400px;
+      background: rgba(15, 23, 42, 0.95);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 26px;
+      border-radius: 24px;
       padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
     .lock-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--cyan);
       font-weight: 700;
       margin-bottom: 8px;
     }
 
     .lock-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       margin-bottom: 6px;
     }
 
     .lock-body {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: #cbd5e1;
       margin-bottom: 14px;
       line-height: 1.5;
@@ -430,110 +495,145 @@
 </head>
 <body>
   <div class="app">
-    <div class="hero">
-      <div class="hero-top">
-        <div class="brand">
-          <h1>جزدانەکەم</h1>
-          <p>تۆمارکردنی خەرجی، داهات، قەرز و ئەرکەکان</p>
-        </div>
-        <div class="rate-box">
-          <label for="usdRate">١٠٠$ = (دینار - هەولێر)</label>
-          <input id="usdRate" type="text" inputmode="decimal" lang="en" class="num-input" value="150000" />
-        </div>
+    <!-- Top Header with Three-Line Menu -->
+    <div class="topbar">
+      <div class="brand">
+        <h1>جزدانەکەم</h1>
+        <p>جزدان، ئەرکەکان و بۆرسەی جیهانی</p>
       </div>
-
-      <div class="balances">
-        <div class="bal-card">
-          <div class="bal-label">باڵانسی کۆی IQD</div>
-          <div class="bal-val" id="balIqd">0 IQD</div>
-        </div>
-        <div class="bal-card">
-          <div class="bal-label">باڵانسی کۆی USD</div>
-          <div class="bal-val" id="balUsd" style="color:#34d399;">$0.00</div>
-        </div>
-      </div>
-
-      <div class="mini-stats">
-        <div class="mini-box">
-          <div class="k">خەرجی</div>
-          <div class="v" id="sumExp" style="color:#f87171;">0</div>
-        </div>
-        <div class="mini-box">
-          <div class="k">داهات</div>
-          <div class="v" id="sumInc" style="color:#34d399;">0</div>
-        </div>
-        <div class="mini-box">
-          <div class="k">قەرز</div>
-          <div class="v" id="sumDebt" style="color:#fbbf24;">0</div>
-        </div>
-      </div>
+      <button type="button" class="menu-btn" id="menuToggleBtn" aria-label="مینیو">☰</button>
     </div>
 
-    <!-- Transaction Form -->
-    <form class="card" id="txForm">
-      <h2>تۆمارکردنی خەرجی یان داهات</h2>
-      <div class="type-toggle">
-        <button type="button" class="type-btn active-expense" data-type="expense">+ خەرجی</button>
-        <button type="button" class="type-btn" data-type="income">+ داهات</button>
-        <button type="button" class="type-btn" data-type="debt">+ قەرز</button>
+    <!-- Collapsible Menu (USD Rate + Backup + Notification Settings) -->
+    <div class="drawer" id="menuDrawer">
+      <div class="drawer-title">ڕێکخستنی دراو، باکئەپ و نۆتیفیکەیشن</div>
+      <div class="full">
+        <label for="usdRate" style="display:block;font-size:0.74rem;color:var(--muted);margin-bottom:4px;">١٠٠$ = (دینار - هەولێر)</label>
+        <input id="usdRate" type="text" inputmode="decimal" lang="en" class="field num-input" value="150000" />
       </div>
-
-      <div class="row">
-        <select id="txCurrency" class="field">
-          <option value="IQD">دینار (IQD)</option>
-          <option value="USD">دۆلار (USD)</option>
-        </select>
-        <input id="txAmount" type="text" inputmode="decimal" lang="en" class="field num-input" placeholder="0.00" required />
-      </div>
-
-      <div class="row">
-        <input id="txNote" type="text" class="field" placeholder="بۆ نموونە: بازاڕ، مووچە..." />
-        <input id="txDate" type="date" class="field" />
-      </div>
-
-      <button type="submit" class="btn btn-save">پاشەکەوتکردن</button>
-
       <div class="btn-row">
         <button type="button" class="btn-sub" id="exportBackupBtn">باکئەپ (JSON)</button>
         <button type="button" class="btn-sub" id="importBackupBtn">هاوردەکردنی باکئەپ</button>
         <input type="file" id="backupInput" accept=".json,application/json" style="display:none;" />
       </div>
-    </form>
-
-    <!-- Tasks & Notification Scheduling -->
-    <form class="card" id="taskForm">
-      <h2>کات دانان بۆ نۆتیفیکەیشنی ئەرکەکان</h2>
-      <div class="full">
-        <input id="taskTitle" type="text" class="field" placeholder="ناوی ئەرک یان یادخەرەوە (بۆ نموونە: پشکنینی قەرز، دانی بەڵێن...)" required />
-      </div>
-      <div class="row">
-        <input id="taskDate" type="date" class="field" required />
-        <input id="taskTime" type="time" class="field" required />
-      </div>
-      <button type="submit" class="btn btn-task">دانانی کاتی نۆتیفیکەیشن</button>
-
       <div class="btn-row">
-        <button type="button" class="btn-sub" id="reqPermBtn">چالاککردنی مۆڵەتی نۆتیفیکەیشن</button>
+        <button type="button" class="btn-sub" id="reqPermBtn">مۆڵەتی نۆتیفیکەیشن</button>
         <button type="button" class="btn-sub" id="testLockBtn">تاقیکردنەوەی لۆک سکرین</button>
       </div>
-    </form>
-
-    <!-- Scheduled Tasks List -->
-    <div class="card">
-      <h2>ئەرک و کاتە دانراوەکان</h2>
-      <div id="taskList"></div>
     </div>
 
-    <!-- Transactions List -->
-    <div class="card">
-      <h2>لیستی تۆمارەکان</h2>
-      <div class="filters">
-        <button type="button" class="chip active" data-filter="all">هەموو</button>
-        <button type="button" class="chip" data-filter="expense">خەرجی</button>
-        <button type="button" class="chip" data-filter="income">داهات</button>
-        <button type="button" class="chip" data-filter="debt">قەرز</button>
+    <!-- Main Pages Switcher -->
+    <div class="nav-tabs">
+      <button type="button" class="nav-tab active" data-page="walletPage">جزدان و ئەرک</button>
+      <button type="button" class="nav-tab" data-page="marketPage">بۆرسەی جیهانی</button>
+    </div>
+
+    <!-- PAGE 1: WALLET & TASKS -->
+    <div class="page active" id="walletPage">
+      <div class="hero">
+        <div class="balances">
+          <div class="bal-card">
+            <div class="bal-label">باڵانسی کۆی IQD</div>
+            <div class="bal-val" id="balIqd">0 IQD</div>
+          </div>
+          <div class="bal-card">
+            <div class="bal-label">باڵانسی کۆی USD</div>
+            <div class="bal-val" id="balUsd" style="color:#34d399;">$0.00</div>
+          </div>
+        </div>
+
+        <div class="mini-stats">
+          <div class="mini-box">
+            <div class="k">خەرجی</div>
+            <div class="v" id="sumExp" style="color:#f87171;">0</div>
+          </div>
+          <div class="mini-box">
+            <div class="k">داهات</div>
+            <div class="v" id="sumInc" style="color:#34d399;">0</div>
+          </div>
+          <div class="mini-box">
+            <div class="k">قەرز</div>
+            <div class="v" id="sumDebt" style="color:#fbbf24;">0</div>
+          </div>
+        </div>
       </div>
-      <div id="txList"></div>
+
+      <form class="card" id="txForm">
+        <h2>تۆمارکردنی خەرجی یان داهات</h2>
+        <div class="type-toggle">
+          <button type="button" class="type-btn active-expense" data-type="expense">+ خەرجی</button>
+          <button type="button" class="type-btn" data-type="income">+ داهات</button>
+          <button type="button" class="type-btn" data-type="debt">+ قەرز</button>
+        </div>
+
+        <div class="row">
+          <select id="txCurrency" class="field">
+            <option value="IQD">دینار (IQD)</option>
+            <option value="USD">دۆلار (USD)</option>
+          </select>
+          <input id="txAmount" type="text" inputmode="decimal" lang="en" class="field num-input" placeholder="0.00" required />
+        </div>
+
+        <div class="row">
+          <input id="txNote" type="text" class="field" placeholder="بۆ نموونە: بازاڕ، مووچە..." />
+          <input id="txDate" type="date" class="field" />
+        </div>
+
+        <button type="submit" class="btn btn-save">پاشەکەوتکردن</button>
+      </form>
+
+      <form class="card" id="taskForm">
+        <h2>کات دانان بۆ نۆتیفیکەیشنی ئەرکەکان</h2>
+        <div class="full">
+          <input id="taskTitle" type="text" class="field" placeholder="ناوی ئەرک یان یادخەرەوە..." required />
+        </div>
+        <div class="row">
+          <input id="taskDate" type="date" class="field" required />
+          <input id="taskTime" type="time" class="field" required />
+        </div>
+        <button type="submit" class="btn btn-task">دانانی کاتی نۆتیفیکەیشن</button>
+      </form>
+
+      <div class="card">
+        <h2>ئەرک و کاتە دانراوەکان</h2>
+        <div id="taskList"></div>
+      </div>
+
+      <div class="card">
+        <h2>لیستی تۆمارەکان</h2>
+        <div class="filters">
+          <button type="button" class="chip active" data-filter="all">هەموو</button>
+          <button type="button" class="chip" data-filter="expense">خەرجی</button>
+          <button type="button" class="chip" data-filter="income">داهات</button>
+          <button type="button" class="chip" data-filter="debt">قەرز</button>
+        </div>
+        <div id="txList"></div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: GLOBAL MARKET / BORSA -->
+    <div class="page" id="marketPage">
+      <div class="card">
+        <h2>بۆرسەی جیهانی</h2>
+        <div class="item-meta" id="marketStatus" style="margin-bottom:10px;">نرخەکانی بازاڕی جیهانی و توانای دەستکاریکردن</div>
+        <div id="marketList"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-sub" id="refreshMarketBtn">نوێکردنەوەی نرخ (Live)</button>
+          <button type="button" class="btn-sub" id="resetMarketBtn">نرخی سەرەتایی</button>
+        </div>
+      </div>
+
+      <form class="card" id="customMarketForm">
+        <h2>زیادکردن یان دەستکاریکردنی نرخی بۆرسە</h2>
+        <div class="row">
+          <input id="mktSymbol" type="text" class="field num-input" placeholder="هێما (بۆ نموونە: GOLD)" required />
+          <input id="mktPrice" type="text" inputmode="decimal" lang="en" class="field num-input" placeholder="نرخ (USD)" required />
+        </div>
+        <div class="full">
+          <input id="mktName" type="text" class="field" placeholder="ناوی کوردی یان وەسف (بۆ نموونە: زێڕی عەیار ٢٤)" />
+        </div>
+        <button type="submit" class="btn btn-save">پاشەکەوتکردنی نرخ</button>
+      </form>
     </div>
   </div>
 
@@ -556,12 +656,22 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const TX_KEY = 'jzdanakam_tx_v2';
-    const TASK_KEY = 'jzdanakam_tasks_v2';
-    const RATE_KEY = 'jzdanakam_rate100_v2';
+    const TX_KEY = 'jzdanakam_tx_v3';
+    const TASK_KEY = 'jzdanakam_tasks_v3';
+    const RATE_KEY = 'jzdanakam_rate100_v3';
+    const MARKET_KEY = 'jzdanakam_market_v3';
+
+    const DEFAULT_MARKET = [
+      { symbol: 'XAU/USD', name: 'زێڕی جیهانی (ئۆنسە)', price: 2745.50, change: '+0.85%' },
+      { symbol: 'WTI OIL', name: 'نەوتی خاوی ئەمریکا', price: 71.40, change: '-0.40%' },
+      { symbol: 'EUR/USD', name: 'یۆرۆ بەرامبەر دۆلار', price: 1.0840, change: '+0.22%' },
+      { symbol: 'GBP/USD', name: 'پاوەندی بەریتانی بەرامبەر دۆلار', price: 1.2760, change: '+0.15%' },
+      { symbol: 'BTC/USD', name: 'بیتکۆین (Bitcoin)', price: 96400.00, change: '+1.60%' }
+    ];
 
     let transactions = loadArray(TX_KEY);
     let tasks = loadArray(TASK_KEY);
+    let marketItems = loadMarket();
     let currentType = 'expense';
     let currentFilter = 'all';
     let activeLockTaskId = null;
@@ -583,6 +693,15 @@
         return Array.isArray(parsed) ? parsed : [];
       } catch {
         return [];
+      }
+    }
+
+    function loadMarket() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(MARKET_KEY) || 'null');
+        return Array.isArray(parsed) && parsed.length ? parsed : structuredClone(DEFAULT_MARKET);
+      } catch {
+        return structuredClone(DEFAULT_MARKET);
       }
     }
 
@@ -632,6 +751,7 @@
       localStorage.setItem(TX_KEY, JSON.stringify(transactions));
       localStorage.setItem(TASK_KEY, JSON.stringify(tasks));
       localStorage.setItem(RATE_KEY, rateInput.value);
+      localStorage.setItem(MARKET_KEY, JSON.stringify(marketItems));
     }
 
     function escapeHtml(s) {
@@ -639,6 +759,20 @@
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
+
+    // Menu Drawer & Tabs
+    document.getElementById('menuToggleBtn').addEventListener('click', () => {
+      document.getElementById('menuDrawer').classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.page).classList.add('active');
+      });
+    });
 
     function renderBalances() {
       const rate = getRatePerDollar();
@@ -716,11 +850,37 @@
       }).join('');
     }
 
+    function renderMarket() {
+      const list = document.getElementById('marketList');
+      if (!marketItems.length) {
+        list.innerHTML = '<div class="empty">هیچ نرخێک لە بۆرسەدا نییە</div>';
+        return;
+      }
+
+      list.innerHTML = marketItems.map((m, i) => {
+        const p = cleanNumber(m.price);
+        const formatted = p >= 100 ? p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : p.toFixed(4);
+        return `
+          <div class="list-item">
+            <div>
+              <div class="item-title">${escapeHtml(m.symbol)} — ${escapeHtml(m.name || '')}</div>
+              <div class="item-meta">گۆڕانکاری: ${escapeHtml(m.change || '0.00%')}</div>
+            </div>
+            <div class="item-actions">
+              <span class="badge-cyan">$${formatted}</span>
+              <button type="button" class="del-btn" onclick="deleteMarketItem(${i})">سڕینەوە</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderAll() {
       saveAll();
       renderBalances();
       renderTransactions();
       renderTasks();
+      renderMarket();
     }
 
     // Type Buttons
@@ -775,11 +935,69 @@
 
     rateInput.addEventListener('input', renderBalances);
 
+    // Market Actions
+    document.getElementById('customMarketForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const symbol = document.getElementById('mktSymbol').value.trim().toUpperCase();
+      const price = cleanNumber(document.getElementById('mktPrice').value);
+      const name = document.getElementById('mktName').value.trim() || symbol;
+      if (!symbol || price <= 0) return;
+
+      const idx = marketItems.findIndex(x => x.symbol.toUpperCase() === symbol);
+      const entry = { symbol, name, price, change: 'دەستکاری کراو' };
+      if (idx >= 0) marketItems[idx] = entry;
+      else marketItems.unshift(entry);
+
+      document.getElementById('mktSymbol').value = '';
+      document.getElementById('mktPrice').value = '';
+      document.getElementById('mktName').value = '';
+      renderAll();
+      showToast('نرخی بۆرسە پاشەکەوت کرا');
+    });
+
+    window.deleteMarketItem = function(index) {
+      marketItems.splice(index, 1);
+      renderAll();
+    };
+
+    document.getElementById('resetMarketBtn').addEventListener('click', () => {
+      marketItems = structuredClone(DEFAULT_MARKET);
+      renderAll();
+      showToast('نرخە سەرەتاییەکانی بۆرسە گەڕێنرانەوە');
+    });
+
+    document.getElementById('refreshMarketBtn').addEventListener('click', async () => {
+      const statusEl = document.getElementById('marketStatus');
+      statusEl.textContent = 'خەریکە نرخەکان نوێ دەکرێنەوە...';
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/USD');
+        if (!res.ok) throw new Error('network');
+        const data = await res.json();
+        const eurRate = data?.rates?.EUR;
+        const gbpRate = data?.rates?.GBP;
+        if (eurRate && gbpRate) {
+          const eurUsd = 1 / eurRate;
+          const gbpUsd = 1 / gbpRate;
+          marketItems = marketItems.map(item => {
+            if (item.symbol === 'EUR/USD') return { ...item, price: eurUsd, change: 'Live FX' };
+            if (item.symbol === 'GBP/USD') return { ...item, price: gbpUsd, change: 'Live FX' };
+            return item;
+          });
+          renderAll();
+          statusEl.textContent = 'نرخی دراوە جیهانییەکان نوێ کرانەوە: ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          showToast('نرخی بۆرسە نوێ کرایەوە');
+          return;
+        }
+      } catch {}
+      statusEl.textContent = 'ئینتەرنێت یان خزمەتگوزاری نەدۆزرایەوە؛ نرخە پاشەکەوتکراوەکان چالاکن';
+      showToast('نرخە پاشەکەوتکراوەکان بەردەوامن');
+    });
+
     // Safe Backup Export (JSON)
     document.getElementById('exportBackupBtn').addEventListener('click', () => {
       const payload = {
         app: 'Jzdanakam',
-        version: 2,
+        version: 3,
         exportedAt: new Date().toISOString(),
         rate100: cleanNumber(rateInput.value) || 150000,
         transactions: transactions.map(t => ({
@@ -797,7 +1015,8 @@
           time: String(tk.time || '12:00'),
           notified: Boolean(tk.notified),
           done: Boolean(tk.done)
-        }))
+        })),
+        marketItems
       };
 
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -868,6 +1087,9 @@
 
           if (cleanNumber(data.rate100) > 0) {
             rateInput.value = String(cleanNumber(data.rate100));
+          }
+          if (Array.isArray(data.marketItems) && data.marketItems.length) {
+            marketItems = data.marketItems;
           }
 
           renderAll();
@@ -971,7 +1193,6 @@
       showToast('٥ خولەک دواخرا');
     });
 
-    // Check due tasks every 15 seconds
     setInterval(() => {
       const now = new Date();
       const curDate = now.toISOString().slice(0, 10);

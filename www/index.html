@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Jzdanakam - جزدانەکەم</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #1a2642;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #059669;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 48px;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .rate-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: left;
+      min-width: 132px;
+    }
+
+    .rate-box label {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .rate-box input {
+      width: 100%;
+      background: #0b1120;
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .stat .title {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat .val {
+      font-size: 1rem;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .stat .sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .full {
+      margin-bottom: 10px;
+    }
+
+    input, select, button {
+      font-family: inherit;
+    }
+
+    .field {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .num-input {
+      direction: ltr;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04130d;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+    }
+
+    .chip {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #04130d;
+      font-weight: 700;
+      border-color: transparent;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+    }
+
+    .item-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .item-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .amt-expense {
+      color: #f87171;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .amt-debt {
+      color: #fbbf24;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .amt-income {
+      color: #34d399;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 18px 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="brand">
+        <h1>جزدانەکەم</h1>
+        <p>تۆمارکردنی خەرجی، قەرز و داهات</p>
+      </div>
+      <div class="rate-box">
+        <label for="usdRate">١٠٠$ = (دینار - هەولێر)</label>
+        <input id="usdRate" type="text" inputmode="decimal" lang="en" class="num-input" value="150000" />
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="title">کۆی خەرجی</div>
+        <div class="val" id="totalExpense" style="color:#f87171;">0</div>
+        <div class="sub" id="totalExpenseUsd">$0.00</div>
+      </div>
+      <div class="stat">
+        <div class="title">قەرز</div>
+        <div class="val" id="totalDebt" style="color:#fbbf24;">0</div>
+        <div class="sub" id="totalDebtUsd">$0.00</div>
+      </div>
+      <div class="stat">
+        <div class="title">داهات</div>
+        <div class="val" id="totalIncome" style="color:#34d399;">0</div>
+        <div class="sub" id="totalIncomeUsd">$0.00</div>
+      </div>
+    </div>
+
+    <form class="card" id="entryForm">
+      <h2>تۆمارکردنی بڕی نوێ</h2>
+      <div class="row">
+        <select id="type" class="field">
+          <option value="expense">خەرجی</option>
+          <option value="debt">قەرز</option>
+          <option value="income">داهات</option>
+        </select>
+        <select id="currency" class="field">
+          <option value="IQD">IQD (دینار)</option>
+          <option value="USD">USD (دۆلار)</option>
+        </select>
+      </div>
+      <div class="row">
+        <input id="amount" type="text" inputmode="decimal" lang="en" class="field num-input" placeholder="0.00" required />
+        <input id="note" type="text" class="field" placeholder="تێبینی (بۆ نموونە: خواردن، قەرز...)" />
+      </div>
+      <button type="submit" class="btn btn-primary">زیادکردن</button>
+
+      <div class="btn-row">
+        <button type="button" class="btn-ghost" id="exportBtn">باکئەپ (JSON)</button>
+        <button type="button" class="btn-ghost" id="importBtn">هاوردەکردنی باکئەپ</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none;" />
+      </div>
+    </form>
+
+    <div class="card">
+      <h2>لیستی تۆمارەکان</h2>
+      <div class="filters">
+        <button type="button" class="chip active" data-filter="all">هەموو</button>
+        <button type="button" class="chip" data-filter="expense">خەرجی</button>
+        <button type="button" class="chip" data-filter="debt">قەرز</button>
+        <button type="button" class="chip" data-filter="income">داهات</button>
+      </div>
+      <div id="list"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'jzdanakam_entries_v1';
+    const RATE_KEY = 'jzdanakam_usd100_rate_v1';
+
+    let entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let filter = 'all';
+
+    const rateInput = document.getElementById('usdRate');
+    rateInput.value = localStorage.getItem(RATE_KEY) || '150000';
+
+    function getRatePerDollar() {
+      const val = parseFloat(String(rateInput.value).replace(/,/g, ''));
+      if (!val || val <= 0) return 1500;
+      return val > 5000 ? val / 100 : val;
+    }
+
+    function toIqd(amount, currency) {
+      const rate = getRatePerDollar();
+      return currency === 'USD' ? amount * rate : amount;
+    }
+
+    function fmtNum(n) {
+      return Math.round(n).toLocaleString('en-US');
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      localStorage.setItem(RATE_KEY, rateInput.value);
+    }
+
+    function render() {
+      save();
+      const rate = getRatePerDollar();
+
+      let expIqd = 0, debtIqd = 0, incIqd = 0;
+      for (const e of entries) {
+        const iqd = toIqd(e.amount, e.currency);
+        if (e.type === 'expense') expIqd += iqd;
+        else if (e.type === 'debt') debtIqd += iqd;
+        else if (e.type === 'income') incIqd += iqd;
+      }
+
+      document.getElementById('totalExpense').textContent = fmtNum(expIqd);
+      document.getElementById('totalExpenseUsd').textContent = '$' + (expIqd / rate).toFixed(2);
+
+      document.getElementById('totalDebt').textContent = fmtNum(debtIqd);
+      document.getElementById('totalDebtUsd').textContent = '$' + (debtIqd / rate).toFixed(2);
+
+      document.getElementById('totalIncome').textContent = fmtNum(incIqd);
+      document.getElementById('totalIncomeUsd').textContent = '$' + (incIqd / rate).toFixed(2);
+
+      const listEl = document.getElementById('list');
+      const filtered = entries.filter(e => filter === 'all' || e.type === filter);
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="empty">هیچ تۆمارێک نییە</div>';
+        return;
+      }
+
+      const labels = { expense: 'خەرجی', debt: 'قەرز', income: 'داهات' };
+      const clsMap = { expense: 'amt-expense', debt: 'amt-debt', income: 'amt-income' };
+
+      listEl.innerHTML = filtered.map(e => {
+        const sym = e.currency === 'USD' ? '$' : 'IQD';
+        const formattedAmt = e.currency === 'USD' ? Number(e.amount).toFixed(2) : fmtNum(e.amount);
+        return `
+          <div class="item">
+            <div>
+              <div class="item-title">${e.note ? escapeHtml(e.note) : labels[e.type]}</div>
+              <div class="item-meta">${labels[e.type]} • ${e.date}</div>
+            </div>
+            <div class="item-right">
+              <span class="${clsMap[e.type]}">${formattedAmt} ${sym}</span>
+              <button type="button" class="del-btn" onclick="deleteEntry('${e.id}')">سڕینەوە</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    window.deleteEntry = function(id) {
+      entries = entries.filter(e => e.id !== id);
+      render();
+    };
+
+    document.getElementById('entryForm').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      const rawAmt = document.getElementById('amount').value.replace(/,/g, '').trim();
+      const amount = parseFloat(rawAmt);
+      if (isNaN(amount) || amount <= 0) return;
+
+      const type = document.getElementById('type').value;
+      const currency = document.getElementById('currency').value;
+      const note = document.getElementById('note').value.trim();
+      const now = new Date();
+      const date = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      entries.unshift({
+        id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+        type,
+        currency,
+        amount,
+        note,
+        date
+      });
+
+      document.getElementById('amount').value = '';
+      document.getElementById('note').value = '';
+      render();
+    });
+
+    rateInput.addEventListener('input', render);
+
+    document.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const dataStr = JSON.stringify({ rate100: rateInput.value, entries }, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'jzdanakam-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const importFile = document.getElementById('importFile');
+    document.getElementById('importBtn').addEventListener('click', () => importFile.click());
+    importFile.addEventListener('change', () => {
+      const file = importFile.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.entries)) {
+            entries = parsed.entries;
+            if (parsed.rate100) rateInput.value = parsed.rate100;
+            render();
+          }
+        } catch (err) {
+          alert('فایلی باکئەپ دروست نییە');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    render();
+  </script>
+</body>
+</html>

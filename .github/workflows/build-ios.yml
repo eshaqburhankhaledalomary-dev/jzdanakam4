@@ -20,6 +20,14 @@ jobs:
       - name: Install dependencies and sync Capacitor iOS
         run: |
           npm ci || npm install
+          mkdir -p www
+          if [ ! -f "www/index.html" ]; then
+            if [ -f "index.html" ]; then
+              cp index.html www/index.html
+            else
+              echo "<!DOCTYPE html><html><head><meta charset='utf-8'><title>Jzdanakam</title></head><body><h1>Jzdanakam</h1></body></html>" > www/index.html
+            fi
+          fi
           npx cap sync ios
 
       - name: Apply custom app icon from icon.png

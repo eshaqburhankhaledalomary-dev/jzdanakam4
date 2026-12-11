@@ -507,7 +507,7 @@
         .total-box.d-tak { background: var(--gold-bg); }
         .total-num { font-size: 13.5px; font-weight: 900; direction: ltr; text-align: right; margin-top: 2px; }
 
-        .tx-row, .task-row, .debt-row, .borsa-row, .azan-row {
+        .tx-row, .task-row, .debt-row, .borsa-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -517,11 +517,6 @@
             border-radius: 14px;
             border: 1px solid var(--border);
             gap: 8px;
-        }
-
-        .azan-row.next-azan {
-            border-color: var(--gold);
-            background: var(--gold-bg);
         }
 
         .tx-name { font-size: 13.5px; font-weight: 800; }
@@ -651,7 +646,7 @@
             </div>
 
             <button type="button" class="auth-skip-btn" onclick="skipAuthLogin()">نەخێر خۆم داخیل ناکەم</button>
-            <div class="auth-hint">کاتی بانگەکانی هەولێر و نۆتیفیکەیشنی دەرەکی لە ناو بەرنامەکەدا جێگیر کراون.</div>
+            <div class="auth-hint">نۆتیفیکەیشنی دەرەکی بۆ ئەرک و زیکرەکان بە دەنگی سیستەم کار دەکات.</div>
         </div>
     </div>
 
@@ -692,10 +687,6 @@
             </button>
             <button class="menu-item" data-sec="debts" onclick="selectMenuSection('debts', this)">
                 <span>🤝 قەرزەکان</span>
-                <span>›</span>
-            </button>
-            <button class="menu-item" data-sec="azan" onclick="selectMenuSection('azan', this)">
-                <span>🕌 کاتی بانگ (هەولێر)</span>
                 <span>›</span>
             </button>
             <button class="menu-item" data-sec="tasks" onclick="selectMenuSection('tasks', this)">
@@ -888,20 +879,6 @@
             </div>
         </div>
 
-        <div id="sec-azan" class="section-panel">
-            <div class="card">
-                <div class="card-header">
-                    <span>🕌 کاتەکانی بانگ • هەولێر</span>
-                    <div style="display:flex; gap:6px;">
-                        <button type="button" class="btn-outline-mini" style="padding:6px 9px;" onclick="fetchErbilPrayerTimes(true)">نوێکردنەوە</button>
-                        <button type="button" class="btn-mini" onclick="enableErbilAzanNotifications()">🔔 بانگەکان</button>
-                    </div>
-                </div>
-                <div class="tx-sub" id="azanMetaInfo" style="margin-bottom:10px;">شاری هەولێر • کاتی ناوخۆیی</div>
-                <div id="azanTimesList"></div>
-            </div>
-        </div>
-
         <div id="sec-tasks" class="section-panel">
             <div class="card">
                 <div class="card-header">
@@ -1016,7 +993,7 @@
     </div>
 
     <script>
-        const KEY = 'jzdanakam_v2026_erbil_azan_v1';
+        const KEY = 'jzdanakam_v2026_backup_dl_v1';
         const ZIKRS = [
             'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ',
             'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
@@ -1032,24 +1009,11 @@
             { symbol: 'BTC/USD', name: 'بیتکۆین', price: 96400.00 }
         ];
 
-        const DEFAULT_ERBIL_AZAN = {
-            date: '',
-            Fajr: '05:28',
-            Sunrise: '06:58',
-            Dhuhr: '12:02',
-            Asr: '14:43',
-            Maghrib: '17:04',
-            Isha: '18:27'
-        };
-
         let state = {
             cashTxs: [],
             debtTxs: [],
             tasks: [],
             borsa: JSON.parse(JSON.stringify(DEFAULT_BORSA)),
-            azanTimes: JSON.parse(JSON.stringify(DEFAULT_ERBIL_AZAN)),
-            azanNotifiedDate: '',
-            azanNotifiedKeys: [],
             lightMode: false,
             tasbih: 0,
             tasbihPos: null,
@@ -1110,7 +1074,6 @@
             save();
             syncAuthGate();
             syncZikrExternalSchedules();
-            scheduleErbilAzanNotifications();
         }
 
         function skipAuthLogin() {
@@ -1118,7 +1081,6 @@
             save();
             syncAuthGate();
             syncZikrExternalSchedules();
-            scheduleErbilAzanNotifications();
         }
 
         function logoutAccount() {
@@ -1183,12 +1145,6 @@
 
         function getLocalISO(d = new Date()) {
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        }
-
-        function cleanTimeHHMM(raw) {
-            const m = toEngDigits(String(raw || '')).match(/(\d{1,2}):(\d{2})/);
-            if (!m) return '';
-            return `${String(m[1]).padStart(2, '0')}:${m[2]}`;
         }
 
         function getAudioContext() {
@@ -1288,96 +1244,13 @@
             } catch (e) {}
         }
 
-        async function fetchErbilPrayerTimes(showConfirm = false) {
-            const today = getLocalISO();
-            try {
-                const res = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Erbil&country=Iraq&method=3', { cache: 'no-store' });
-                if (res.ok) {
-                    const json = await res.json();
-                    const t = json && json.data && json.data.timings ? json.data.timings : null;
-                    if (t && t.Fajr && t.Dhuhr && t.Asr && t.Maghrib && t.Isha) {
-                        state.azanTimes = {
-                            date: today,
-                            Fajr: cleanTimeHHMM(t.Fajr),
-                            Sunrise: cleanTimeHHMM(t.Sunrise) || DEFAULT_ERBIL_AZAN.Sunrise,
-                            Dhuhr: cleanTimeHHMM(t.Dhuhr),
-                            Asr: cleanTimeHHMM(t.Asr),
-                            Maghrib: cleanTimeHHMM(t.Maghrib),
-                            Isha: cleanTimeHHMM(t.Isha)
-                        };
-                        save();
-                        await scheduleErbilAzanNotifications();
-                        if (showConfirm) {
-                            sendNativeNotification('کاتی بانگی هەولێر', `نوێ کرایەوە (${today}) ✓`, 1, 720099);
-                        }
-                        return;
-                    }
-                }
-            } catch (e) {}
-            if (!state.azanTimes || !state.azanTimes.Fajr) {
-                state.azanTimes = { ...DEFAULT_ERBIL_AZAN, date: today };
-                save();
-            }
-            if (showConfirm) {
-                sendNativeNotification('کاتی بانگی هەولێر', 'کاتە پاشەکەوتکراوەکانی هەولێر چالاکن ✓', 1, 720099);
-            }
-        }
-
-        async function scheduleErbilAzanNotifications() {
-            const capNotif = getCapLocalNotif();
-            if (!capNotif || typeof capNotif.schedule !== 'function') return;
-            const az = state.azanTimes || DEFAULT_ERBIL_AZAN;
-            const prayers = [
-                { id: 720001, name: 'بانگی بەیانی (هەولێر)', time: az.Fajr },
-                { id: 720002, name: 'بانگی نیوەڕۆ (هەولێر)', time: az.Dhuhr },
-                { id: 720003, name: 'بانگی عەسر (هەولێر)', time: az.Asr },
-                { id: 720004, name: 'بانگی مەغریب (هەولێر)', time: az.Maghrib },
-                { id: 720005, name: 'بانگی عیشا (هەولێر)', time: az.Isha }
-            ];
-            const now = Date.now();
-            const notifications = [];
-            for (const p of prayers) {
-                const hhmm = cleanTimeHHMM(p.time);
-                if (!hhmm) continue;
-                const [hh, mm] = hhmm.split(':').map(Number);
-                const target = new Date();
-                target.setHours(hh, mm, 0, 0);
-                if (target.getTime() <= now) {
-                    target.setDate(target.getDate() + 1);
-                }
-                notifications.push({
-                    id: p.id,
-                    title: `🕌 ${p.name}`,
-                    body: `کاتی بانگ هات لە هەولێر • ${hhmm}`,
-                    sound: 'default',
-                    schedule: { at: target }
-                });
-            }
-            if (notifications.length) {
-                try {
-                    await capNotif.schedule({ notifications });
-                } catch (e) {}
-            }
-        }
-
-        async function enableErbilAzanNotifications() {
-            const capNotif = getCapLocalNotif();
-            if (capNotif && typeof capNotif.requestPermissions === 'function') {
-                await capNotif.requestPermissions().catch(() => {});
-            }
-            await fetchErbilPrayerTimes(false);
-            await scheduleErbilAzanNotifications();
-            sendNativeNotification('🕌 بانگەکانی هەولێر', 'ئاگاداریی هەر پێنج بانگەکە بە کاتی هەولێر چالاک کرا ✓', 1, 720098);
-        }
-
         async function requestNotifPerm() {
             const capNotif = getCapLocalNotif();
             if (capNotif && typeof capNotif.requestPermissions === 'function') {
                 await capNotif.requestPermissions().catch(() => {});
             }
             await syncZikrExternalSchedules();
-            await scheduleErbilAzanNotifications();
-            sendNativeNotification('نۆتیفیکەیشنی دەرەکی', 'ئەرکەکان، زیکر و بانگەکانی هەولێر چالاکن ✓', 1, 709999);
+            sendNativeNotification('زیکر و نۆتیفیکەیشنی دەرەکی', ZIKRS[zikrIdx % ZIKRS.length], 1, 709999);
         }
 
         function openMenuDrawer() {
@@ -1400,7 +1273,6 @@
 
             closeMenuDrawer();
             if (secName === 'games') startCatcherGame();
-            if (secName === 'azan') fetchErbilPrayerTimes(false);
         }
 
         function nextZikr() {
@@ -1510,9 +1382,6 @@
             if (taskTimeEl && (force || !taskTimeEl.value)) {
                 taskTimeEl.value = now.toTimeString().slice(0, 5);
             }
-            if (lastDateISO && lastDateISO !== iso) {
-                fetchErbilPrayerTimes(false);
-            }
             lastDateISO = iso;
         }
 
@@ -1528,8 +1397,6 @@
                         debtTxs: Array.isArray(parsed.debtTxs) ? parsed.debtTxs : [],
                         tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
                         borsa: Array.isArray(parsed.borsa) && parsed.borsa.length ? parsed.borsa : JSON.parse(JSON.stringify(DEFAULT_BORSA)),
-                        azanTimes: parsed.azanTimes && parsed.azanTimes.Fajr ? parsed.azanTimes : JSON.parse(JSON.stringify(DEFAULT_ERBIL_AZAN)),
-                        azanNotifiedKeys: Array.isArray(parsed.azanNotifiedKeys) ? parsed.azanNotifiedKeys : [],
                         auth: parsed.auth && typeof parsed.auth === 'object' ? parsed.auth : state.auth
                     };
                 }
@@ -1799,7 +1666,6 @@
                 })),
                 tasks: state.tasks,
                 borsa: state.borsa,
-                azanTimes: state.azanTimes,
                 tasbih: parseAmt(state.tasbih)
             };
             return JSON.stringify(cleanBackup, null, 2);
@@ -2079,40 +1945,6 @@
             document.getElementById('g2048Board').innerHTML = b2048.flat().map(v => `<div class="g2048-cell">${v || ''}</div>`).join('');
         }
 
-        function renderAzanSection() {
-            const az = state.azanTimes || DEFAULT_ERBIL_AZAN;
-            const curTime = new Date().toTimeString().slice(0, 5);
-            const list = [
-                { key: 'Fajr', label: 'بانگی بەیانی', time: az.Fajr, isPrayer: true },
-                { key: 'Sunrise', label: 'خۆرهەڵاتن', time: az.Sunrise, isPrayer: false },
-                { key: 'Dhuhr', label: 'بانگی نیوەڕۆ', time: az.Dhuhr, isPrayer: true },
-                { key: 'Asr', label: 'بانگی عەسر', time: az.Asr, isPrayer: true },
-                { key: 'Maghrib', label: 'بانگی مەغریب', time: az.Maghrib, isPrayer: true },
-                { key: 'Isha', label: 'بانگی عیشا', time: az.Isha, isPrayer: true }
-            ];
-            let nextKey = '';
-            for (const item of list) {
-                if (item.isPrayer && item.time && item.time > curTime) {
-                    nextKey = item.key;
-                    break;
-                }
-            }
-            if (!nextKey) nextKey = 'Fajr';
-
-            document.getElementById('azanMetaInfo').textContent = `شاری هەولێر • بەروار: ${az.date || getLocalISO()}`;
-            document.getElementById('azanTimesList').innerHTML = list.map(item => `
-                <div class="azan-row ${item.key === nextKey ? 'next-azan' : ''}">
-                    <div>
-                        <div class="tx-name">${item.isPrayer ? '🕌' : '🌅'} ${item.label}</div>
-                        <div class="tx-sub">${item.key === nextKey ? 'بانگی داهاتوو لە هەولێر' : 'کاتی هەولێر'}</div>
-                    </div>
-                    <div class="tx-right">
-                        <span class="tx-val" style="color:${item.key === nextKey ? 'var(--gold)' : 'var(--blue)'};">${item.time || '--:--'}</span>
-                    </div>
-                </div>
-            `).join('');
-        }
-
         function render() {
             document.getElementById('tasbihCount').textContent = state.tasbih || 0;
             let iqd = 0, usd = 0, gIQD = 0, gUSD = 0, tIQD = 0, tUSD = 0;
@@ -2219,45 +2051,18 @@
                     `;
                 }).join('')
                 : '<div class="empty">هیچ نرخێک لە بۆرسەدا نییە.</div>';
-
-            renderAzanSection();
         }
 
         load();
         initMemoryGame();
         init2048Game();
-        fetchErbilPrayerTimes(false);
         syncZikrExternalSchedules();
-        scheduleErbilAzanNotifications();
         setInterval(() => syncDailyDate(false), 60000);
         setInterval(sendPeriodicZikrNative, 5 * 60 * 1000);
         setInterval(() => {
             const now = new Date();
             const curDate = getLocalISO(now);
             const curTime = now.toTimeString().slice(0, 5);
-
-            if (state.azanNotifiedDate !== curDate) {
-                state.azanNotifiedDate = curDate;
-                state.azanNotifiedKeys = [];
-            }
-
-            const az = state.azanTimes || DEFAULT_ERBIL_AZAN;
-            const prayerChecks = [
-                { key: 'Fajr', label: 'بانگی بەیانی (هەولێر)', time: az.Fajr },
-                { key: 'Dhuhr', label: 'بانگی نیوەڕۆ (هەولێر)', time: az.Dhuhr },
-                { key: 'Asr', label: 'بانگی عەسر (هەولێر)', time: az.Asr },
-                { key: 'Maghrib', label: 'بانگی مەغریب (هەولێر)', time: az.Maghrib },
-                { key: 'Isha', label: 'بانگی عیشا (هەولێر)', time: az.Isha }
-            ];
-            for (const p of prayerChecks) {
-                if (p.time === curTime && !state.azanNotifiedKeys.includes(p.key)) {
-                    state.azanNotifiedKeys.push(p.key);
-                    save();
-                    sendNativeNotification(`🕌 ${p.label}`, `کاتی بانگ هات لە هەولێر (${p.time})`, 1);
-                    break;
-                }
-            }
-
             for (const t of state.tasks) {
                 if (!t.done && !t.notified && t.date === curDate && t.time && t.time <= curTime) {
                     t.notified = true;

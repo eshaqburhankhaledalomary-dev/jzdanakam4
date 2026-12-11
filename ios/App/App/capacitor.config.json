@@ -1,0 +1,8 @@
+{
+	"appId": "com.jzdanakam.app",
+	"appName": "Jzdanakam",
+	"webDir": "www",
+	"packageClassList": [
+		"LocalNotificationsPlugin"
+	]
+}

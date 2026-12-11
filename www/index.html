@@ -1,1149 +1,1463 @@
 <!DOCTYPE html>
 <html lang="ckb" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Jzdanakam" />
-  <title>Jzdanakam</title>
-  <style>
-    :root {
-      --bg-top: #4b39a8;
-      --bg-mid: #146c94;
-      --bg-bot: #e6eef8;
-      --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --pill-bg: rgba(30, 41, 59, 0.45);
-      --pill-border: rgba(255, 255, 255, 0.22);
-      --pill-text: #ffffff;
-      --accent-grad: linear-gradient(90deg, #4f46e5 0%, #06b6d4 100%);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Jzdanakam">
+    <link rel="apple-touch-icon" href="./icon.png">
+    <link rel="icon" type="image/png" href="./icon.png">
+    <title>Jzdanakam - بەڕێوەبردنی دارایی</title>
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --gold: #f59e0b;
+            --gold-bg: #fef3c7;
+            --blue: #0284c7;
+            --blue-bg: #e0f2fe;
+            --pink: #ec4899;
+            --danger: #f43f5e;
+            --danger-bg: #ffe4e6;
+            --success: #10b981;
+            --success-bg: #d1fae5;
+            --bg-body: linear-gradient(135deg, #fdf4ff 0%, #eff6ff 35%, #ecfdf5 70%, #fffbeb 100%);
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --input-bg: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: rgba(203, 213, 225, 0.7);
+            --shadow: 0 12px 28px -6px rgba(124, 58, 237, 0.12);
+        }
 
-    body.dark {
-      --bg-top: #1d1649;
-      --bg-mid: #0a364d;
-      --bg-bot: #071222;
-      --surface: #0f1c33;
-      --surface-2: #162744;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.18);
-      --pill-bg: rgba(9, 19, 38, 0.62);
-      --pill-border: rgba(148, 197, 255, 0.22);
-      --pill-text: #f8fafc;
-    }
+        body.dark {
+            --bg-body: radial-gradient(circle at top left, #2e1065 0%, #1e1b4b 30%, #090d16 65%, #022c22 100%);
+            --card-bg: rgba(30, 41, 59, 0.88);
+            --input-bg: rgba(15, 23, 42, 0.88);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(99, 102, 241, 0.3);
+            --danger-bg: rgba(244, 63, 94, 0.2);
+            --success-bg: rgba(16, 185, 129, 0.2);
+            --blue-bg: rgba(14, 165, 233, 0.2);
+            --gold-bg: rgba(245, 158, 11, 0.2);
+            --shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.6);
+        }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
+        }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      overflow-x: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 36%, var(--bg-bot) 62%, var(--bg-bot) 100%);
-      min-height: 100vh;
-    }
+        html, body {
+            margin: 0;
+            background: var(--bg-body);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-size: 14px;
+            line-height: 1.45;
+            padding-bottom: 42px;
+            user-select: none;
+            -webkit-user-select: none;
+            min-height: 100vh;
+            overscroll-behavior-y: contain;
+        }
 
-    body {
-      padding-bottom: calc(44px + env(safe-area-inset-bottom));
-    }
+        #floatingTasbih {
+            position: fixed;
+            bottom: 24px;
+            left: 14px;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #8b5cf6 100%);
+            border: 2px solid #ffffff;
+            box-shadow: 0 10px 24px rgba(236, 72, 153, 0.45);
+            color: #ffffff;
+            z-index: 9500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: grab;
+            touch-action: none;
+        }
 
-    .app {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-    }
+        .ft-count { font-size: 16px; font-weight: 900; line-height: 1.05; pointer-events: none; }
+        .ft-lbl { font-size: 9px; font-weight: 800; margin-top: 1px; pointer-events: none; }
 
-    .header-zone {
-      padding: calc(12px + env(safe-area-inset-top)) 14px 16px;
-      background: linear-gradient(180deg, rgba(84, 52, 168, 0.72) 0%, rgba(16, 110, 148, 0.72) 68%, rgba(16, 150, 136, 0.45) 100%);
-      border-bottom-left-radius: 26px;
-      border-bottom-right-radius: 26px;
-    }
+        .ft-reset {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background: #0f172a;
+            color: #fbbf24;
+            border: 1.5px solid #fbbf24;
+            font-size: 10.5px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+        #menuDrawer {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 9997;
+            display: none;
+            justify-content: flex-start;
+        }
 
-    .left-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+        .menu-panel {
+            width: 270px;
+            max-width: 82vw;
+            height: 100%;
+            background: var(--card-bg);
+            color: var(--text-main);
+            padding: max(48px, calc(env(safe-area-inset-top) + 16px)) 14px 20px 14px;
+            box-shadow: 12px 0 32px rgba(0,0,0,0.35);
+            border-left: 1px solid var(--border);
+            overflow-y: auto;
+        }
 
-    .right-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+        .menu-item {
+            width: 100%;
+            padding: 12px 13px;
+            margin-bottom: 8px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 13.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
 
-    .icon-pill {
-      height: 36px;
-      min-width: 36px;
-      padding: 0 11px;
-      border-radius: 12px;
-      border: 1px solid var(--pill-border);
-      background: var(--pill-bg);
-      color: var(--pill-text);
-      font-size: 0.9rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
+        .menu-item.active {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: #ffffff;
+            border-color: transparent;
+        }
 
-    .brand-title {
-      color: #ffffff;
-      font-size: 1.08rem;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-    }
+        #appAlertToast, #receiptModal, #restoreModal {
+            position: fixed;
+            z-index: 10000;
+            display: none;
+        }
 
-    .salawat-bar {
-      width: 100%;
-      text-align: center;
-      color: #ffffff;
-      font-size: 0.95rem;
-      font-weight: 700;
-      padding: 9px 12px;
-      border-radius: 14px;
-      background: var(--pill-bg);
-      border: 1px solid var(--pill-border);
-      margin-bottom: 10px;
-    }
+        #appAlertToast {
+            top: max(58px, calc(env(safe-area-inset-top) + 10px));
+            left: 14px;
+            right: 14px;
+            max-width: 560px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #064e3b 0%, #0284c7 100%);
+            color: white;
+            border: 2px solid #fde047;
+            border-radius: 18px;
+            padding: 12px 14px;
+            box-shadow: 0 16px 36px rgba(0,0,0,0.45);
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
 
-    .cash-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+        #receiptModal, #restoreModal {
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
 
-    .cash-box {
-      background: var(--pill-bg);
-      border: 1px solid var(--pill-border);
-      border-radius: 15px;
-      padding: 10px 12px;
-      min-width: 0;
-    }
+        .receipt-card, .modal-box {
+            background: var(--card-bg);
+            color: var(--text-main);
+            width: 100%;
+            max-width: 410px;
+            border-radius: 24px;
+            padding: 20px;
+            border: 2px solid #7c3aed;
+        }
 
-    .cash-label {
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      text-align: right;
-    }
+        .receipt-card { background: #ffffff; color: #0f172a; }
 
-    .cash-val {
-      margin-top: 6px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #ffffff;
-      text-align: left;
-      direction: ltr;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #f1f5f9;
+        }
 
-    .market-strip {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 10px 12px;
+            border-radius: 13px;
+            border: 1.5px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 12px;
+            direction: ltr;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+            resize: vertical;
+        }
 
-    .strip-box {
-      background: var(--pill-bg);
-      border: 1px solid var(--pill-border);
-      border-radius: 14px;
-      padding: 8px 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 0.8rem;
-      color: #ffffff;
-      font-weight: 700;
-    }
+        .hero-header {
+            background: linear-gradient(135deg, #4c1d95 0%, #2563eb 38%, #0d9488 75%, #059669 100%);
+            padding: max(58px, calc(env(safe-area-inset-top) + 12px)) 14px 16px 14px;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+            color: white;
+        }
 
-    .usd-banner {
-      background: rgba(8, 35, 58, 0.65);
-      border: 1px solid var(--pill-border);
-      border-radius: 14px;
-      padding: 9px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 8px;
+        }
 
-    .usd-quotes {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      direction: ltr;
-      font-size: 0.76rem;
-    }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 900;
+        }
 
-    .q-sell {
-      color: #fde047;
-      font-weight: 800;
-    }
+        .brand-icon-img {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            background: #0f172a;
+        }
 
-    .q-buy {
-      color: #86efac;
-      font-weight: 800;
-    }
+        .header-actions { display: flex; align-items: center; gap: 6px; }
 
-    /* Drawer inside 3 lines */
-    .drawer {
-      display: none;
-      margin: 10px 12px 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
-    }
+        .icon-pill {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: white;
+            height: 32px;
+            min-width: 32px;
+            padding: 0 8px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+        }
 
-    .drawer.open {
-      display: block;
-    }
+        .date-pill {
+            background: rgba(15, 23, 42, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            padding: 5px 8px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 800;
+            direction: ltr;
+            color: #fef08a;
+        }
 
-    .drawer-section {
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
+        .zikr-banner {
+            background: rgba(15, 23, 42, 0.35);
+            border: 1px solid rgba(253, 224, 71, 0.45);
+            border-radius: 15px;
+            padding: 9px 11px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
 
-    .drawer-section:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
+        .zikr-text { font-size: 13.5px; font-weight: 800; color: #fef9c3; }
 
-    .drawer-heading {
-      font-size: 0.9rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
+        .wallet-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
 
-    .main-card {
-      margin: 12px 12px 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-    }
+        .wallet-box {
+            background: rgba(15, 23, 42, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 16px;
+            padding: 10px 12px;
+        }
 
-    .section-title {
-      text-align: center;
-      font-size: 0.98rem;
-      font-weight: 800;
-      margin: 0 0 12px;
-    }
+        .wallet-label { font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+        .wallet-value { font-size: 16px; font-weight: 900; direction: ltr; text-align: right; }
 
-    .mode-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+        .market-stack { display: flex; flex-direction: column; gap: 7px; }
+        .market-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 
-    .mode-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1.5px solid var(--border);
-      border-radius: 13px;
-      padding: 10px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
+        .gold-banner, .gas-banner, .fx-banner {
+            background: rgba(15, 23, 42, 0.48);
+            border: 1px solid rgba(251, 191, 36, 0.5);
+            border-radius: 14px;
+            padding: 8px 11px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            gap: 6px;
+        }
 
-    .mode-btn.active-expense {
-      border-color: #ef4444;
-      background: rgba(239, 68, 68, 0.08);
-    }
+        .gas-banner {
+            border-color: rgba(52, 211, 153, 0.55);
+            background: rgba(6, 78, 59, 0.45);
+        }
 
-    .mode-btn.active-income {
-      border-color: #10b981;
-      background: rgba(16, 185, 129, 0.08);
-    }
+        .fx-banner { border-color: rgba(56, 189, 248, 0.55); }
 
-    .field-group {
-      margin-bottom: 10px;
-    }
+        .ticker-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11.5px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
 
-    .field-label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-      text-align: right;
-      font-weight: 700;
-    }
+        .live-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #34d399;
+            box-shadow: 0 0 6px #34d399;
+        }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+        .ticker-val {
+            font-size: 13.5px;
+            font-weight: 900;
+            direction: ltr;
+            color: #fde047;
+            font-variant-numeric: tabular-nums;
+        }
 
-    input, select, button {
-      font-family: inherit;
-    }
+        .gas-banner .ticker-val { color: #6ee7b7; }
+        .fx-pills { display: flex; gap: 6px; direction: ltr; font-size: 11px; font-weight: 900; }
+        .fx-pill { padding: 2px 7px; border-radius: 8px; background: rgba(255,255,255,0.12); color: #fde047; }
 
-    .input-box {
-      width: 100%;
-      min-width: 0;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      outline: none;
-    }
+        .container { max-width: 580px; margin: 0 auto; padding: 12px; }
 
-    .input-box:focus {
-      border-color: #2563eb;
-    }
+        .card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
 
-    .num-ltr {
-      direction: ltr;
-      text-align: left;
-      font-weight: 700;
-    }
+        .card-header {
+            font-size: 14.5px;
+            font-weight: 900;
+            margin-bottom: 11px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
 
-    .submit-btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 12px;
-      background: var(--accent-grad);
-      color: #ffffff;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      margin-top: 6px;
-    }
+        .type-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .type-pill {
+            padding: 10px;
+            border-radius: 13px;
+            border: 1.5px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .type-pill.active[data-type="expense"] { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+        .type-pill.active[data-type="income"] { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+        .type-pill.active[data-type="debt_given"] { background: var(--blue-bg); border-color: var(--blue); color: var(--blue); }
+        .type-pill.active[data-type="debt_taken"] { background: var(--gold-bg); border-color: var(--gold); color: var(--gold); }
 
-    .btn-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .field { margin-bottom: 10px; }
+        label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
 
-    .sec-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+        input, select {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 13px;
+            border: 1.5px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 13.5px;
+            font-weight: 700;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
 
-    .pri-btn {
-      background: var(--accent-grad);
-      color: #ffffff;
-      border: none;
-      border-radius: 11px;
-      padding: 9px 10px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      width: 100%;
-    }
+        .btn-save {
+            width: 100%;
+            padding: 13px;
+            border-radius: 15px;
+            border: none;
+            background: linear-gradient(135deg, #7c3aed 0%, #2563eb 50%, #10b981 100%);
+            color: white;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+        }
 
-    .item-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+        .btn-mini {
+            padding: 7px 11px;
+            border-radius: 10px;
+            border: none;
+            background: var(--blue);
+            color: white;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
 
-    .item-name {
-      font-size: 0.86rem;
-      font-weight: 800;
-    }
+        .btn-outline-mini {
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
 
-    .item-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+        .totals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .total-box { padding: 12px; border-radius: 15px; border: 1px solid var(--border); }
+        .total-box.d-giv { background: var(--blue-bg); }
+        .total-box.d-tak { background: var(--gold-bg); }
+        .total-num { font-size: 13.5px; font-weight: 900; direction: ltr; text-align: right; margin-top: 2px; }
 
-    .item-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+        .tx-row, .task-row, .debt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 11px;
+            margin-bottom: 7px;
+            background: var(--input-bg);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            gap: 8px;
+        }
 
-    .amt-exp { color: #ef4444; font-weight: 800; font-size: 0.84rem; direction: ltr; }
-    .amt-inc { color: #10b981; font-weight: 800; font-size: 0.84rem; direction: ltr; }
-    .amt-debt { color: #f59e0b; font-weight: 800; font-size: 0.84rem; direction: ltr; }
+        .tx-name { font-size: 13.5px; font-weight: 800; }
+        .tx-sub { font-size: 11px; color: var(--text-muted); }
+        .tx-right { display: flex; align-items: center; gap: 5px; }
+        .tx-val { font-size: 13.5px; font-weight: 900; direction: ltr; }
 
-    .del-btn {
-      background: rgba(239, 68, 68, 0.15);
-      color: #ef4444;
-      border: none;
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+        .act-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--danger);
+            font-weight: 800;
+            cursor: pointer;
+        }
 
-    .mini-btn {
-      background: rgba(37, 99, 235, 0.15);
-      color: #3b82f6;
-      border: none;
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+        .game-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 11px; }
+        .game-tab-btn {
+            padding: 9px 6px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .game-tab-btn.active { border-color: var(--pink); color: var(--pink); }
+        .game-panel { display: none; }
+        .game-panel.active { display: block; }
 
-    .empty-msg {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-      padding: 10px 6px;
-    }
+        #catcherCanvas {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(180deg, #311042 0%, #1e1b4b 55%, #064e3b 100%);
+            border-radius: 14px;
+            display: block;
+            touch-action: none;
+        }
 
-    .toast {
-      position: fixed;
-      bottom: calc(16px + env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      z-index: 950;
-      display: none;
-    }
+        .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+        .mem-card {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            color: #fde047;
+            font-size: 20px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .mem-card.open { background: var(--input-bg); color: var(--text-main); border: 1.5px solid var(--success); }
 
-    /* Lock Screen Alert Modal */
-    .lock-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.76);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      z-index: 1000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
+        .g2048-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            background: #1e1b4b;
+            padding: 8px;
+            border-radius: 14px;
+            direction: ltr;
+        }
+        .g2048-cell {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.12);
+            color: #fde047;
+            font-size: 18px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .g2048-controls { display: grid; grid-template-columns: repeat(3, 52px); gap: 6px; justify-content: center; margin-top: 10px; direction: ltr; }
+        .dir-btn { height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text-main); font-size: 16px; font-weight: 900; cursor: pointer; }
 
-    .lock-box {
-      width: 100%;
-      max-width: 390px;
-      background: #0f172a;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 24px;
-      padding: 18px;
-    }
-
-    .lock-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      color: #38bdf8;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .lock-title {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .lock-desc {
-      font-size: 0.86rem;
-      color: #cbd5e1;
-      margin-bottom: 14px;
-      line-height: 1.5;
-    }
-  </style>
+        .section-panel { display: none; }
+        .section-panel.active { display: block; }
+        .empty { text-align: center; color: var(--text-muted); padding: 14px; font-size: 12.5px; }
+    </style>
 </head>
 <body>
-  <div class="app">
-    <div class="header-zone">
-      <div class="top-bar">
-        <div class="left-controls">
-          <button type="button" class="icon-pill" id="menuBtn" aria-label="مینیو">☰</button>
-          <button type="button" class="icon-pill" id="themeBtn" aria-label="دۆخی ڕووناک/تاریک">🌙</button>
-        </div>
-        <div class="right-controls">
-          <span class="brand-title">Jzdanakam</span>
-          <button type="button" class="icon-pill" id="helpBtn" aria-label="یارمەتی">?</button>
-        </div>
-      </div>
 
-      <div class="salawat-bar">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div>
-
-      <div class="cash-grid">
-        <div class="cash-box">
-          <div class="cash-label">باڵانسی کاش (USD)</div>
-          <div class="cash-val" id="cashUsd">$0.00</div>
-        </div>
-        <div class="cash-box">
-          <div class="cash-label">باڵانسی کاش (IQD)</div>
-          <div class="cash-val" id="cashIqd">0</div>
-        </div>
-      </div>
-
-      <div class="market-strip">
-        <div class="strip-box">
-          <span>🏅 ئۆنسەی زێڕ:</span>
-          <span id="goldVal" style="direction:ltr;">...</span>
-        </div>
-        <div class="strip-box">
-          <span>⛽ گاز:</span>
-          <span id="gasVal" style="direction:ltr;">$3.15</span>
-        </div>
-      </div>
-
-      <div class="usd-banner">
-        <span>💵 $100:</span>
-        <div class="usd-quotes">
-          <span class="q-sell" id="sellVal">فرۆشتن: 151,720</span>
-          <span class="q-buy" id="buyVal">کڕین: 151,470</span>
-        </div>
-      </div>
+    <div id="floatingTasbih">
+        <button class="ft-reset" id="ftResetBtn" title="سفرکردنەوە">↺</button>
+        <div class="ft-count" id="tasbihCount">0</div>
+        <div class="ft-lbl">📿 تەسبیح</div>
     </div>
 
-    <!-- Drawer inside 3 lines (Debts, Market Rates, Backup, Task Alarm & Lock-Screen) -->
-    <div class="drawer" id="drawer">
-      <div class="drawer-section">
-        <div class="drawer-heading">قەرزەکان</div>
-        <div class="row-2" style="margin-bottom:8px;">
-          <input type="text" id="debtPerson" class="input-box" placeholder="ناوی کەس یان وردەکاری..." />
-          <select id="debtCurrency" class="input-box">
-            <option value="IQD">دینار (IQD)</option>
-            <option value="USD">دۆلار (USD)</option>
-          </select>
-        </div>
-        <div class="row-2" style="margin-bottom:8px;">
-          <input type="text" id="debtAmount" inputmode="decimal" lang="en" class="input-box num-ltr" placeholder="0" />
-          <select id="debtKind" class="input-box">
-            <option value="owed_to_me">قەرز لای خەڵک (بۆ من)</option>
-            <option value="i_owe">قەرز لەسەر من</option>
-          </select>
-        </div>
-        <button type="button" class="pri-btn" id="addDebtBtn">تۆمارکردنی قەرز</button>
-        <div id="debtList" style="margin-top:8px;"></div>
-      </div>
+    <div id="menuDrawer" onclick="if(event.target===this) closeMenuDrawer()">
+        <div class="menu-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <div style="display:flex; align-items:center; gap:8px; font-weight:900; font-size:15px;">
+                    <img src="./icon.png" alt="Jzdanakam" style="width:30px; height:30px; border-radius:8px; object-fit:cover;">
+                    <span>بەشەکانی Jzdanakam</span>
+                </div>
+                <button class="act-btn" onclick="closeMenuDrawer()">✕</button>
+            </div>
 
-      <div class="drawer-section">
-        <div class="drawer-heading">نرخی دۆلار (هەولێر) و بۆرسە</div>
-        <div class="row-2" style="margin-bottom:8px;">
-          <div>
-            <label class="field-label">فرۆشتنی $100 (IQD)</label>
-            <input type="text" id="sellInput" inputmode="decimal" lang="en" class="input-box num-ltr" value="151720" />
-          </div>
-          <div>
-            <label class="field-label">کڕینی $100 (IQD)</label>
-            <input type="text" id="buyInput" inputmode="decimal" lang="en" class="input-box num-ltr" value="151470" />
-          </div>
+            <button class="menu-item active" data-sec="home" onclick="selectMenuSection('home', this)">
+                <span>🏠 سەرەکی (خەرجی و داهات)</span>
+                <span>›</span>
+            </button>
+            <button class="menu-item" data-sec="debts" onclick="selectMenuSection('debts', this)">
+                <span>🤝 قەرزەکان</span>
+                <span>›</span>
+            </button>
+            <button class="menu-item" data-sec="tasks" onclick="selectMenuSection('tasks', this)">
+                <span>🔔 ئەرک و ئاگاداری</span>
+                <span>›</span>
+            </button>
+            <button class="menu-item" data-sec="games" onclick="selectMenuSection('games', this)">
+                <span>🎮 یاری</span>
+                <span>›</span>
+            </button>
+            <button class="menu-item" data-sec="backup" onclick="selectMenuSection('backup', this)">
+                <span>💾 باکئەپ (کۆپی و هێنانەوە)</span>
+                <span>›</span>
+            </button>
         </div>
-        <div class="row-2">
-          <div>
-            <label class="field-label">ئۆنسەی زێڕ ($)</label>
-            <input type="text" id="goldInput" inputmode="decimal" lang="en" class="input-box num-ltr" placeholder="2745" />
-          </div>
-          <div>
-            <label class="field-label">گاز ($)</label>
-            <input type="text" id="gasInput" inputmode="decimal" lang="en" class="input-box num-ltr" value="3.15" />
-          </div>
-        </div>
-      </div>
-
-      <div class="drawer-section">
-        <div class="drawer-heading">کات دانانی ئەرک و نۆتیفیکەیشنی لۆک سکرین</div>
-        <div class="field-group">
-          <input type="text" id="alarmTitle" class="input-box" placeholder="ناوی ئەرک..." />
-        </div>
-        <div class="row-2" style="margin-bottom:8px;">
-          <input type="date" id="alarmDate" class="input-box" />
-          <input type="time" id="alarmTime" class="input-box" />
-        </div>
-        <button type="button" class="pri-btn" id="addAlarmBtn">دانانی کاتی نۆتیفیکەیشن</button>
-        <div class="btn-2">
-          <button type="button" class="sec-btn" id="permBtn">مۆڵەتی نۆتیفیکەیشن</button>
-          <button type="button" class="sec-btn" id="testLockBtn">تاقیکردنەوەی لۆک سکرین</button>
-        </div>
-        <div id="alarmList" style="margin-top:8px;"></div>
-      </div>
-
-      <div class="drawer-section">
-        <div class="drawer-heading">باکئەپ و هاوردەکردن (بێ تێکەڵبوون)</div>
-        <div class="btn-2">
-          <button type="button" class="sec-btn" id="exportBtn">باکئەپ (JSON)</button>
-          <button type="button" class="sec-btn" id="importBtn">هاوردەکردنی باکئەپ</button>
-          <input type="file" id="importInput" accept=".json,application/json" style="display:none;" />
-        </div>
-      </div>
     </div>
 
-    <!-- Main Form Card (Matches Screenshot) -->
-    <form class="main-card" id="txForm">
-      <div class="section-title">💸 تۆمارکردنی خەرجی یان داهات</div>
-
-      <div class="mode-grid">
-        <button type="button" class="mode-btn" id="incomeBtn">🟢 داهات</button>
-        <button type="button" class="mode-btn active-expense" id="expenseBtn">🔴 خەرجی</button>
-      </div>
-
-      <div class="row-2 field-group">
+    <div id="appAlertToast">
         <div>
-          <label class="field-label" for="txCurrency">دراو</label>
-          <select id="txCurrency" class="input-box">
-            <option value="IQD">دینار (IQD)</option>
-            <option value="USD">دۆلار (USD)</option>
-          </select>
+            <div style="font-size:11px; color:#fde047; font-weight:800;" id="alertTitle">🔔 ئاگادارکردنەوە</div>
+            <div id="alertBody" style="font-size:13px; font-weight:900; margin-top:2px;"></div>
         </div>
-        <div>
-          <label class="field-label" for="txAmount">بڕی پاره</label>
-          <input type="text" id="txAmount" inputmode="decimal" lang="en" class="input-box num-ltr" placeholder="0" required />
-        </div>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="txNote">بابەت / ناو</label>
-        <input type="text" id="txNote" class="input-box" placeholder="بۆ نموونە: بازار، مووچه..." />
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="txDate">بەروار</label>
-        <input type="date" id="txDate" class="input-box" />
-      </div>
-
-      <button type="submit" class="submit-btn">پاشەکەوتکردن ✓</button>
-    </form>
-
-    <!-- Transactions List -->
-    <div class="main-card">
-      <div class="section-title">لیستی تۆمارەکان</div>
-      <div id="txList"></div>
+        <button onclick="document.getElementById('appAlertToast').style.display='none'" style="background:#fde047; color:#0f172a; border:none; border-radius:9px; padding:6px 11px; font-weight:900; cursor:pointer;">باشە ✓</button>
     </div>
-  </div>
 
-  <!-- Lock Screen Notification Modal -->
-  <div class="lock-overlay" id="lockOverlay">
-    <div class="lock-box">
-      <div class="lock-head">
-        <span>LOCK SCREEN • JZDANAKAM</span>
-        <span id="lockTime"></span>
-      </div>
-      <div class="lock-title" id="lockTitle">ئاگادارکردنەوە</div>
-      <div class="lock-desc" id="lockDesc">کاتی ئەرکەکەت هاتووە.</div>
-      <div class="btn-2">
-        <button type="button" class="sec-btn" id="snoozeBtn">دواخستن ٥ خولەک</button>
-        <button type="button" class="pri-btn" id="closeLockBtn">تەواو</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    const KEYS = {
-      tx: 'jzdanakam_real_tx_v1',
-      debts: 'jzdanakam_real_debts_v1',
-      alarms: 'jzdanakam_real_alarms_v1',
-      rates: 'jzdanakam_real_rates_v1',
-      theme: 'jzdanakam_real_theme_v1'
-    };
-
-    const todayStr = new Date().toISOString().slice(0, 10);
-
-    let state = {
-      tx: readJson(KEYS.tx, []),
-      debts: readJson(KEYS.debts, []),
-      alarms: readJson(KEYS.alarms, []),
-      rates: readJson(KEYS.rates, { sell: 151720, buy: 151470, gold: '', gas: 3.15 }),
-      theme: localStorage.getItem(KEYS.theme) || 'light',
-      mode: 'expense',
-      activeAlarmId: null
-    };
-
-    function readJson(k, fallback) {
-      try {
-        const v = JSON.parse(localStorage.getItem(k) || 'null');
-        return v ?? fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
-    function num(v) {
-      const n = parseFloat(String(v ?? '').replace(/,/g, '').trim());
-      return Number.isFinite(n) ? n : 0;
-    }
-
-    function fmtInt(n) {
-      return Math.round(n).toLocaleString('en-US');
-    }
-
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, c => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[c]));
-    }
-
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.display = 'block';
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
-    }
-
-    function playTone() {
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new Ctx();
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
-        o.frequency.value = 880;
-        g.gain.value = 0.12;
-        o.connect(g);
-        g.connect(ctx.destination);
-        o.start();
-        o.stop(ctx.currentTime + 0.25);
-      } catch {}
-    }
-
-    function save() {
-      localStorage.setItem(KEYS.tx, JSON.stringify(state.tx));
-      localStorage.setItem(KEYS.debts, JSON.stringify(state.debts));
-      localStorage.setItem(KEYS.alarms, JSON.stringify(state.alarms));
-      localStorage.setItem(KEYS.rates, JSON.stringify(state.rates));
-      localStorage.setItem(KEYS.theme, state.theme);
-    }
-
-    // Init inputs
-    document.getElementById('txDate').value = todayStr;
-    document.getElementById('alarmDate').value = todayStr;
-    document.getElementById('alarmTime').value = new Date(Date.now() + 60000).toTimeString().slice(0, 5);
-    document.getElementById('sellInput').value = state.rates.sell;
-    document.getElementById('buyInput').value = state.rates.buy;
-    document.getElementById('goldInput').value = state.rates.gold;
-    document.getElementById('gasInput').value = state.rates.gas;
-
-    function applyTheme() {
-      document.body.classList.toggle('dark', state.theme === 'dark');
-      document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
-    }
-
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      applyTheme();
-      save();
-    });
-
-    document.getElementById('menuBtn').addEventListener('click', () => {
-      document.getElementById('drawer').classList.toggle('open');
-    });
-
-    document.getElementById('helpBtn').addEventListener('click', () => {
-      toast('خەرجی و داهات لێرە تۆمار بکە؛ قەرز، نرخی دۆلار، باکئەپ و کاتی نۆتیفیکەیشن لە مینیوی ☰ دانراون');
-    });
-
-    // Mode buttons
-    const expBtn = document.getElementById('expenseBtn');
-    const incBtn = document.getElementById('incomeBtn');
-
-    function syncModeButtons() {
-      expBtn.classList.toggle('active-expense', state.mode === 'expense');
-      incBtn.classList.toggle('active-income', state.mode === 'income');
-    }
-
-    expBtn.addEventListener('click', () => { state.mode = 'expense'; syncModeButtons(); });
-    incBtn.addEventListener('click', () => { state.mode = 'income'; syncModeButtons(); });
-
-    // Rates sync
-    ['sellInput', 'buyInput', 'goldInput', 'gasInput'].forEach(id => {
-      document.getElementById(id).addEventListener('input', () => {
-        state.rates.sell = num(document.getElementById('sellInput').value) || 151720;
-        state.rates.buy = num(document.getElementById('buyInput').value) || 151470;
-        state.rates.gold = document.getElementById('goldInput').value.trim();
-        state.rates.gas = num(document.getElementById('gasInput').value) || 3.15;
-        renderTopStrip();
-        save();
-      });
-    });
-
-    function renderTopStrip() {
-      document.getElementById('sellVal').textContent = 'فرۆشتن: ' + fmtInt(state.rates.sell);
-      document.getElementById('buyVal').textContent = 'کڕین: ' + fmtInt(state.rates.buy);
-      document.getElementById('goldVal').textContent = state.rates.gold ? ('$' + state.rates.gold) : '...';
-      document.getElementById('gasVal').textContent = '$' + Number(state.rates.gas || 3.15).toFixed(2);
-    }
-
-    function renderCash() {
-      let usd = 0, iqd = 0;
-      for (const item of state.tx) {
-        const sign = item.mode === 'income' ? 1 : -1;
-        const a = num(item.amount);
-        if (item.currency === 'USD') usd += sign * a;
-        else iqd += sign * a;
-      }
-      document.getElementById('cashUsd').textContent = (usd < 0 ? '-' : '') + '$' + Math.abs(usd).toFixed(2);
-      document.getElementById('cashIqd').textContent = (iqd < 0 ? '-' : '') + fmtInt(Math.abs(iqd));
-    }
-
-    function renderTxList() {
-      const el = document.getElementById('txList');
-      if (!state.tx.length) {
-        el.innerHTML = '<div class="empty-msg">هیچ تۆمارێک نییە</div>';
-        return;
-      }
-      el.innerHTML = state.tx.map(t => {
-        const isInc = t.mode === 'income';
-        const amtText = t.currency === 'USD' ? '$' + num(t.amount).toFixed(2) : fmtInt(num(t.amount)) + ' IQD';
-        return `
-          <div class="item-card">
-            <div>
-              <div class="item-name">${t.note ? esc(t.note) : (isInc ? 'داهات' : 'خەرجی')}</div>
-              <div class="item-sub">${isInc ? 'داهات' : 'خەرجی'} • ${esc(t.date || todayStr)}</div>
-            </div>
-            <div class="item-right">
-              <span class="${isInc ? 'amt-inc' : 'amt-exp'}">${isInc ? '+' : '-'}${amtText}</span>
-              <button type="button" class="del-btn" onclick="delTx('${esc(t.id)}')">سڕینەوە</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // Add TX
-    document.getElementById('txForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const amount = num(document.getElementById('txAmount').value);
-      if (amount <= 0) {
-        toast('بڕی پاره بنووسە');
-        return;
-      }
-      state.tx.unshift({
-        id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        mode: state.mode,
-        currency: document.getElementById('txCurrency').value,
-        amount,
-        note: document.getElementById('txNote').value.trim(),
-        date: document.getElementById('txDate').value || todayStr
-      });
-      document.getElementById('txAmount').value = '';
-      document.getElementById('txNote').value = '';
-      renderAll();
-      toast('پاشەکەوت کرا');
-    });
-
-    window.delTx = id => {
-      state.tx = state.tx.filter(x => x.id !== id);
-      renderAll();
-    };
-
-    // Debts in 3-line drawer
-    document.getElementById('addDebtBtn').addEventListener('click', () => {
-      const person = document.getElementById('debtPerson').value.trim();
-      const amount = num(document.getElementById('debtAmount').value);
-      if (!person || amount <= 0) {
-        toast('ناو و بڕی قەرز بنووسە');
-        return;
-      }
-      state.debts.unshift({
-        id: 'db_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        person,
-        amount,
-        currency: document.getElementById('debtCurrency').value,
-        kind: document.getElementById('debtKind').value
-      });
-      document.getElementById('debtPerson').value = '';
-      document.getElementById('debtAmount').value = '';
-      renderDebts();
-      save();
-      toast('قەرز تۆمار کرا');
-    });
-
-    function renderDebts() {
-      const el = document.getElementById('debtList');
-      if (!state.debts.length) {
-        el.innerHTML = '<div class="empty-msg">هیچ قەرزێک تۆمار نەکراوە</div>';
-        return;
-      }
-      el.innerHTML = state.debts.map(d => {
-        const amtText = d.currency === 'USD' ? '$' + num(d.amount).toFixed(2) : fmtInt(num(d.amount)) + ' IQD';
-        const kindLabel = d.kind === 'owed_to_me' ? 'بۆ من' : 'لەسەر من';
-        return `
-          <div class="item-card">
-            <div>
-              <div class="item-name">${esc(d.person)}</div>
-              <div class="item-sub">${kindLabel}</div>
-            </div>
-            <div class="item-right">
-              <span class="amt-debt">${amtText}</span>
-              <button type="button" class="del-btn" onclick="delDebt('${esc(d.id)}')">سڕینەوە</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    window.delDebt = id => {
-      state.debts = state.debts.filter(x => x.id !== id);
-      renderDebts();
-      save();
-    };
-
-    // Alarms & Lock-screen notification
-    document.getElementById('addAlarmBtn').addEventListener('click', () => {
-      const title = document.getElementById('alarmTitle').value.trim();
-      const date = document.getElementById('alarmDate').value;
-      const time = document.getElementById('alarmTime').value;
-      if (!title || !date || !time) {
-        toast('ناو و بەروار و کات دیاری بکە');
-        return;
-      }
-      state.alarms.unshift({
-        id: 'al_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        title,
-        date,
-        time,
-        fired: false
-      });
-      document.getElementById('alarmTitle').value = '';
-      renderAlarms();
-      save();
-      toast('کاتی نۆتیفیکەیشن دانرا');
-    });
-
-    function renderAlarms() {
-      const el = document.getElementById('alarmList');
-      if (!state.alarms.length) {
-        el.innerHTML = '<div class="empty-msg">هیچ ئەرکێک بە کات دانەنراوە</div>';
-        return;
-      }
-      el.innerHTML = state.alarms.map(a => `
-        <div class="item-card">
-          <div>
-            <div class="item-name">${esc(a.title)}</div>
-            <div class="item-sub">${esc(a.date)} • ${esc(a.time)}</div>
-          </div>
-          <div class="item-right">
-            <button type="button" class="mini-btn" onclick="openLock('${esc(a.id)}')">پیشاندان</button>
-            <button type="button" class="del-btn" onclick="delAlarm('${esc(a.id)}')">سڕینەوە</button>
-          </div>
+    <div id="receiptModal" onclick="if(event.target===this) document.getElementById('receiptModal').style.display='none'">
+        <div class="receipt-card">
+            <div style="text-align:center; font-weight:900; font-size:15px; color:#4c1d95; margin-bottom:10px;">💎 پسوڵەی قەرز - Jzdanakam</div>
+            <div id="receiptBody"></div>
+            <button class="btn-save" style="margin-top:12px; padding:10px;" onclick="document.getElementById('receiptModal').style.display='none'">داخستن</button>
         </div>
-      `).join('');
-    }
+    </div>
 
-    window.delAlarm = id => {
-      state.alarms = state.alarms.filter(x => x.id !== id);
-      renderAlarms();
-      save();
-    };
+    <div id="restoreModal" onclick="if(event.target===this) closeRestoreModal()">
+        <div class="modal-box">
+            <div style="font-weight:900; font-size:15px; margin-bottom:10px;">📤 هێنانەوەی باکئەپ (Restore)</div>
+            <div class="field">
+                <label>هەڵبژاردنی فایلی باکئەپ (.json)</label>
+                <input type="file" id="restoreFileInput" accept=".json,application/json,text/plain" onchange="handleRestoreFile(event)">
+            </div>
+            <div class="field">
+                <label>یان پەیستکردنی دەقی باکئەپ (JSON)</label>
+                <textarea id="restoreJsonText" placeholder='{"txs":[...],"tasks":[...]}'></textarea>
+            </div>
+            <div class="row-2" style="margin-bottom:0;">
+                <button class="btn-save" style="padding:10px;" onclick="applyRestoreFromText()">هێنانەوە ✓</button>
+                <button class="btn-outline-mini" onclick="closeRestoreModal()">داخستن</button>
+            </div>
+        </div>
+    </div>
 
-    function showLockModal(title, desc, alarmId) {
-      state.activeAlarmId = alarmId;
-      document.getElementById('lockTitle').textContent = title;
-      document.getElementById('lockDesc').textContent = desc;
-      document.getElementById('lockTime').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      document.getElementById('lockOverlay').style.display = 'flex';
-      playTone();
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try { new Notification(title, { body: desc }); } catch {}
-      }
-    }
+    <div class="hero-header">
+        <div class="top-bar">
+            <div class="brand">
+                <img src="./icon.png" alt="Jzdanakam" class="brand-icon-img">
+                <span style="direction:ltr;">Jzdanakam</span>
+            </div>
+            <div class="header-actions">
+                <button class="icon-pill" onclick="toggleDark()" id="darkBtn">🌙</button>
+                <div class="date-pill" id="todayDate"></div>
+                <button class="icon-pill" onclick="openMenuDrawer()" title="بەشەکان">☰</button>
+            </div>
+        </div>
 
-    window.openLock = id => {
-      const found = state.alarms.find(x => x.id === id);
-      if (found) showLockModal(found.title, `کاتی ئەرک: ${found.date} • ${found.time}`, found.id);
-    };
+        <div class="zikr-banner" onclick="nextZikr()">
+            <div class="zikr-text" id="zikrText">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div>
+        </div>
 
-    document.getElementById('testLockBtn').addEventListener('click', () => {
-      showLockModal('نۆتیفیکەیشنی لۆک سکرین', 'ئاگادارکردنەوەی ئەرکەکانی جزدانەکەم بە شێوازی لۆک سکرین.', null);
-    });
+        <div class="wallet-grid">
+            <div class="wallet-box">
+                <div class="wallet-label">باڵانسی کاش (IQD)</div>
+                <div class="wallet-value" id="balIQD">0</div>
+            </div>
+            <div class="wallet-box">
+                <div class="wallet-label">باڵانسی کاش (USD)</div>
+                <div class="wallet-value" id="balUSD">$0.00</div>
+            </div>
+        </div>
 
-    document.getElementById('permBtn').addEventListener('click', async () => {
-      if (!('Notification' in window)) {
-        toast('نۆتیفیکەیشنی ناوخۆیی چالاکە');
-        return;
-      }
-      const p = await Notification.requestPermission();
-      toast(p === 'granted' ? 'مۆڵەت درا' : 'لۆک سکرینی ناوخۆیی چالاکە');
-    });
+        <div class="market-stack">
+            <div class="market-row-2">
+                <div class="gold-banner" onclick="fetchGoldOunce()">
+                    <div class="ticker-label">
+                        <span class="live-dot"></span>
+                        <span>🥇 ئۆنسەی زێڕ:</span>
+                    </div>
+                    <span class="ticker-val" id="goldOzPrice">...</span>
+                </div>
 
-    document.getElementById('closeLockBtn').addEventListener('click', () => {
-      state.activeAlarmId = null;
-      document.getElementById('lockOverlay').style.display = 'none';
-    });
+                <div class="gas-banner" onclick="fetchOrEditGas()">
+                    <div class="ticker-label">
+                        <span class="live-dot"></span>
+                        <span>⛽ گاز:</span>
+                    </div>
+                    <span class="ticker-val" id="gasPrice">$3.15</span>
+                </div>
+            </div>
 
-    document.getElementById('snoozeBtn').addEventListener('click', () => {
-      if (state.activeAlarmId) {
-        const a = state.alarms.find(x => x.id === state.activeAlarmId);
-        if (a) {
-          const [h, m] = a.time.split(':').map(Number);
-          const d = new Date();
-          d.setHours(h || 0, (m || 0) + 5, 0, 0);
-          a.date = d.toISOString().slice(0, 10);
-          a.time = d.toTimeString().slice(0, 5);
-          a.fired = false;
-          save();
-          renderAlarms();
+            <div class="fx-banner" onclick="editFx()">
+                <span style="font-size:12px; font-weight:800;">💵 $100:</span>
+                <div class="fx-pills">
+                    <span class="fx-pill" id="fxBuy">کڕین: 151,470</span>
+                    <span class="fx-pill" id="fxSell">فرۆشتن: 151,720</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="sec-home" class="section-panel active">
+            <div class="card">
+                <div class="card-header">💸 تۆمارکردنی خەرجی یان داهات</div>
+                <div class="type-grid-2">
+                    <button class="type-pill active" data-type="expense" onclick="setCashType('expense', this)">🔴 خەرجی</button>
+                    <button class="type-pill" data-type="income" onclick="setCashType('income', this)">🟢 داهات</button>
+                </div>
+                <div class="row-2">
+                    <div>
+                        <label>بڕی پارە</label>
+                        <input type="text" id="amount" inputmode="decimal" placeholder="0" oninput="formatNumInput(this)">
+                    </div>
+                    <div>
+                        <label>دراو</label>
+                        <select id="currency">
+                            <option value="IQD">دینار (IQD)</option>
+                            <option value="USD">دۆلار ($)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>بابەت / ناو</label>
+                    <input type="text" id="title" placeholder="بۆ نموونە: بازاڕ، مووچە...">
+                </div>
+                <div class="field">
+                    <label>بەروار</label>
+                    <input type="date" id="txDate">
+                </div>
+                <button class="btn-save" onclick="saveCashTx()">پاشەکەوتکردن ✓</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span>🧾 تۆمارەکان</span>
+                    <span style="font-size:12px; color:var(--text-muted);" id="txCount">0 تۆمار</span>
+                </div>
+                <div id="txList"></div>
+            </div>
+        </div>
+
+        <div id="sec-debts" class="section-panel">
+            <div class="card">
+                <div class="card-header">
+                    <span>📊 پوختەی قەرزەکان</span>
+                    <button class="btn-outline-mini" style="padding:5px 9px; font-size:11px;" onclick="selectMenuSection('home')">گەڕانەوە بۆ سەرەکی</button>
+                </div>
+                <div class="totals-grid">
+                    <div class="total-box d-giv">
+                        <div style="font-size:12px; font-weight:800; color:var(--blue);">🔵 قەرزم لای خەڵک</div>
+                        <div class="total-num" id="dGivenIQD">0 IQD</div>
+                        <div class="total-num" id="dGivenUSD">$0.00</div>
+                    </div>
+                    <div class="total-box d-tak">
+                        <div style="font-size:12px; font-weight:800; color:var(--gold);">🟠 قەرز لەسەرم</div>
+                        <div class="total-num" id="dTakenIQD">0 IQD</div>
+                        <div class="total-num" id="dTakenUSD">$0.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">🤝 تۆمارکردنی قەرز</div>
+                <div class="type-grid-2">
+                    <button class="type-pill active" data-type="debt_given" onclick="setDebtType('debt_given', this)">🔵 قەرز لای خەڵک</button>
+                    <button class="type-pill" data-type="debt_taken" onclick="setDebtType('debt_taken', this)">🟠 قەرز لەسەرم</button>
+                </div>
+                <div class="row-2">
+                    <div>
+                        <label>بڕی قەرز</label>
+                        <input type="text" id="debtAmount" inputmode="decimal" placeholder="0" oninput="formatNumInput(this)">
+                    </div>
+                    <div>
+                        <label>دراو</label>
+                        <select id="debtCurrency">
+                            <option value="IQD">دینار (IQD)</option>
+                            <option value="USD">دۆلار ($)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>ناوی کەسەکە</label>
+                    <input type="text" id="debtPerson" placeholder="ناوی کەسەکە...">
+                </div>
+                <button class="btn-save" onclick="saveDebtTx()">تۆمارکردنی قەرز ✓</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">📋 لیستی قەرزەکان</div>
+                <div id="debtList"></div>
+            </div>
+        </div>
+
+        <div id="sec-tasks" class="section-panel">
+            <div class="card">
+                <div class="card-header">
+                    <span>🔔 ئەرک و نۆتیفیکەیشنی شاشە کوژاوە</span>
+                    <button class="btn-mini" onclick="requestNotifPerm()">چالاککردن</button>
+                </div>
+                <div class="field">
+                    <label>ئەرکی نوێ</label>
+                    <input type="text" id="taskTitle" placeholder="ناوی ئەرک بنووسە..." onkeypress="if(event.key==='Enter') addTask()">
+                </div>
+                <button class="btn-save" onclick="addTask()">زیادکردنی ئەرک +</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">📋 لیستی ئەرکەکان</div>
+                <div id="taskList"></div>
+            </div>
+        </div>
+
+        <div id="sec-games" class="section-panel">
+            <div class="game-tabs">
+                <button class="game-tab-btn active" onclick="switchGame('catcher', this)">💎 ڕاوکردن</button>
+                <button class="game-tab-btn" onclick="switchGame('memory', this)">🧠 بیرەوەری</button>
+                <button class="game-tab-btn" onclick="switchGame('g2048', this)">🔢 2048</button>
+            </div>
+
+            <div id="game-catcher" class="game-panel active card">
+                <div class="card-header">
+                    <span>💎 ڕاوکردنی زێڕ</span>
+                    <span id="catcherScore">خاڵ: 0</span>
+                </div>
+                <canvas id="catcherCanvas" width="360" height="240"></canvas>
+                <button class="btn-save" style="margin-top:9px; padding:10px;" onclick="startCatcherGame()">دەستپێکردن ▶️</button>
+            </div>
+
+            <div id="game-memory" class="game-panel card">
+                <div class="card-header"><span>🧠 بیرەوەری</span></div>
+                <div class="mem-grid" id="memGrid"></div>
+                <button class="btn-save" style="margin-top:10px; padding:10px;" onclick="initMemoryGame()">یاری نوێ ↻</button>
+            </div>
+
+            <div id="game-g2048" class="game-panel card">
+                <div class="card-header">
+                    <span>🔢 2048</span>
+                    <span id="g2048Score">خاڵ: 0</span>
+                </div>
+                <div class="g2048-board" id="g2048Board"></div>
+                <div class="g2048-controls">
+                    <div></div>
+                    <button class="dir-btn" onclick="move2048('up')">↑</button>
+                    <div></div>
+                    <button class="dir-btn" onclick="move2048('left')">←</button>
+                    <button class="dir-btn" onclick="move2048('down')">↓</button>
+                    <button class="dir-btn" onclick="move2048('right')">→</button>
+                </div>
+                <button class="btn-save" style="margin-top:10px; padding:10px;" onclick="init2048Game()">دەستپێکردنەوە ↻</button>
+            </div>
+        </div>
+
+        <div id="sec-backup" class="section-panel">
+            <div class="card">
+                <div class="card-header">💾 باکئەپ و ئایکۆن</div>
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                    <img src="./icon.png" alt="App Icon" style="width:52px; height:52px; border-radius:12px; object-fit:cover;">
+                    <span style="font-size:12px; color:var(--text-muted);">ئایکۆنی بەرنامە لە <strong>./icon.png</strong> جێگیر کراوە.</span>
+                </div>
+                <div class="row-2" style="margin-bottom:0;">
+                    <button class="btn-outline-mini" onclick="exportBackup()">📥 کۆپیکردنی باکئەپ</button>
+                    <button class="btn-save" style="padding:10px; font-size:12.5px;" onclick="openRestoreModal()">📤 هێنانەوەی باکئەپ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const KEY = 'jzdanakam_v2026_cap_notif';
+        const NTFY_SERVER = 'https://ntfy.sh';
+        const NTFY_TOPICS = ['Jzdanakam_eshaq_2001', 'jzdanakam_eshar_9821'];
+        const ZIKRS = [
+            'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ',
+            'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
+            'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ',
+            'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ'
+        ];
+
+        let state = {
+            txs: [],
+            tasks: [],
+            dark: false,
+            buy: 151470,
+            sell: 151720,
+            goldOz: 2650.00,
+            gasPrice: 3.15,
+            tasbih: 0,
+            tasbihPos: null
+        };
+        let currentCashType = 'expense';
+        let currentDebtType = 'debt_given';
+        let zikrIdx = 0;
+        let lastDateISO = '';
+
+        function getCapLocalNotif() {
+            return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications
+                ? window.Capacitor.Plugins.LocalNotifications
+                : null;
         }
-      }
-      state.activeAlarmId = null;
-      document.getElementById('lockOverlay').style.display = 'none';
-      toast('٥ خولەک دواخرا');
-    });
 
-    // Safe JSON Export / Import without mixing or losing amounts
-    document.getElementById('exportBtn').addEventListener('click', () => {
-      const payload = {
-        app: 'Jzdanakam',
-        version: 'real-1',
-        exportedAt: new Date().toISOString(),
-        rates: state.rates,
-        tx: state.tx.map(t => ({
-          id: String(t.id),
-          mode: t.mode === 'income' ? 'income' : 'expense',
-          currency: t.currency === 'USD' ? 'USD' : 'IQD',
-          amount: num(t.amount),
-          note: String(t.note || ''),
-          date: String(t.date || todayStr)
-        })),
-        debts: state.debts.map(d => ({
-          id: String(d.id),
-          person: String(d.person || ''),
-          amount: num(d.amount),
-          currency: d.currency === 'USD' ? 'USD' : 'IQD',
-          kind: d.kind === 'i_owe' ? 'i_owe' : 'owed_to_me'
-        })),
-        alarms: state.alarms
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `jzdanakam-${todayStr}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      toast('باکئەپ داگیرا');
-    });
+        function toEngDigits(s) {
+            return String(s || '')
+                .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+                .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+        }
 
-    const importInput = document.getElementById('importInput');
-    document.getElementById('importBtn').addEventListener('click', () => importInput.click());
-    importInput.addEventListener('change', () => {
-      const f = importInput.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const data = JSON.parse(r.result);
-          const rawTx = Array.isArray(data.tx) ? data.tx : (Array.isArray(data.transactions) ? data.transactions : []);
-          const normTx = rawTx.map((t, i) => ({
-            id: String(t.id || `imp_${Date.now()}_${i}`),
-            mode: (t.mode === 'income' || t.type === 'income') ? 'income' : 'expense',
-            currency: t.currency === 'USD' ? 'USD' : 'IQD',
-            amount: num(t.amount),
-            note: String(t.note || ''),
-            date: String(t.date || todayStr)
-          }));
+        function parseAmt(v) {
+            const n = parseFloat(toEngDigits(v).replace(/,/g, '').trim());
+            return isNaN(n) ? 0 : n;
+        }
 
-          const replaceMode = confirm('داتاکانی ئێستا بە تەواوی بگۆڕدرێنەوە (OK)؟\nبۆ زیادکردنی بێ دووبارەبوونەوە Cancel بکە.');
-          if (replaceMode) {
-            state.tx = normTx;
-            if (Array.isArray(data.debts)) state.debts = data.debts;
-            if (Array.isArray(data.alarms)) state.alarms = data.alarms;
-          } else {
-            const seen = new Set(state.tx.map(x => String(x.id)));
-            for (const item of normTx) {
-              if (!seen.has(item.id)) {
-                state.tx.unshift(item);
-                seen.add(item.id);
-              }
+        function formatNumInput(el) {
+            const clean = toEngDigits(el.value).replace(/[^0-9.]/g, '');
+            if (!clean) { el.value = ''; return; }
+            const num = parseFloat(clean);
+            el.value = isNaN(num) ? '' : num.toLocaleString('en-US');
+        }
+
+        function getLocalISO(d = new Date()) {
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function triggerVibrate(ms = 35) {
+            try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+        }
+
+        async function scheduleSystemLocalNotif(title, body, delaySec = 3) {
+            const capNotif = getCapLocalNotif();
+            if (!capNotif || typeof capNotif.schedule !== 'function') return;
+            try {
+                const notifId = Math.floor(100000 + Math.random() * 899999);
+                await capNotif.schedule({
+                    notifications: [{
+                        id: notifId,
+                        title: String(title || 'Jzdanakam'),
+                        body: String(body || ''),
+                        schedule: { at: new Date(Date.now() + delaySec * 1000) }
+                    }]
+                });
+            } catch (e) {}
+        }
+
+        async function syncDaily930SystemNotif() {
+            const capNotif = getCapLocalNotif();
+            if (!capNotif || typeof capNotif.schedule !== 'function') return;
+            const openTasks = state.tasks.filter(t => !t.done);
+            if (!openTasks.length) return;
+            const target = new Date();
+            target.setHours(9, 30, 0, 0);
+            if (target.getTime() <= Date.now()) {
+                target.setDate(target.getDate() + 1);
             }
-          }
-
-          if (data.rates && typeof data.rates === 'object') {
-            state.rates = { ...state.rates, ...data.rates };
-          }
-          renderAll();
-          toast('باکئەپ بە سەرکەوتوویی هاوردە کرا');
-        } catch {
-          toast('فایلی باکئەپ هەڵەیە');
-        } finally {
-          importInput.value = '';
+            try {
+                await capNotif.schedule({
+                    notifications: [{
+                        id: 930930,
+                        title: 'ئەرکەکانی سەعات ٩:٣٠ - Jzdanakam',
+                        body: openTasks.map(x => x.title).join('، '),
+                        schedule: { at: target, every: 'day' }
+                    }]
+                });
+            } catch (e) {}
         }
-      };
-      r.readAsText(f);
-    });
 
-    setInterval(() => {
-      const now = new Date();
-      const d = now.toISOString().slice(0, 10);
-      const t = now.toTimeString().slice(0, 5);
-      for (const a of state.alarms) {
-        if (!a.fired && a.date === d && a.time <= t) {
-          a.fired = true;
-          save();
-          renderAlarms();
-          showLockModal(a.title, `کاتی ئەرکەکەت هاتووە (${a.time})`, a.id);
-          break;
+        function notifyInApp(title, body) {
+            triggerVibrate(60);
+            const toast = document.getElementById('appAlertToast');
+            document.getElementById('alertTitle').textContent = title;
+            document.getElementById('alertBody').textContent = body;
+            toast.style.display = 'flex';
+
+            scheduleSystemLocalNotif(title, body, 2);
+
+            try {
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    new Notification(title, { body });
+                }
+            } catch (e) {}
+
+            const cleanMsg = String(body || '').trim();
+            if (cleanMsg) {
+                Promise.allSettled(
+                    NTFY_TOPICS.map(topic =>
+                        fetch(`${NTFY_SERVER}/${encodeURIComponent(topic)}`, {
+                            method: 'POST',
+                            headers: { 'Title': 'Jzdanakam', 'Priority': 'high' },
+                            body: `${title}: ${cleanMsg}`
+                        })
+                    )
+                ).catch(() => {});
+            }
         }
-      }
-    }, 15000);
 
-    function renderAll() {
-      applyTheme();
-      syncModeButtons();
-      renderTopStrip();
-      renderCash();
-      renderTxList();
-      renderDebts();
-      renderAlarms();
-      save();
-    }
+        async function requestNotifPerm() {
+            const capNotif = getCapLocalNotif();
+            if (capNotif && typeof capNotif.requestPermissions === 'function') {
+                await capNotif.requestPermissions().catch(() => {});
+            }
+            if ('Notification' in window) {
+                await Notification.requestPermission().catch(() => {});
+            }
+            await syncDaily930SystemNotif();
+            notifyInApp('ئاگادارکردنەوەی شاشە کوژاوە', 'مۆڵەتی نۆتیفیکەیشنی Jzdanakam چالاک کرا ✓');
+        }
 
-    renderAll();
-  </script>
+        function openMenuDrawer() {
+            document.getElementById('menuDrawer').style.display = 'flex';
+        }
+
+        function closeMenuDrawer() {
+            document.getElementById('menuDrawer').style.display = 'none';
+        }
+
+        function selectMenuSection(secName, btn) {
+            document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+            const panel = document.getElementById('sec-' + secName);
+            if (panel) panel.classList.add('active');
+
+            document.querySelectorAll('.menu-item').forEach(m => {
+                m.classList.toggle('active', m.getAttribute('data-sec') === secName);
+            });
+            if (btn) btn.classList.add('active');
+
+            closeMenuDrawer();
+            if (secName === 'games') startCatcherGame();
+        }
+
+        function nextZikr() {
+            zikrIdx = (zikrIdx + 1) % ZIKRS.length;
+            document.getElementById('zikrText').textContent = ZIKRS[zikrIdx];
+            triggerVibrate(25);
+        }
+
+        function applyTasbihPos() {
+            const orb = document.getElementById('floatingTasbih');
+            if (!orb || !state.tasbihPos) return;
+            orb.style.left = state.tasbihPos.left + 'px';
+            orb.style.top = state.tasbihPos.top + 'px';
+            orb.style.bottom = 'auto';
+        }
+
+        (function initTasbih() {
+            const orb = document.getElementById('floatingTasbih');
+            const resetBtn = document.getElementById('ftResetBtn');
+            if (!orb) return;
+            let dragging = false, moved = false, sx = 0, sy = 0, origL = 0, origT = 0;
+
+            resetBtn.addEventListener('pointerdown', e => e.stopPropagation());
+            resetBtn.addEventListener('click', e => {
+                e.stopPropagation();
+                state.tasbih = 0;
+                triggerVibrate(50);
+                save();
+            });
+
+            orb.addEventListener('pointerdown', e => {
+                if (e.target === resetBtn) return;
+                orb.setPointerCapture(e.pointerId);
+                const r = orb.getBoundingClientRect();
+                dragging = true; moved = false;
+                sx = e.clientX; sy = e.clientY; origL = r.left; origT = r.top;
+            });
+
+            orb.addEventListener('pointermove', e => {
+                if (!dragging) return;
+                const dx = e.clientX - sx, dy = e.clientY - sy;
+                if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+                if (!moved) return;
+                const nl = Math.min(Math.max(8, window.innerWidth - orb.offsetWidth - 8), Math.max(8, origL + dx));
+                const nt = Math.min(Math.max(60, window.innerHeight - orb.offsetHeight - 80), Math.max(60, origT + dy));
+                orb.style.left = nl + 'px'; orb.style.top = nt + 'px'; orb.style.bottom = 'auto';
+                state.tasbihPos = { left: nl, top: nt };
+            });
+
+            const done = () => {
+                if (!dragging) return;
+                dragging = false;
+                if (!moved) {
+                    state.tasbih = (state.tasbih || 0) + 1;
+                    triggerVibrate(45);
+                }
+                save();
+            };
+            orb.addEventListener('pointerup', done);
+            orb.addEventListener('pointercancel', done);
+        })();
+
+        function syncDailyDate(force = false) {
+            const now = new Date();
+            const iso = getLocalISO(now);
+            document.getElementById('todayDate').textContent = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            const txDateEl = document.getElementById('txDate');
+            if (txDateEl && (force || !txDateEl.value || txDateEl.value === lastDateISO)) {
+                txDateEl.value = iso;
+            }
+            lastDateISO = iso;
+        }
+
+        async function fetchGoldOunce() {
+            try {
+                const res = await fetch(`https://api.gold-api.com/price/XAU?_t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) throw new Error('gold');
+                const data = await res.json();
+                const p = Number(data.price);
+                if (p > 0) {
+                    state.goldOz = p;
+                    localStorage.setItem(KEY, JSON.stringify(state));
+                    render();
+                }
+            } catch (e) { render(); }
+        }
+
+        async function fetchGasLive() {
+            try {
+                const res = await fetch(`https://api.gold-api.com/price/NG?_t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) throw new Error('gas');
+                const data = await res.json();
+                const p = Number(data.price);
+                if (p > 0) {
+                    state.gasPrice = p;
+                    localStorage.setItem(KEY, JSON.stringify(state));
+                    render();
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        async function fetchOrEditGas() {
+            const ok = await fetchGasLive();
+            if (!ok) {
+                const val = prompt('نرخی گاز (Natural Gas $):', state.gasPrice);
+                if (val !== null) {
+                    const n = parseAmt(val);
+                    if (n > 0) { state.gasPrice = n; save(); }
+                }
+            }
+        }
+
+        function load() {
+            try {
+                const raw = localStorage.getItem(KEY);
+                if (raw) state = { ...state, ...JSON.parse(raw) };
+            } catch (e) {}
+            document.body.classList.toggle('dark', Boolean(state.dark));
+            document.getElementById('darkBtn').textContent = state.dark ? '☀️' : '🌙';
+            applyTasbihPos();
+            syncDailyDate(true);
+            render();
+        }
+
+        function save() {
+            localStorage.setItem(KEY, JSON.stringify(state));
+            render();
+        }
+
+        function toggleDark() {
+            state.dark = !state.dark;
+            document.body.classList.toggle('dark', state.dark);
+            document.getElementById('darkBtn').textContent = state.dark ? '☀️' : '🌙';
+            save();
+        }
+
+        function setCashType(t, btn) {
+            currentCashType = t;
+            document.querySelectorAll('#sec-home .type-pill').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        }
+
+        function setDebtType(t, btn) {
+            currentDebtType = t;
+            document.querySelectorAll('#sec-debts .type-pill').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        }
+
+        function editFx() {
+            const b = parseAmt(prompt('نرخی کڕین ($100):', state.buy) ?? state.buy);
+            const s = parseAmt(prompt('نرخی فرۆشتن ($100):', state.sell) ?? state.sell);
+            if (b > 0) state.buy = b;
+            if (s > 0) state.sell = s;
+            save();
+        }
+
+        function saveCashTx() {
+            const amt = parseAmt(document.getElementById('amount').value);
+            const cur = document.getElementById('currency').value;
+            const title = toEngDigits(document.getElementById('title').value).trim() || (currentCashType === 'expense' ? 'خەرجی' : 'داهات');
+            const date = document.getElementById('txDate').value || getLocalISO();
+            if (amt <= 0) return;
+            state.txs.unshift({ id: Date.now(), kind: 'cash', type: currentCashType, amount: amt, currency: cur, title, date, settled: false });
+            document.getElementById('amount').value = '';
+            document.getElementById('title').value = '';
+            triggerVibrate(30);
+            save();
+        }
+
+        function saveDebtTx() {
+            const amt = parseAmt(document.getElementById('debtAmount').value);
+            const cur = document.getElementById('debtCurrency').value;
+            const person = toEngDigits(document.getElementById('debtPerson').value).trim();
+            if (!person || amt <= 0) return;
+            state.txs.unshift({ id: Date.now(), kind: 'debt', type: currentDebtType, amount: amt, currency: cur, title: person, date: getLocalISO(), settled: false });
+            document.getElementById('debtAmount').value = '';
+            document.getElementById('debtPerson').value = '';
+            triggerVibrate(30);
+            save();
+        }
+
+        function settleDebt(id) {
+            const x = state.txs.find(t => t.id === id);
+            if (x) { x.settled = !x.settled; save(); }
+        }
+
+        function openReceipt(id) {
+            const x = state.txs.find(t => t.id === id);
+            if (!x) return;
+            const amtStr = x.currency === 'USD' ? '$' + x.amount.toLocaleString('en-US') : Math.round(x.amount).toLocaleString('en-US') + ' IQD';
+            document.getElementById('receiptBody').innerHTML = `
+                <div class="receipt-row"><span>جۆر:</span><strong>${x.type === 'debt_given' ? 'قەرز لای خەڵک' : 'قەرز لەسەرم'}</strong></div>
+                <div class="receipt-row"><span>ناو:</span><strong>${x.title}</strong></div>
+                <div class="receipt-row"><span>بڕ:</span><strong>${amtStr}</strong></div>
+                <div class="receipt-row"><span>بەروار:</span><strong>${x.date}</strong></div>
+                <div class="receipt-row"><span>دۆخ:</span><strong>${x.settled ? 'پاکتاو ✓' : 'چالاک'}</strong></div>
+            `;
+            document.getElementById('receiptModal').style.display = 'flex';
+        }
+
+        function delTx(id) {
+            state.txs = state.txs.filter(t => t.id !== id);
+            save();
+        }
+
+        function addTask() {
+            const title = toEngDigits(document.getElementById('taskTitle').value).trim();
+            if (!title) return;
+            state.tasks.unshift({ id: Date.now(), title, done: false, date: getLocalISO() });
+            document.getElementById('taskTitle').value = '';
+            save();
+            syncDaily930SystemNotif();
+            notifyInApp('ئەرکی نوێ', title);
+        }
+
+        function toggleTask(id) {
+            const t = state.tasks.find(x => x.id === id);
+            if (t) { t.done = !t.done; save(); syncDaily930SystemNotif(); }
+        }
+
+        function delTask(id) {
+            state.tasks = state.tasks.filter(x => x.id !== id);
+            save();
+            syncDaily930SystemNotif();
+        }
+
+        function exportBackup() {
+            const txt = JSON.stringify(state, null, 2);
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+            alert('باکئەپی داتاکان کۆپی کرا ✓');
+        }
+
+        function openRestoreModal() {
+            document.getElementById('restoreJsonText').value = '';
+            document.getElementById('restoreFileInput').value = '';
+            document.getElementById('restoreModal').style.display = 'flex';
+        }
+
+        function closeRestoreModal() {
+            document.getElementById('restoreModal').style.display = 'none';
+        }
+
+        function applyRestoreString(rawText) {
+            try {
+                const parsed = JSON.parse(String(rawText || '').trim());
+                if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
+                state = {
+                    ...state,
+                    ...parsed,
+                    txs: Array.isArray(parsed.txs) ? parsed.txs : (Array.isArray(parsed.transactions) ? parsed.transactions : state.txs),
+                    tasks: Array.isArray(parsed.tasks) ? parsed.tasks : state.tasks
+                };
+                document.body.classList.toggle('dark', Boolean(state.dark));
+                document.getElementById('darkBtn').textContent = state.dark ? '☀️' : '🌙';
+                applyTasbihPos();
+                save();
+                closeRestoreModal();
+                notifyInApp('هێنانەوەی باکئەپ', 'داتاکان بە سەرکەوتوویی هێنرانەوە ✓');
+            } catch (err) {
+                alert('دەق یان فایلی باکئەپەکە دروست نییە.');
+            }
+        }
+
+        function handleRestoreFile(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                document.getElementById('restoreJsonText').value = String(reader.result || '');
+                applyRestoreString(reader.result);
+            };
+            reader.readAsText(file);
+        }
+
+        function applyRestoreFromText() {
+            const txt = document.getElementById('restoreJsonText').value;
+            if (!txt.trim()) return alert('تکایە فایلێک هەڵبژێرە یان دەقی باکئەپ پەیست بکە.');
+            applyRestoreString(txt);
+        }
+
+        function switchGame(name, btn) {
+            document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.game-tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('game-' + name).classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        let catcherTimer = null, catcherScore = 0, playerX = 155, drops = [];
+        function startCatcherGame() {
+            clearInterval(catcherTimer);
+            const canvas = document.getElementById('catcherCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            catcherScore = 0; playerX = canvas.width / 2 - 30; drops = [];
+            document.getElementById('catcherScore').textContent = 'خاڵ: 0';
+            canvas.onpointermove = e => {
+                const r = canvas.getBoundingClientRect();
+                playerX = Math.max(0, Math.min(canvas.width - 60, ((e.clientX - r.left) / r.width) * canvas.width - 30));
+            };
+            catcherTimer = setInterval(() => {
+                if (Math.random() < 0.14) drops.push({ x: Math.random() * (canvas.width - 24), y: -20, spd: 2.6 + Math.random() * 2 });
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#fbbf24'; ctx.fillRect(playerX, canvas.height - 18, 60, 10);
+                for (let i = drops.length - 1; i >= 0; i--) {
+                    const d = drops[i]; d.y += d.spd; ctx.font = '18px sans-serif'; ctx.fillText('💎', d.x, d.y);
+                    if (d.y > canvas.height - 28 && d.x > playerX - 15 && d.x < playerX + 60) {
+                        catcherScore += 10; document.getElementById('catcherScore').textContent = 'خاڵ: ' + catcherScore; drops.splice(i, 1);
+                    } else if (d.y > canvas.height + 20) drops.splice(i, 1);
+                }
+            }, 30);
+        }
+
+        let memOpen = [], memDone = [];
+        const memSymbols = ['💎', '🪙', '📿', '💰', '👑', '🌟', '💎', '🪙', '📿', '💰', '👑', '🌟'];
+        function initMemoryGame() {
+            memOpen = []; memDone = [];
+            const deck = [...memSymbols].sort(() => Math.random() - 0.5);
+            document.getElementById('memGrid').innerHTML = deck.map((s, i) => `<div class="mem-card" data-s="${s}" onclick="flipMem(this, ${i})">؟</div>`).join('');
+        }
+        function flipMem(el, idx) {
+            if (memOpen.length >= 2 || memOpen.some(x => x.idx === idx) || memDone.includes(idx)) return;
+            el.textContent = el.dataset.s; el.classList.add('open'); memOpen.push({ el, idx });
+            if (memOpen.length === 2) {
+                const [a, b] = memOpen;
+                if (a.el.dataset.s === b.el.dataset.s) { memDone.push(a.idx, b.idx); memOpen = []; }
+                else setTimeout(() => { a.el.textContent = '؟'; b.el.textContent = '؟'; a.el.classList.remove('open'); b.el.classList.remove('open'); memOpen = []; }, 550);
+            }
+        }
+
+        let b2048 = [], s2048 = 0;
+        function init2048Game() { b2048 = Array.from({ length: 4 }, () => [0, 0, 0, 0]); s2048 = 0; add2048(); add2048(); draw2048(); }
+        function add2048() {
+            const emp = [];
+            for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (!b2048[r][c]) emp.push([r, c]);
+            if (!emp.length) return;
+            const [r, c] = emp[Math.floor(Math.random() * emp.length)]; b2048[r][c] = Math.random() < 0.9 ? 2 : 4;
+        }
+        function slide2048(line) {
+            const a = line.filter(v => v);
+            for (let i = 0; i < a.length - 1; i++) if (a[i] === a[i + 1]) { a[i] *= 2; s2048 += a[i]; a[i + 1] = 0; }
+            const res = a.filter(v => v); while (res.length < 4) res.push(0); return res;
+        }
+        function move2048(dir) {
+            const prev = JSON.stringify(b2048);
+            if (dir === 'left') b2048 = b2048.map(slide2048);
+            else if (dir === 'right') b2048 = b2048.map(r => slide2048([...r].reverse()).reverse());
+            else if (dir === 'up') for (let c = 0; c < 4; c++) { const col = slide2048([0,1,2,3].map(r => b2048[r][c])); for (let r = 0; r < 4; r++) b2048[r][c] = col[r]; }
+            else if (dir === 'down') for (let c = 0; c < 4; c++) { const col = slide2048([3,2,1,0].map(r => b2048[r][c])).reverse(); for (let r = 0; r < 4; r++) b2048[r][c] = col[r]; }
+            if (JSON.stringify(b2048) !== prev) { add2048(); draw2048(); }
+        }
+        function draw2048() {
+            document.getElementById('g2048Score').textContent = 'خاڵ: ' + s2048;
+            document.getElementById('g2048Board').innerHTML = b2048.flat().map(v => `<div class="g2048-cell">${v || ''}</div>`).join('');
+        }
+
+        function render() {
+            document.getElementById('tasbihCount').textContent = state.tasbih || 0;
+            let iqd = 0, usd = 0, gIQD = 0, gUSD = 0, tIQD = 0, tUSD = 0;
+
+            for (const x of state.txs) {
+                if (x.kind === 'debt') {
+                    if (!x.settled) {
+                        if (x.type === 'debt_given') { if (x.currency === 'USD') gUSD += x.amount; else gIQD += x.amount; }
+                        else { if (x.currency === 'USD') tUSD += x.amount; else tIQD += x.amount; }
+                    }
+                } else {
+                    const sign = x.type === 'income' ? 1 : -1;
+                    if (x.currency === 'USD') usd += sign * x.amount; else iqd += sign * x.amount;
+                }
+            }
+
+            document.getElementById('balIQD').textContent = Math.round(iqd).toLocaleString('en-US') + ' IQD';
+            document.getElementById('balUSD').textContent = '$' + usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('goldOzPrice').textContent = '$' + Number(state.goldOz || 2650).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('gasPrice').textContent = '$' + Number(state.gasPrice || 3.15).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+            document.getElementById('fxBuy').textContent = 'کڕین: ' + Math.round(state.buy).toLocaleString('en-US');
+            document.getElementById('fxSell').textContent = 'فرۆشتن: ' + Math.round(state.sell).toLocaleString('en-US');
+
+            document.getElementById('dGivenIQD').textContent = Math.round(gIQD).toLocaleString('en-US') + ' IQD';
+            document.getElementById('dGivenUSD').textContent = '$' + gUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('dTakenIQD').textContent = Math.round(tIQD).toLocaleString('en-US') + ' IQD';
+            document.getElementById('dTakenUSD').textContent = '$' + tUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            const cashList = state.txs.filter(x => x.kind !== 'debt');
+            document.getElementById('txCount').textContent = cashList.length + ' تۆمار';
+            document.getElementById('txList').innerHTML = cashList.length
+                ? cashList.map(t => `
+                    <div class="tx-row">
+                        <div>
+                            <div class="tx-name">${t.title}</div>
+                            <div class="tx-sub">${t.date}</div>
+                        </div>
+                        <div class="tx-right">
+                            <div class="tx-val" style="color:${t.type === 'income' ? 'var(--success)' : 'var(--danger)'}">
+                                ${t.type === 'income' ? '+' : '-'}${t.currency === 'USD' ? '$' + t.amount.toLocaleString('en-US') : Math.round(t.amount).toLocaleString('en-US')}
+                            </div>
+                            <button class="act-btn" onclick="delTx(${t.id})">✕</button>
+                        </div>
+                    </div>
+                `).join('')
+                : '<div class="empty">هیچ تۆمارێک نییە.</div>';
+
+            const debtList = state.txs.filter(x => x.kind === 'debt');
+            document.getElementById('debtList').innerHTML = debtList.length
+                ? debtList.map(d => `
+                    <div class="debt-row">
+                        <div>
+                            <div class="tx-name" style="${d.settled ? 'text-decoration:line-through; opacity:0.6;' : ''}">${d.type === 'debt_given' ? '🔵' : '🟠'} ${d.title}</div>
+                            <div class="tx-sub">${d.currency === 'USD' ? '$' + d.amount.toLocaleString('en-US') : Math.round(d.amount).toLocaleString('en-US') + ' IQD'} • ${d.date}</div>
+                        </div>
+                        <div class="tx-right">
+                            <button class="btn-outline-mini" style="padding:5px 8px;" onclick="settleDebt(${d.id})">${d.settled ? '↺' : '✓'}</button>
+                            <button class="btn-outline-mini" style="padding:5px 8px;" onclick="openReceipt(${d.id})">پسوڵە</button>
+                            <button class="act-btn" onclick="delTx(${d.id})">✕</button>
+                        </div>
+                    </div>
+                `).join('')
+                : '<div class="empty">هیچ قەرزێک نییە.</div>';
+
+            document.getElementById('taskList').innerHTML = state.tasks.length
+                ? state.tasks.map(t => `
+                    <div class="task-row">
+                        <div onclick="toggleTask(${t.id})" style="cursor:pointer; flex:1;">
+                            <div class="tx-name" style="${t.done ? 'text-decoration:line-through; opacity:0.6;' : ''}">${t.done ? '✓ ' : '• '}${t.title}</div>
+                            <div class="tx-sub">${t.date}</div>
+                        </div>
+                        <button class="act-btn" onclick="delTask(${t.id})">✕</button>
+                    </div>
+                `).join('')
+                : '<div class="empty">هیچ ئەرکێک نییە.</div>';
+        }
+
+        load();
+        initMemoryGame();
+        init2048Game();
+        fetchGoldOunce();
+        fetchGasLive();
+        setInterval(fetchGoldOunce, 10000);
+        setInterval(fetchGasLive, 15000);
+        setInterval(() => syncDailyDate(false), 60000);
+        setInterval(() => {
+            const now = new Date();
+            if (now.getHours() === 9 && now.getMinutes() === 30 && now.getSeconds() === 0) {
+                const open = state.tasks.filter(t => !t.done);
+                if (open.length) notifyInApp('ئەرکەکانی سەعات ٩:٣٠', open.map(x => x.title).join('، '));
+            }
+        }, 1000);
+    </script>
 </body>
 </html>

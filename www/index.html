@@ -24,11 +24,11 @@
                 radial-gradient(circle at 85% 18%, rgba(6, 182, 212, 0.34) 0%, transparent 45%),
                 radial-gradient(circle at 50% 88%, rgba(236, 72, 153, 0.24) 0%, transparent 50%),
                 linear-gradient(160deg, #060918 0%, #0d1330 48%, #071b26 100%);
-            --card-bg: rgba(15, 23, 48, 0.78);
-            --input-bg: rgba(8, 13, 30, 0.85);
+            --card-bg: rgba(15, 23, 48, 0.8);
+            --input-bg: rgba(8, 13, 30, 0.88);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --border: rgba(148, 163, 255, 0.2);
+            --border: rgba(148, 163, 255, 0.22);
             --shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.65);
         }
 
@@ -37,8 +37,8 @@
                 radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.22) 0%, transparent 42%),
                 radial-gradient(circle at 88% 15%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
                 linear-gradient(160deg, #f5f3ff 0%, #eff6ff 52%, #ecfdf5 100%);
-            --card-bg: rgba(255, 255, 255, 0.86);
-            --input-bg: rgba(248, 250, 252, 0.95);
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --input-bg: rgba(248, 250, 252, 0.96);
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border: rgba(148, 163, 184, 0.35);
@@ -63,7 +63,7 @@
             color: var(--text-main);
             font-size: 14px;
             line-height: 1.45;
-            padding-bottom: 54px;
+            padding-bottom: 56px;
             min-height: 100vh;
             overscroll-behavior-y: contain;
         }
@@ -517,7 +517,7 @@
 
     <div id="floatingTasbih">
         <button class="ft-reset" id="ftResetBtn" title="سفرکردنەوە">↺</button>
-        <div class="ft-count" id="tasbihCount">0</div>
+        <div class="ft-count" id="tasbihCount">123</div>
         <div class="ft-lbl">📿 تەسبیح</div>
     </div>
 
@@ -611,8 +611,8 @@
 
         <div class="wallet-grid">
             <div class="wallet-box">
-                <div class="wallet-label">باڵانسی کاش (IQD)</div>
-                <div class="wallet-value" id="balIQD">0</div>
+                <div class="wallet-label">کۆی خەرجی (IQD)</div>
+                <div class="wallet-value" id="balIQD">-243,750 IQD</div>
             </div>
             <div class="wallet-box">
                 <div class="wallet-label">باڵانسی کاش (USD)</div>
@@ -816,7 +816,7 @@
             <div class="card">
                 <div class="card-header">💾 باکئەپ و هێنانەوە (جیاکردنەوەی قەرز و خەرجی)</div>
                 <div class="tx-sub" style="margin-bottom:10px;">
-                    لەم باکئەپەدا خەرجی/داهات و قەرزەکان بە جیا هەڵدەگیرێن و بە دروستی دەگەڕێنەوە.
+                    لەم باکئەپەدا خەرجی/داهات (`cashTxs`) و قەرزەکان (`debtTxs`) بە جیا هەڵدەگیرێن تا هەرگیز تێکەڵ نەبن.
                 </div>
                 <div class="row-2" style="margin-bottom:0;">
                     <button class="btn-outline-mini" onclick="exportBackup()">📥 کۆپیکردنی باکئەپ</button>
@@ -827,7 +827,7 @@
     </div>
 
     <script>
-        const KEY = 'jzdanakam_v2026_clean_v5';
+        const KEY = 'jzdanakam_v2026_restored_v6';
         const NTFY_SERVER = 'https://ntfy.sh';
         const NTFY_TOPICS = ['Jzdanakam_eshaq_2001', 'jzdanakam_eshar_9821'];
         const ZIKRS = [
@@ -845,14 +845,86 @@
             { symbol: 'BTC/USD', name: 'بیتکۆین', price: 96400.00 }
         ];
 
+        const INITIAL_BACKUP_DATA = {
+            cashTxs: [
+                { id: "1796906448198", kind: "cash", type: "expense", amount: 6000, currency: "IQD", title: "پاکەت جگەرە", date: "2026-12-10" },
+                { id: "1796906437609", kind: "cash", type: "expense", amount: 45750, currency: "IQD", title: "دورمان پرچ و شامپۆ ابراهیم", date: "2026-12-10" },
+                { id: "1796807259564", kind: "cash", type: "expense", amount: 6000, currency: "IQD", title: "مکینە", date: "2026-12-09" },
+                { id: "1796807242482", kind: "cash", type: "expense", amount: 5000, currency: "IQD", title: "گلاو", date: "2026-12-09" },
+                { id: "1796739585002", kind: "cash", type: "expense", amount: 6000, currency: "IQD", title: "نفازە", date: "2026-12-08" },
+                { id: "1796739571446", kind: "cash", type: "expense", amount: 20000, currency: "IQD", title: "گلۆپ", date: "2026-12-08" },
+                { id: "1796739565020", kind: "cash", type: "expense", amount: 13000, currency: "IQD", title: "مشمع و سافویە", date: "2026-12-08" },
+                { id: "1796739547939", kind: "cash", type: "expense", amount: 16500, currency: "IQD", title: "کلێنس و پاتری", date: "2026-12-08" },
+                { id: "1796716062052", kind: "cash", type: "expense", amount: 4250, currency: "IQD", title: "دووکان", date: "2026-12-08" },
+                { id: "1796716054442", kind: "cash", type: "expense", amount: 15000, currency: "IQD", title: "ترشاو زیتون", date: "2026-12-08" },
+                { id: "1796652213122", kind: "cash", type: "expense", amount: 15000, currency: "IQD", title: "پانزین بۆ مولیدە", date: "2026-12-07" },
+                { id: "1796652200238", kind: "cash", type: "expense", amount: 2000, currency: "IQD", title: "ئاو بو محل مێوان", date: "2026-12-07" },
+                { id: "1796647943403", kind: "cash", type: "expense", amount: 15000, currency: "IQD", title: "هیتفون بو خوم", date: "2026-12-07" },
+                { id: "1796647908157", kind: "cash", type: "expense", amount: 35000, currency: "IQD", title: "شاحینە و سەیار بابو", date: "2026-12-07" },
+                { id: "1796647877812", kind: "cash", type: "expense", amount: 10000, currency: "IQD", title: "پەرۆی سەر دەشبول", date: "2026-12-07" },
+                { id: "1796647861839", kind: "cash", type: "expense", amount: 15000, currency: "IQD", title: "ستاندی موبایل سەیارە", date: "2026-12-07" },
+                { id: "1796582067715", kind: "cash", type: "expense", amount: 25000, currency: "IQD", title: "سویچ پلاک", date: "2026-12-06" },
+                { id: "1796582050766", kind: "cash", type: "expense", amount: 6000, currency: "IQD", title: "گلوپ", date: "2026-12-06" },
+                { id: "1796582032789", kind: "cash", type: "expense", amount: 5000, currency: "IQD", title: "پەنچەری", date: "2026-12-06" },
+                { id: "1796582018275", kind: "cash", type: "expense", amount: 3000, currency: "IQD", title: "قاوە", date: "2026-12-06" },
+                { id: "1796581998010", kind: "cash", type: "expense", amount: 20000, currency: "IQD", title: "گێچ و بلانص", date: "2026-12-06" },
+                { id: "1796581969955", kind: "cash", type: "expense", amount: 36250, currency: "IQD", title: "برنج کوردی", date: "2026-12-06" },
+                { id: "1796581902564", kind: "cash", type: "expense", amount: 35000, currency: "IQD", title: "گلوپ دەرنەفیس قفل دەرگە تیپ برغی", date: "2026-12-05" },
+                { id: "1796581862225", kind: "cash", type: "expense", amount: 4500, currency: "IQD", title: "مارکیت ئاو جبس", date: "2026-12-05" },
+                { id: "1796581834249", kind: "cash", type: "expense", amount: 7500, currency: "IQD", title: "تورشی نانی بورەک نانی شاورمە", date: "2026-12-05" },
+                { id: "1796581780848", kind: "cash", type: "expense", amount: 30000, currency: "IQD", title: "کارەبای ناو مال", date: "2026-12-03" },
+                { id: "1796581741585", kind: "cash", type: "expense", amount: 19750, currency: "IQD", title: "نانی بەیانی", date: "2026-12-03" }
+            ],
+            debtTxs: [
+                { id: "1796907231617", kind: "debt", type: "debt_taken", amount: 50000, currency: "IQD", title: "محل", date: "2026-12-10", settled: false },
+                { id: "1796807286447", kind: "debt", type: "debt_taken", amount: 4000, currency: "IQD", title: "خالد", date: "2026-12-09", settled: false },
+                { id: "1796807276733", kind: "debt", type: "debt_given", amount: 5000, currency: "IQD", title: "صفوان کەڤەر سویچ", date: "2026-12-09", settled: false },
+                { id: "1796800576917", kind: "debt", type: "debt_given", amount: 225000, currency: "IQD", title: "اسماعیل پانزین", date: "2026-12-09", settled: false },
+                { id: "1796780728163", kind: "debt", type: "debt_taken", amount: 10000, currency: "IQD", title: "صفوان FIB", date: "2026-12-09", settled: false },
+                { id: "1796753154891", kind: "debt", type: "debt_given", amount: 17000, currency: "IQD", title: "محل ئاو و پانزین", date: "2026-12-08", settled: true },
+                { id: "1796753137519", kind: "debt", type: "debt_given", amount: 10000, currency: "IQD", title: "صفوان پەرۆی سەر دەشبول", date: "2026-12-08", settled: true },
+                { id: "1796716091264", kind: "debt", type: "debt_taken", amount: 39000, currency: "IQD", title: "محل", date: "2026-12-08", settled: false },
+                { id: "1796655655454", kind: "debt", type: "debt_given", amount: 6000, currency: "IQD", title: "رافیعە", date: "2026-12-07", settled: true },
+                { id: "1796619651863", kind: "debt", type: "debt_given", amount: 38000, currency: "IQD", title: "مامو موسا (تێبینی: دانەوەی بەشێک 10,000 د.ع)", date: "2026-12-07", settled: false },
+                { id: "1796582245205", kind: "debt", type: "debt_given", amount: 5000, currency: "IQD", title: "محل رافیعە", date: "2026-12-01", settled: true },
+                { id: "1796582224177", kind: "debt", type: "debt_taken", amount: 100000, currency: "IQD", title: "محل", date: "2026-12-05", settled: false },
+                { id: "1796582203914", kind: "debt", type: "debt_taken", amount: 100000, currency: "IQD", title: "محل", date: "2026-12-06", settled: false },
+                { id: "1796582147004", kind: "debt", type: "debt_given", amount: 30000, currency: "IQD", title: "اسماعیل (تێبینی: دانەوەی بەشێک 50,000 د.ع)", date: "2026-12-06", settled: false },
+                { id: "1796582129123", kind: "debt", type: "debt_given", amount: 100000, currency: "IQD", title: "عبداللە محل بغداد", date: "2026-12-06", settled: true }
+            ],
+            tasks: [
+                { id: "1796780793493", title: "مەجمەعە بۆ مال", date: "2026-12-09", time: "09:30", done: false, notified: false },
+                { id: "1796780780350", title: "گیزەر حەمام", date: "2026-12-09", time: "09:30", done: false, notified: false },
+                { id: "1796738102141", title: "واشەر بۆ دۆش حەمام", date: "2026-12-08", time: "09:30", done: true, notified: true },
+                { id: "1796738070755", title: "گلۆپ", date: "2026-12-08", time: "09:30", done: true, notified: true },
+                { id: "1796734759238", title: "مشەمەع", date: "2026-12-08", time: "09:30", done: true, notified: true },
+                { id: "1796734618159", title: "کلێنس خر", date: "2026-12-08", time: "09:30", done: true, notified: true },
+                { id: "1796734604915", title: "نفازە", date: "2026-12-08", time: "09:30", done: true, notified: true },
+                { id: "1796734595076", title: "کلینس", date: "2026-12-08", time: "09:30", done: true, notified: true },
+                { id: "1796704731682", title: "طماطە کودی", date: "2026-12-08", time: "09:30", done: true, notified: true },
+                { id: "1796704718078", title: "ماستاو", date: "2026-12-08", time: "09:30", done: true, notified: true },
+                { id: "1796704712400", title: "سڤن", date: "2026-12-08", time: "09:30", done: true, notified: true },
+                { id: "1796660896237", title: "ترشاو زیتون سەوزە", date: "2026-12-07", time: "09:30", done: true, notified: true },
+                { id: "1796623795941", title: "جەرگم ئەیانە بیرەوە روحم لەفکر نەکەی لەبەر ئیستە دیشم دا باشی نوکو شەبەکە نەمینیت و سەسە بیرەوە روحم", date: "2026-12-07", time: "09:30", done: true, notified: true },
+                { id: "1796587439310", title: "هەموو ڕۆژێک پێداچونەوە بە مسرف محل بکەم", date: "2026-12-06", time: "09:30", done: false, notified: false },
+                { id: "1796587402598", title: "هەموو ڕۆژ تەئکید کردن لە بەراد", date: "2026-12-06", time: "09:30", done: false, notified: false },
+                { id: "1796587387108", title: "پێش هاتنەوە سەردانلە بەراد", date: "2026-12-06", time: "09:30", done: false, notified: false },
+                { id: "1796587371858", title: "فەروە بۆ بابو", date: "2026-12-06", time: "09:30", done: true, notified: true },
+                { id: "1796587362682", title: "شاحینە بۆ بابو", date: "2026-12-06", time: "09:30", done: true, notified: true }
+            ],
+            tasbih: 123,
+            tasbihPos: { left: 340.66, top: 380.33 },
+            lightMode: false
+        };
+
         let state = {
-            cashTxs: [],
-            debtTxs: [],
-            tasks: [],
+            cashTxs: INITIAL_BACKUP_DATA.cashTxs,
+            debtTxs: INITIAL_BACKUP_DATA.debtTxs,
+            tasks: INITIAL_BACKUP_DATA.tasks,
             borsa: JSON.parse(JSON.stringify(DEFAULT_BORSA)),
-            lightMode: false,
-            tasbih: 0,
-            tasbihPos: null
+            lightMode: INITIAL_BACKUP_DATA.lightMode,
+            tasbih: INITIAL_BACKUP_DATA.tasbih,
+            tasbihPos: INITIAL_BACKUP_DATA.tasbihPos
         };
         let currentCashType = 'expense';
         let currentDebtType = 'debt_given';
@@ -1010,8 +1082,10 @@
         function applyTasbihPos() {
             const orb = document.getElementById('floatingTasbih');
             if (!orb || !state.tasbihPos) return;
-            orb.style.left = state.tasbihPos.left + 'px';
-            orb.style.top = state.tasbihPos.top + 'px';
+            const nl = Math.min(Math.max(8, window.innerWidth - orb.offsetWidth - 8), Math.max(8, Number(state.tasbihPos.left) || 14));
+            const nt = Math.min(Math.max(60, window.innerHeight - orb.offsetHeight - 80), Math.max(60, Number(state.tasbihPos.top) || 140));
+            orb.style.left = nl + 'px';
+            orb.style.top = nt + 'px';
             orb.style.bottom = 'auto';
         }
 
@@ -1088,9 +1162,9 @@
                     state = {
                         ...state,
                         ...parsed,
-                        cashTxs: Array.isArray(parsed.cashTxs) ? parsed.cashTxs : [],
-                        debtTxs: Array.isArray(parsed.debtTxs) ? parsed.debtTxs : [],
-                        tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+                        cashTxs: Array.isArray(parsed.cashTxs) ? parsed.cashTxs : INITIAL_BACKUP_DATA.cashTxs,
+                        debtTxs: Array.isArray(parsed.debtTxs) ? parsed.debtTxs : INITIAL_BACKUP_DATA.debtTxs,
+                        tasks: Array.isArray(parsed.tasks) ? parsed.tasks : INITIAL_BACKUP_DATA.tasks,
                         borsa: Array.isArray(parsed.borsa) && parsed.borsa.length ? parsed.borsa : JSON.parse(JSON.stringify(DEFAULT_BORSA))
                     };
                 }
@@ -1279,7 +1353,7 @@
         function exportBackup() {
             const cleanBackup = {
                 app: 'Jzdanakam',
-                version: 5,
+                version: 6,
                 exportedAt: new Date().toISOString(),
                 cashTxs: state.cashTxs.map(t => ({
                     id: String(t.id),
@@ -1327,41 +1401,77 @@
 
                 const restoredCash = [];
                 const restoredDebts = [];
+                const restoredTasks = [];
 
-                const sourceCash = Array.isArray(parsed.cashTxs) ? parsed.cashTxs : [];
-                for (let i = 0; i < sourceCash.length; i++) {
-                    const t = sourceCash[i];
-                    if (t && t.kind === 'debt') continue;
-                    restoredCash.push({
-                        id: String(t.id || 'rcash_' + Date.now() + '_' + i),
-                        kind: 'cash',
-                        type: (t.type === 'income' || t.mode === 'income') ? 'income' : 'expense',
-                        amount: parseAmt(t.amount),
-                        currency: t.currency === 'USD' ? 'USD' : 'IQD',
-                        title: String(t.title || t.note || ''),
-                        date: String(t.date || getLocalISO())
-                    });
+                if (Array.isArray(parsed.cashTxs)) {
+                    for (let i = 0; i < parsed.cashTxs.length; i++) {
+                        const t = parsed.cashTxs[i];
+                        if (!t || t.kind === 'debt') continue;
+                        restoredCash.push({
+                            id: String(t.id || 'rcash_' + Date.now() + '_' + i),
+                            kind: 'cash',
+                            type: (t.type === 'income' || t.mode === 'income') ? 'income' : 'expense',
+                            amount: parseAmt(t.amount),
+                            currency: t.currency === 'USD' ? 'USD' : 'IQD',
+                            title: String(t.title || t.note || ''),
+                            date: String(t.date || getLocalISO())
+                        });
+                    }
                 }
 
-                const sourceDebts = Array.isArray(parsed.debtTxs) ? parsed.debtTxs : [];
-                for (let i = 0; i < sourceDebts.length; i++) {
-                    const d = sourceDebts[i];
-                    restoredDebts.push({
-                        id: String(d.id || 'rdebt_' + Date.now() + '_' + i),
-                        kind: 'debt',
-                        type: (d.type === 'debt_taken' || d.kind === 'i_owe') ? 'debt_taken' : 'debt_given',
-                        amount: parseAmt(d.amount),
-                        currency: d.currency === 'USD' ? 'USD' : 'IQD',
-                        title: String(d.title || d.person || ''),
-                        date: String(d.date || getLocalISO()),
-                        settled: Boolean(d.settled)
-                    });
+                if (Array.isArray(parsed.debtTxs)) {
+                    for (let i = 0; i < parsed.debtTxs.length; i++) {
+                        const d = parsed.debtTxs[i];
+                        if (!d) continue;
+                        restoredDebts.push({
+                            id: String(d.id || 'rdebt_' + Date.now() + '_' + i),
+                            kind: 'debt',
+                            type: (d.type === 'debt_taken' || d.kind === 'i_owe') ? 'debt_taken' : 'debt_given',
+                            amount: parseAmt(d.amount),
+                            currency: d.currency === 'USD' ? 'USD' : 'IQD',
+                            title: String(d.title || d.person || ''),
+                            date: String(d.date || getLocalISO()),
+                            settled: Boolean(d.settled)
+                        });
+                    }
+                }
+
+                if (!restoredCash.length && !restoredDebts.length && Array.isArray(parsed.transactions)) {
+                    for (let i = 0; i < parsed.transactions.length; i++) {
+                        const x = parsed.transactions[i];
+                        if (!x) continue;
+                        const isDebt = x.type === 'debt_given' || x.type === 'debt_taken' || x.kind === 'debt';
+                        const fullTitle = x.note ? `${x.title || ''} (${x.note})` : String(x.title || '');
+                        if (isDebt) {
+                            restoredDebts.push({
+                                id: String(x.id || 'rdebt_' + Date.now() + '_' + i),
+                                kind: 'debt',
+                                type: x.type === 'debt_taken' ? 'debt_taken' : 'debt_given',
+                                amount: parseAmt(x.amount),
+                                currency: x.currency === 'USD' ? 'USD' : 'IQD',
+                                title: fullTitle,
+                                date: String(x.date || getLocalISO()),
+                                settled: Boolean(x.settled)
+                            });
+                        } else {
+                            restoredCash.push({
+                                id: String(x.id || 'rcash_' + Date.now() + '_' + i),
+                                kind: 'cash',
+                                type: x.type === 'income' ? 'income' : 'expense',
+                                amount: parseAmt(x.amount),
+                                currency: x.currency === 'USD' ? 'USD' : 'IQD',
+                                title: fullTitle,
+                                date: String(x.date || getLocalISO())
+                            });
+                        }
+                    }
                 }
 
                 if (!restoredCash.length && !restoredDebts.length && Array.isArray(parsed.txs)) {
                     for (let i = 0; i < parsed.txs.length; i++) {
                         const x = parsed.txs[i];
-                        if (x && x.kind === 'debt') {
+                        if (!x) continue;
+                        if (x.kind === 'debt' || x.type === 'debt_given' || x.type === 'debt_taken') {
                             restoredDebts.push({
                                 id: String(x.id || 'rdebt_' + Date.now() + '_' + i),
                                 kind: 'debt',
@@ -1372,7 +1482,7 @@
                                 date: String(x.date || getLocalISO()),
                                 settled: Boolean(x.settled)
                             });
-                        } else if (x) {
+                        } else {
                             restoredCash.push({
                                 id: String(x.id || 'rcash_' + Date.now() + '_' + i),
                                 kind: 'cash',
@@ -1386,11 +1496,38 @@
                     }
                 }
 
+                if (Array.isArray(parsed.tasks) && parsed.tasks.length) {
+                    for (let i = 0; i < parsed.tasks.length; i++) {
+                        const tk = parsed.tasks[i];
+                        restoredTasks.push({
+                            id: String(tk.id || 'rtk_' + Date.now() + '_' + i),
+                            title: String(tk.title || ''),
+                            date: String(tk.date || getLocalISO()),
+                            time: String(tk.time || '09:30'),
+                            done: Boolean(tk.done),
+                            notified: Boolean(tk.notified)
+                        });
+                    }
+                } else if (Array.isArray(parsed.dailyTasks) && parsed.dailyTasks.length) {
+                    for (let i = 0; i < parsed.dailyTasks.length; i++) {
+                        const tk = parsed.dailyTasks[i];
+                        restoredTasks.push({
+                            id: String(tk.id || 'rtk_' + Date.now() + '_' + i),
+                            title: String(tk.title || ''),
+                            date: String(tk.date || getLocalISO()),
+                            time: String(tk.time || '09:30'),
+                            done: Boolean(tk.done),
+                            notified: Boolean(tk.done)
+                        });
+                    }
+                }
+
                 state.cashTxs = restoredCash;
                 state.debtTxs = restoredDebts;
-                if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
+                if (restoredTasks.length) state.tasks = restoredTasks;
                 if (Array.isArray(parsed.borsa) && parsed.borsa.length) state.borsa = parsed.borsa;
-                if (parsed.tasbih !== undefined) state.tasbih = parseAmt(parsed.tasbih);
+                if (parsed.tasbihCount !== undefined) state.tasbih = parseAmt(parsed.tasbihCount);
+                else if (parsed.tasbih !== undefined) state.tasbih = parseAmt(parsed.tasbih);
 
                 save();
                 closeRestoreModal();
@@ -1515,8 +1652,8 @@
                 }
             }
 
-            document.getElementById('balIQD').textContent = Math.round(iqd).toLocaleString('en-US') + ' IQD';
-            document.getElementById('balUSD').textContent = '$' + usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('balIQD').textContent = (iqd < 0 ? '-' : '') + Math.round(Math.abs(iqd)).toLocaleString('en-US') + ' IQD';
+            document.getElementById('balUSD').textContent = (usd < 0 ? '-' : '') + '$' + Math.abs(usd).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
             document.getElementById('dGivenIQD').textContent = Math.round(gIQD).toLocaleString('en-US') + ' IQD';
             document.getElementById('dGivenUSD').textContent = '$' + gUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

@@ -437,6 +437,7 @@
         .type-pill.active[data-type="debt_taken"] { background: var(--gold-bg); border-color: var(--gold); color: var(--gold); }
 
         .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
         .field { margin-bottom: 10px; }
         label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
 
@@ -479,8 +480,8 @@
         }
 
         .btn-outline-mini {
-            padding: 8px 10px;
-            border-radius: 11px;
+            padding: 9px 10px;
+            border-radius: 12px;
             border: 1px solid var(--border);
             background: var(--input-bg);
             color: var(--text-main);
@@ -982,16 +983,17 @@
                 <div class="tx-sub" style="margin-bottom:10px;">
                     لەم باکئەپەدا خەرجی/داهات (`cashTxs`) و قەرزەکان (`debtTxs`) بە جیا هەڵدەگیرێن تا هەرگیز تێکەڵ نەبن.
                 </div>
-                <div class="row-2" style="margin-bottom:0;">
-                    <button class="btn-outline-mini" onclick="exportBackup()">📥 کۆپیکردنی باکئەپ</button>
-                    <button class="btn-save" style="padding:10px; font-size:12.5px;" onclick="openRestoreModal()">📤 هێنانەوەی باکئەپ</button>
+                <div class="row-3" style="margin-bottom:0;">
+                    <button type="button" class="btn-outline-mini" onclick="downloadBackupFile()">💾 داگرتنی باکئەپ</button>
+                    <button type="button" class="btn-outline-mini" onclick="exportBackup()">📥 کۆپیکردنی باکئەپ</button>
+                    <button type="button" class="btn-save" style="padding:10px; font-size:12px;" onclick="openRestoreModal()">📤 هێنانەوەی باکئەپ</button>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        const KEY = 'jzdanakam_v2026_notif_sound_v1';
+        const KEY = 'jzdanakam_v2026_backup_dl_v1';
         const ZIKRS = [
             'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ',
             'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
@@ -1637,7 +1639,7 @@
             } catch (e) {}
         }
 
-        function exportBackup() {
+        function buildCleanBackupJson() {
             const cleanBackup = {
                 app: 'Jzdanakam',
                 version: 1,
@@ -1666,7 +1668,30 @@
                 borsa: state.borsa,
                 tasbih: parseAmt(state.tasbih)
             };
-            const txt = JSON.stringify(cleanBackup, null, 2);
+            return JSON.stringify(cleanBackup, null, 2);
+        }
+
+        function downloadBackupFile() {
+            const txt = buildCleanBackupJson();
+            document.getElementById('restoreJsonText').value = txt;
+            const fileName = `jzdanakam-backup-${getLocalISO()}.json`;
+            try {
+                const blob = new Blob([txt], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+            } catch (e) {
+                openRestoreModal();
+            }
+        }
+
+        function exportBackup() {
+            const txt = buildCleanBackupJson();
             document.getElementById('restoreJsonText').value = txt;
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
             alert('باکئەپی جیاکراوەی قەرز و خەرجی کۆپی کرا ✓');

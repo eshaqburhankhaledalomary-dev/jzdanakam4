@@ -72,6 +72,81 @@
             touch-action: manipulation;
         }
 
+        /* Welcome / Auth Gate Screen */
+        #authGate {
+            position: fixed;
+            inset: 0;
+            z-index: 10500;
+            background: var(--bg-body);
+            background-color: var(--bg-solid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            overflow-y: auto;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 410px;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .auth-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .auth-tab {
+            padding: 10px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .auth-tab.active {
+            border-color: #38bdf8;
+            color: var(--text-main);
+            background: rgba(56, 189, 248, 0.14);
+        }
+
+        .auth-skip-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text-muted);
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .auth-hint {
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
         .wallet-badge-icon {
             width: 36px;
             height: 36px;
@@ -169,6 +244,15 @@
             background: linear-gradient(135deg, #7c3aed, #06b6d4);
             color: #ffffff;
             border-color: transparent;
+        }
+
+        .account-badge {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            font-size: 12px;
         }
 
         #receiptModal, #restoreModal, #payDebtModal {
@@ -492,15 +576,54 @@
 </head>
 <body>
 
+    <!-- Login Gate Screen -->
+    <div id="authGate">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="wallet-badge-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="#93c5fd" stroke="#ffffff" stroke-width="1.6"/>
+                        <path d="M5.5 5L16.5 2.5L18.5 5H5.5Z" fill="#fde047"/>
+                        <rect x="14.5" y="10" width="7" height="4" rx="1.5" fill="#0f172a"/>
+                        <circle cx="16.5" cy="12" r="1" fill="#38bdf8"/>
+                    </svg>
+                </span>
+                <div>
+                    <div style="font-weight:900; font-size:16px;">بەخێربێیت بۆ Jzdanakam</div>
+                    <div class="tx-sub">داخیل ببە بە ژمارە مۆبایل یان ئیمێل، یان بەبێ چوونەژوورەوە بەردەوام بە</div>
+                </div>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tabPhone" onclick="setAuthMethod('phone')">📱 ژمارە مۆبایل</button>
+                <button type="button" class="auth-tab" id="tabEmail" onclick="setAuthMethod('email')">✉️ ئیمێل</button>
+            </div>
+
+            <div id="authPhoneBox" class="field">
+                <label>ژمارە مۆبایل</label>
+                <input type="tel" id="authPhoneInput" class="ltr-num" inputmode="tel" lang="en" placeholder="+964 750 000 0000">
+            </div>
+
+            <div id="authEmailBox" class="field" style="display:none;">
+                <label>ناونیشانی ئیمێل</label>
+                <input type="email" id="authEmailInput" class="ltr-num" inputmode="email" lang="en" placeholder="name@example.com">
+            </div>
+
+            <button type="button" class="btn-save" onclick="submitAuthLogin()">چوونەژوورەوە ✓</button>
+            <button type="button" class="auth-skip-btn" onclick="skipAuthLogin()">نەخێر خۆم داخیل ناکەم</button>
+            <div class="auth-hint">هەڵبژاردنەکەت لەسەر ئەم ئامێرە پاشەکەوت دەکرێت و لە مینیوی ☰ دەتوانیت بیگۆڕیت.</div>
+        </div>
+    </div>
+
     <div id="floatingTasbih">
         <button class="ft-reset" id="ftResetBtn" title="سفرکردنەوە">↺</button>
-        <div class="ft-count" id="tasbihCount">123</div>
+        <div class="ft-count" id="tasbihCount">0</div>
         <div class="ft-lbl">📿 تەسبیح</div>
     </div>
 
     <div id="menuDrawer" onclick="if(event.target===this) closeMenuDrawer()">
         <div class="menu-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                 <div style="display:flex; align-items:center; gap:8px; font-weight:900; font-size:15px;">
                     <span class="wallet-badge-icon" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -513,6 +636,11 @@
                     <span>بەشەکانی Jzdanakam</span>
                 </div>
                 <button class="act-btn" onclick="closeMenuDrawer()">✕</button>
+            </div>
+
+            <div class="account-badge">
+                <div id="accountStatusLabel" style="font-weight:800;">هەژمار: بەبێ چوونەژوورەوە</div>
+                <button type="button" class="btn-outline-mini" style="margin-top:8px; width:100%;" onclick="reopenAuthScreen()">گۆڕینی دۆخی چوونەژوورەوە</button>
             </div>
 
             <button class="menu-item active" data-sec="home" onclick="selectMenuSection('home', this)">
@@ -611,7 +739,7 @@
         <div class="wallet-grid">
             <div class="wallet-box">
                 <div class="wallet-label">باڵانسی کاش (IQD)</div>
-                <div class="wallet-value" id="balIQD">-243,750 IQD</div>
+                <div class="wallet-value" id="balIQD">0 IQD</div>
             </div>
             <div class="wallet-box">
                 <div class="wallet-label">باڵانسی کاش (USD)</div>
@@ -826,9 +954,9 @@
     </div>
 
     <script>
-        const KEY = 'jzdanakam_v2026_fast_v8';
+        const KEY = 'jzdanakam_v2026_auth_gate_v1';
         const NTFY_SERVER = 'https://ntfy.sh';
-        const NTFY_TOPICS = ['Jzdanakam_eshaq_2001', 'jzdanakam_eshar_9821'];
+        const NTFY_TOPICS = ['Jzdanakam_public_2026'];
         const ZIKRS = [
             'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ',
             'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
@@ -844,93 +972,73 @@
             { symbol: 'BTC/USD', name: 'بیتکۆین', price: 96400.00 }
         ];
 
-        const INITIAL_BACKUP_DATA = {
-            cashTxs: [
-                { id: "1796906448198", kind: "cash", type: "expense", amount: 6000, currency: "IQD", title: "پاکەت جگەرە", date: "2026-12-10" },
-                { id: "1796906437609", kind: "cash", type: "expense", amount: 45750, currency: "IQD", title: "دورمان پرچ و شامپۆ ابراهیم", date: "2026-12-10" },
-                { id: "1796807259564", kind: "cash", type: "expense", amount: 6000, currency: "IQD", title: "مکینە", date: "2026-12-09" },
-                { id: "1796807242482", kind: "cash", type: "expense", amount: 5000, currency: "IQD", title: "گلاو", date: "2026-12-09" },
-                { id: "1796739585002", kind: "cash", type: "expense", amount: 6000, currency: "IQD", title: "نفازە", date: "2026-12-08" },
-                { id: "1796739571446", kind: "cash", type: "expense", amount: 20000, currency: "IQD", title: "گلۆپ", date: "2026-12-08" },
-                { id: "1796739565020", kind: "cash", type: "expense", amount: 13000, currency: "IQD", title: "مشمع و سافویە", date: "2026-12-08" },
-                { id: "1796739547939", kind: "cash", type: "expense", amount: 16500, currency: "IQD", title: "کلێنس و پاتری", date: "2026-12-08" },
-                { id: "1796716062052", kind: "cash", type: "expense", amount: 4250, currency: "IQD", title: "دووکان", date: "2026-12-08" },
-                { id: "1796716054442", kind: "cash", type: "expense", amount: 15000, currency: "IQD", title: "ترشاو زیتون", date: "2026-12-08" },
-                { id: "1796652213122", kind: "cash", type: "expense", amount: 15000, currency: "IQD", title: "پانزین بۆ مولیدە", date: "2026-12-07" },
-                { id: "1796652200238", kind: "cash", type: "expense", amount: 2000, currency: "IQD", title: "ئاو بو محل مێوان", date: "2026-12-07" },
-                { id: "1796647943403", kind: "cash", type: "expense", amount: 15000, currency: "IQD", title: "هیتفون بو خوم", date: "2026-12-07" },
-                { id: "1796647908157", kind: "cash", type: "expense", amount: 35000, currency: "IQD", title: "شاحینە و سەیار بابو", date: "2026-12-07" },
-                { id: "1796647877812", kind: "cash", type: "expense", amount: 10000, currency: "IQD", title: "پەرۆی سەر دەشبول", date: "2026-12-07" },
-                { id: "1796647861839", kind: "cash", type: "expense", amount: 15000, currency: "IQD", title: "ستاندی موبایل سەیارە", date: "2026-12-07" },
-                { id: "1796582067715", kind: "cash", type: "expense", amount: 25000, currency: "IQD", title: "سویچ پلاک", date: "2026-12-06" },
-                { id: "1796582050766", kind: "cash", type: "expense", amount: 6000, currency: "IQD", title: "گلوپ", date: "2026-12-06" },
-                { id: "1796582032789", kind: "cash", type: "expense", amount: 5000, currency: "IQD", title: "پەنچەری", date: "2026-12-06" },
-                { id: "1796582018275", kind: "cash", type: "expense", amount: 3000, currency: "IQD", title: "قاوە", date: "2026-12-06" },
-                { id: "1796581998010", kind: "cash", type: "expense", amount: 20000, currency: "IQD", title: "گێچ و بلانص", date: "2026-12-06" },
-                { id: "1796581969955", kind: "cash", type: "expense", amount: 36250, currency: "IQD", title: "برنج کوردی", date: "2026-12-06" },
-                { id: "1796581902564", kind: "cash", type: "expense", amount: 35000, currency: "IQD", title: "گلوپ دەرنەفیس قفل دەرگە تیپ برغی", date: "2026-12-05" },
-                { id: "1796581862225", kind: "cash", type: "expense", amount: 4500, currency: "IQD", title: "مارکیت ئاو جبس", date: "2026-12-05" },
-                { id: "1796581834249", kind: "cash", type: "expense", amount: 7500, currency: "IQD", title: "تورشی نانی بورەک نانی شاورمە", date: "2026-12-05" },
-                { id: "1796581780848", kind: "cash", type: "expense", amount: 30000, currency: "IQD", title: "کارەبای ناو مال", date: "2026-12-03" },
-                { id: "1796581741585", kind: "cash", type: "expense", amount: 19750, currency: "IQD", title: "نانی بەیانی", date: "2026-12-03" }
-            ],
-            debtTxs: [
-                { id: "1796907231617", kind: "debt", type: "debt_taken", amount: 50000, currency: "IQD", title: "محل", date: "2026-12-10", settled: false, paidNote: "" },
-                { id: "1796807286447", kind: "debt", type: "debt_taken", amount: 4000, currency: "IQD", title: "خالد", date: "2026-12-09", settled: false, paidNote: "" },
-                { id: "1796807276733", kind: "debt", type: "debt_given", amount: 5000, currency: "IQD", title: "صفوان کەڤەر سویچ", date: "2026-12-09", settled: false, paidNote: "" },
-                { id: "1796800576917", kind: "debt", type: "debt_given", amount: 225000, currency: "IQD", title: "اسماعیل پانزین", date: "2026-12-09", settled: false, paidNote: "" },
-                { id: "1796780728163", kind: "debt", type: "debt_taken", amount: 10000, currency: "IQD", title: "صفوان FIB", date: "2026-12-09", settled: false, paidNote: "" },
-                { id: "1796753154891", kind: "debt", type: "debt_given", amount: 17000, currency: "IQD", title: "محل ئاو و پانزین", date: "2026-12-08", settled: true, paidNote: "تەواو پاکتاو" },
-                { id: "1796753137519", kind: "debt", type: "debt_given", amount: 10000, currency: "IQD", title: "صفوان پەرۆی سەر دەشبول", date: "2026-12-08", settled: true, paidNote: "تەواو پاکتاو" },
-                { id: "1796716091264", kind: "debt", type: "debt_taken", amount: 39000, currency: "IQD", title: "محل", date: "2026-12-08", settled: false, paidNote: "" },
-                { id: "1796655655454", kind: "debt", type: "debt_given", amount: 6000, currency: "IQD", title: "رافیعە", date: "2026-12-07", settled: true, paidNote: "تەواو پاکتاو" },
-                { id: "1796619651863", kind: "debt", type: "debt_given", amount: 38000, currency: "IQD", title: "مامو موسا", date: "2026-12-07", settled: false, paidNote: "دانەوەی بەشێک: 10,000 د.ع" },
-                { id: "1796582245205", kind: "debt", type: "debt_given", amount: 5000, currency: "IQD", title: "محل رافیعە", date: "2026-12-01", settled: true, paidNote: "تەواو پاکتاو" },
-                { id: "1796582224177", kind: "debt", type: "debt_taken", amount: 100000, currency: "IQD", title: "محل", date: "2026-12-05", settled: false, paidNote: "" },
-                { id: "1796582203914", kind: "debt", type: "debt_taken", amount: 100000, currency: "IQD", title: "محل", date: "2026-12-06", settled: false, paidNote: "" },
-                { id: "1796582147004", kind: "debt", type: "debt_given", amount: 30000, currency: "IQD", title: "اسماعیل", date: "2026-12-06", settled: false, paidNote: "دانەوەی بەشێک: 50,000 د.ع" },
-                { id: "1796582129123", kind: "debt", type: "debt_given", amount: 100000, currency: "IQD", title: "عبداللە محل بغداد", date: "2026-12-06", settled: true, paidNote: "تەواو پاکتاو" }
-            ],
-            tasks: [
-                { id: "1796780793493", title: "مەجمەعە بۆ مال", date: "2026-12-09", time: "09:30", done: false, notified: false },
-                { id: "1796780780350", title: "گیزەر حەمام", date: "2026-12-09", time: "09:30", done: false, notified: false },
-                { id: "1796738102141", title: "واشەر بۆ دۆش حەمام", date: "2026-12-08", time: "09:30", done: true, notified: true },
-                { id: "1796738070755", title: "گلۆپ", date: "2026-12-08", time: "09:30", done: true, notified: true },
-                { id: "1796734759238", title: "مشەمەع", date: "2026-12-08", time: "09:30", done: true, notified: true },
-                { id: "1796734618159", title: "کلێنس خر", date: "2026-12-08", time: "09:30", done: true, notified: true },
-                { id: "1796734604915", title: "نفازە", date: "2026-12-08", time: "09:30", done: true, notified: true },
-                { id: "1796734595076", title: "کلینس", date: "2026-12-08", time: "09:30", done: true, notified: true },
-                { id: "1796704731682", title: "طماطە کودی", date: "2026-12-08", time: "09:30", done: true, notified: true },
-                { id: "1796704718078", title: "ماستاو", date: "2026-12-08", time: "09:30", done: true, notified: true },
-                { id: "1796704712400", title: "سڤن", date: "2026-12-08", time: "09:30", done: true, notified: true },
-                { id: "1796660896237", title: "ترشاو زیتون سەوزە", date: "2026-12-07", time: "09:30", done: true, notified: true },
-                { id: "1796623795941", title: "جەرگم ئەیانە بیرەوە روحم لەفکر نەکەی لەبەر ئیستە دیشم دا باشی نوکو شەبەکە نەمینیت و سەسە بیرەوە روحم", date: "2026-12-07", time: "09:30", done: true, notified: true },
-                { id: "1796587439310", title: "هەموو ڕۆژێک پێداچونەوە بە مسرف محل بکەم", date: "2026-12-06", time: "09:30", done: false, notified: false },
-                { id: "1796587402598", title: "هەموو ڕۆژ تەئکید کردن لە بەراد", date: "2026-12-06", time: "09:30", done: false, notified: false },
-                { id: "1796587387108", title: "پێش هاتنەوە سەردانلە بەراد", date: "2026-12-06", time: "09:30", done: false, notified: false },
-                { id: "1796587371858", title: "فەروە بۆ بابو", date: "2026-12-06", time: "09:30", done: true, notified: true },
-                { id: "1796587362682", title: "شاحینە بۆ بابو", date: "2026-12-06", time: "09:30", done: true, notified: true }
-            ],
-            tasbih: 146,
-            tasbihPos: null,
-            lightMode: false
-        };
-
         let state = {
-            cashTxs: INITIAL_BACKUP_DATA.cashTxs,
-            debtTxs: INITIAL_BACKUP_DATA.debtTxs,
-            tasks: INITIAL_BACKUP_DATA.tasks,
+            cashTxs: [],
+            debtTxs: [],
+            tasks: [],
             borsa: JSON.parse(JSON.stringify(DEFAULT_BORSA)),
-            lightMode: INITIAL_BACKUP_DATA.lightMode,
-            tasbih: INITIAL_BACKUP_DATA.tasbih,
-            tasbihPos: INITIAL_BACKUP_DATA.tasbihPos
+            lightMode: false,
+            tasbih: 0,
+            tasbihPos: null,
+            auth: {
+                decided: false,
+                mode: 'guest',
+                value: ''
+            }
         };
+        let authInputMethod = 'phone';
         let currentCashType = 'expense';
         let currentDebtType = 'debt_given';
         let activePayingDebtId = null;
         let zikrIdx = 0;
         let lastDateISO = '';
         let sharedAudioCtx = null;
+
+        function setAuthMethod(method) {
+            authInputMethod = method === 'email' ? 'email' : 'phone';
+            document.getElementById('tabPhone').classList.toggle('active', authInputMethod === 'phone');
+            document.getElementById('tabEmail').classList.toggle('active', authInputMethod === 'email');
+            document.getElementById('authPhoneBox').style.display = authInputMethod === 'phone' ? 'block' : 'none';
+            document.getElementById('authEmailBox').style.display = authInputMethod === 'email' ? 'block' : 'none';
+        }
+
+        function submitAuthLogin() {
+            const rawVal = authInputMethod === 'phone'
+                ? document.getElementById('authPhoneInput').value
+                : document.getElementById('authEmailInput').value;
+            const cleaned = toEngDigits(String(rawVal || '')).trim();
+            if (!cleaned) return;
+            state.auth = { decided: true, mode: authInputMethod, value: cleaned };
+            save();
+            syncAuthGate();
+        }
+
+        function skipAuthLogin() {
+            state.auth = { decided: true, mode: 'guest', value: '' };
+            save();
+            syncAuthGate();
+        }
+
+        function reopenAuthScreen() {
+            closeMenuDrawer();
+            document.getElementById('authGate').style.display = 'flex';
+        }
+
+        function syncAuthGate() {
+            const gate = document.getElementById('authGate');
+            const labelEl = document.getElementById('accountStatusLabel');
+            const auth = state.auth || { decided: false, mode: 'guest', value: '' };
+
+            if (auth.mode === 'phone' && auth.value) {
+                labelEl.textContent = 'هەژمار (مۆبایل): ' + auth.value;
+            } else if (auth.mode === 'email' && auth.value) {
+                labelEl.textContent = 'هەژمار (ئیمێل): ' + auth.value;
+            } else {
+                labelEl.textContent = 'هەژمار: بەبێ چوونەژوورەوە';
+            }
+
+            gate.style.display = auth.decided ? 'none' : 'flex';
+        }
 
         function getCapLocalNotif() {
             return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications
@@ -1199,10 +1307,11 @@
                     state = {
                         ...state,
                         ...parsed,
-                        cashTxs: Array.isArray(parsed.cashTxs) ? parsed.cashTxs : INITIAL_BACKUP_DATA.cashTxs,
-                        debtTxs: Array.isArray(parsed.debtTxs) ? parsed.debtTxs : INITIAL_BACKUP_DATA.debtTxs,
-                        tasks: Array.isArray(parsed.tasks) ? parsed.tasks : INITIAL_BACKUP_DATA.tasks,
-                        borsa: Array.isArray(parsed.borsa) && parsed.borsa.length ? parsed.borsa : JSON.parse(JSON.stringify(DEFAULT_BORSA))
+                        cashTxs: Array.isArray(parsed.cashTxs) ? parsed.cashTxs : [],
+                        debtTxs: Array.isArray(parsed.debtTxs) ? parsed.debtTxs : [],
+                        tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+                        borsa: Array.isArray(parsed.borsa) && parsed.borsa.length ? parsed.borsa : JSON.parse(JSON.stringify(DEFAULT_BORSA)),
+                        auth: parsed.auth && typeof parsed.auth === 'object' ? parsed.auth : state.auth
                     };
                 }
             } catch (e) {}
@@ -1210,6 +1319,7 @@
             document.getElementById('themeBtn').textContent = state.lightMode ? '🌙' : '☀️';
             applyTasbihPos();
             syncDailyDate(true);
+            syncAuthGate();
             render();
         }
 
@@ -1445,7 +1555,7 @@
         function exportBackup() {
             const cleanBackup = {
                 app: 'Jzdanakam',
-                version: 8,
+                version: 1,
                 exportedAt: new Date().toISOString(),
                 cashTxs: state.cashTxs.map(t => ({
                     id: String(t.id),

@@ -645,7 +645,7 @@
             </div>
 
             <button type="button" class="auth-skip-btn" onclick="skipAuthLogin()">نەخێر خۆم داخیل ناکەم</button>
-            <div class="auth-hint">نۆتیفیکەیشنی دەرەکی بۆ ئەرک و زیکرەکان بەبێ هیچ بەرنامەیەکی دەرەکی کار دەکات.</div>
+            <div class="auth-hint">نۆتیفیکەیشنی دەرەکی بۆ ئەرک و زیکرەکان بە دەنگی سیستەم کار دەکات.</div>
         </div>
     </div>
 
@@ -991,7 +991,7 @@
     </div>
 
     <script>
-        const KEY = 'jzdanakam_v2026_zikr_ext_v1';
+        const KEY = 'jzdanakam_v2026_notif_sound_v1';
         const ZIKRS = [
             'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ',
             'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
@@ -1214,6 +1214,7 @@
                         id: notifId,
                         title: String(title || 'Jzdanakam'),
                         body: String(body || ''),
+                        sound: 'default',
                         schedule: { at: new Date(Date.now() + Math.max(1, delaySec) * 1000) }
                     }]
                 });
@@ -1234,6 +1235,7 @@
                     id: 710001 + idx,
                     title: 'زیکر - Jzdanakam',
                     body: zikrLine,
+                    sound: 'default',
                     schedule: { at: new Date(Date.now() + (idx + 1) * 5 * 60 * 1000) }
                 }));
                 await capNotif.schedule({ notifications: batch });

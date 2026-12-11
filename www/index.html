@@ -6,8 +6,6 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Jzdanakam">
-    <link rel="apple-touch-icon" href="./icon.png">
-    <link rel="icon" type="image/png" href="./icon.png">
     <title>Jzdanakam - بەڕێوەبردنی دارایی</title>
     <style>
         :root {
@@ -22,27 +20,20 @@
             --success: #34d399;
             --success-bg: rgba(52, 211, 153, 0.18);
             --bg-solid: #070c20;
-            --bg-body:
-                radial-gradient(circle at 15% 12%, rgba(139, 92, 246, 0.36) 0%, transparent 45%),
-                radial-gradient(circle at 85% 18%, rgba(6, 182, 212, 0.28) 0%, transparent 48%),
-                radial-gradient(circle at 50% 82%, rgba(236, 72, 153, 0.2) 0%, transparent 52%),
-                linear-gradient(160deg, #060918 0%, #0d1330 50%, #071624 100%);
-            --card-bg: rgba(15, 23, 48, 0.82);
-            --input-bg: rgba(8, 13, 30, 0.9);
+            --bg-body: linear-gradient(160deg, #070c20 0%, #0e1638 52%, #071929 100%);
+            --card-bg: #0f1730;
+            --input-bg: #090e20;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --border: rgba(148, 163, 255, 0.22);
-            --shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.65);
+            --shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55);
         }
 
         body.light-mode {
             --bg-solid: #eef2ff;
-            --bg-body:
-                radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.2) 0%, transparent 45%),
-                radial-gradient(circle at 88% 15%, rgba(14, 165, 233, 0.2) 0%, transparent 48%),
-                linear-gradient(160deg, #f5f3ff 0%, #eff6ff 55%, #ecfdf5 100%);
-            --card-bg: rgba(255, 255, 255, 0.9);
-            --input-bg: rgba(248, 250, 252, 0.96);
+            --bg-body: linear-gradient(160deg, #f5f3ff 0%, #eff6ff 55%, #ecfdf5 100%);
+            --card-bg: #ffffff;
+            --input-bg: #f8fafc;
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border: rgba(148, 163, 184, 0.35);
@@ -50,13 +41,12 @@
             --success-bg: #d1fae5;
             --blue-bg: #e0f2fe;
             --gold-bg: #fef3c7;
-            --shadow: 0 14px 30px -8px rgba(79, 70, 229, 0.14);
+            --shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.12);
         }
 
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
-            touch-action: manipulation;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
         }
 
@@ -75,27 +65,24 @@
             padding-bottom: calc(36px + env(safe-area-inset-bottom));
             min-height: 100dvh;
             overscroll-behavior: none;
+            -webkit-overflow-scrolling: touch;
         }
 
-        .app-icon-box {
+        button, .type-pill, .menu-item, .zikr-banner, .dir-btn, .game-tab-btn, .mem-card {
+            touch-action: manipulation;
+        }
+
+        .wallet-badge-icon {
             width: 36px;
             height: 36px;
             border-radius: 11px;
-            overflow: hidden;
-            border: 1.5px solid rgba(255, 255, 255, 0.75);
-            box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35);
-            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            background: linear-gradient(145deg, #1d4ed8 0%, #0284c7 60%, #0ea5e9 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-        }
-
-        .app-icon-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
         }
 
         #floatingTasbih {
@@ -107,7 +94,7 @@
             border-radius: 50%;
             background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #8b5cf6 100%);
             border: 2px solid #ffffff;
-            box-shadow: 0 10px 26px rgba(236, 72, 153, 0.5);
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.45);
             color: #ffffff;
             z-index: 9500;
             display: flex;
@@ -116,6 +103,7 @@
             justify-content: center;
             cursor: grab;
             touch-action: none;
+            will-change: transform, left, top;
         }
 
         .ft-count { font-size: 16px; font-weight: 900; line-height: 1.05; pointer-events: none; direction: ltr; }
@@ -137,13 +125,13 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            touch-action: manipulation;
         }
 
         #menuDrawer {
             position: fixed;
             inset: 0;
-            background: rgba(2, 6, 23, 0.68);
-            backdrop-filter: blur(6px);
+            background: rgba(2, 6, 23, 0.65);
             z-index: 9997;
             display: none;
             justify-content: flex-start;
@@ -154,10 +142,9 @@
             max-width: 85vw;
             height: 100%;
             background: var(--card-bg);
-            backdrop-filter: blur(14px);
             color: var(--text-main);
             padding: max(44px, calc(env(safe-area-inset-top) + 14px)) 14px 24px 14px;
-            box-shadow: 12px 0 32px rgba(0,0,0,0.45);
+            box-shadow: 10px 0 28px rgba(0,0,0,0.4);
             border-left: 1px solid var(--border);
             overflow-y: auto;
         }
@@ -187,8 +174,7 @@
         #receiptModal, #restoreModal, #payDebtModal {
             position: fixed;
             inset: 0;
-            background: rgba(2, 6, 23, 0.82);
-            backdrop-filter: blur(8px);
+            background: rgba(2, 6, 23, 0.8);
             z-index: 10000;
             display: none;
             flex-direction: column;
@@ -232,8 +218,7 @@
         }
 
         .hero-header {
-            background: linear-gradient(135deg, rgba(76, 29, 149, 0.88) 0%, rgba(37, 99, 235, 0.78) 45%, rgba(8, 145, 178, 0.75) 100%);
-            backdrop-filter: blur(12px);
+            background: linear-gradient(135deg, #4c1d95 0%, #2563eb 48%, #0891b2 100%);
             padding: max(48px, calc(env(safe-area-inset-top) + 12px)) 14px 16px 14px;
             border-bottom-left-radius: 28px;
             border-bottom-right-radius: 28px;
@@ -318,7 +303,6 @@
 
         .card {
             background: var(--card-bg);
-            backdrop-filter: blur(12px);
             border-radius: 22px;
             padding: 15px;
             margin-bottom: 12px;
@@ -518,8 +502,13 @@
         <div class="menu-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
                 <div style="display:flex; align-items:center; gap:8px; font-weight:900; font-size:15px;">
-                    <span class="app-icon-box">
-                        <img src="./icon.png" alt="Jzdanakam" onerror="this.style.display='none';">
+                    <span class="wallet-badge-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="#93c5fd" stroke="#ffffff" stroke-width="1.6"/>
+                            <path d="M5.5 5L16.5 2.5L18.5 5H5.5Z" fill="#fde047"/>
+                            <rect x="14.5" y="10" width="7" height="4" rx="1.5" fill="#0f172a"/>
+                            <circle cx="16.5" cy="12" r="1" fill="#38bdf8"/>
+                        </svg>
                     </span>
                     <span>بەشەکانی Jzdanakam</span>
                 </div>
@@ -598,19 +587,24 @@
     <div class="hero-header">
         <div class="top-bar">
             <div class="brand">
-                <span class="app-icon-box">
-                    <img src="./icon.png" alt="Jzdanakam" onerror="this.style.display='none';">
+                <span class="wallet-badge-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="#93c5fd" stroke="#ffffff" stroke-width="1.6"/>
+                        <path d="M5.5 5L16.5 2.5L18.5 5H5.5Z" fill="#fde047"/>
+                        <rect x="14.5" y="10" width="7" height="4" rx="1.5" fill="#0f172a"/>
+                        <circle cx="16.5" cy="12" r="1" fill="#38bdf8"/>
+                    </svg>
                 </span>
                 <span style="direction:ltr;">Jzdanakam</span>
             </div>
             <div class="header-actions">
-                <button class="icon-pill" onclick="toggleTheme()" id="themeBtn">☀️</button>
+                <button class="icon-pill" id="themeBtn">☀️</button>
                 <div class="date-pill" id="todayDate"></div>
-                <button class="icon-pill" onclick="openMenuDrawer()" title="بەشەکان">☰</button>
+                <button class="icon-pill" id="openMenuTopBtn" title="بەشەکان">☰</button>
             </div>
         </div>
 
-        <div class="zikr-banner" onclick="nextZikr()">
+        <div class="zikr-banner" id="zikrBannerBtn">
             <div class="zikr-text" id="zikrText">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div>
         </div>
 
@@ -832,7 +826,7 @@
     </div>
 
     <script>
-        const KEY = 'jzdanakam_v2026_final_v7';
+        const KEY = 'jzdanakam_v2026_fast_v8';
         const NTFY_SERVER = 'https://ntfy.sh';
         const NTFY_TOPICS = ['Jzdanakam_eshaq_2001', 'jzdanakam_eshar_9821'];
         const ZIKRS = [
@@ -917,7 +911,7 @@
                 { id: "1796587371858", title: "فەروە بۆ بابو", date: "2026-12-06", time: "09:30", done: true, notified: true },
                 { id: "1796587362682", title: "شاحینە بۆ بابو", date: "2026-12-06", time: "09:30", done: true, notified: true }
             ],
-            tasbih: 123,
+            tasbih: 146,
             tasbihPos: null,
             lightMode: false
         };
@@ -989,12 +983,12 @@
                     osc.frequency.exponentialRampToValueAtTime(392.0, now + 0.14);
                 }
                 gain.gain.setValueAtTime(0.0001, now);
-                gain.gain.linearRampToValueAtTime(0.06, now + 0.015);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + (isReset ? 0.16 : 0.085));
+                gain.gain.linearRampToValueAtTime(0.05, now + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + (isReset ? 0.16 : 0.08));
                 osc.connect(gain);
                 gain.connect(ctx.destination);
                 osc.start(now);
-                osc.stop(now + (isReset ? 0.17 : 0.095));
+                osc.stop(now + (isReset ? 0.17 : 0.09));
             } catch (e) {}
         }
 
@@ -1021,7 +1015,7 @@
             } catch (e) {}
         }
 
-        function triggerHaptic(pattern = 30) {
+        function triggerHaptic(pattern = 20) {
             try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
         }
 
@@ -1043,7 +1037,7 @@
 
         function sendExternalNotification(title, body, delaySec = 1) {
             playPleasantAlarmMelody();
-            triggerHaptic([60, 40, 60]);
+            triggerHaptic([50, 35, 50]);
             scheduleSystemLocalNotif(title, body, delaySec);
 
             const cleanMsg = String(body || '').trim();
@@ -1094,7 +1088,7 @@
             zikrIdx = (zikrIdx + 1) % ZIKRS.length;
             document.getElementById('zikrText').textContent = ZIKRS[zikrIdx];
             playSmoothTasbihTone(false);
-            triggerHaptic(20);
+            triggerHaptic(18);
         }
 
         function sendPeriodicZikrExternal() {
@@ -1121,14 +1115,14 @@
             if (!orb) return;
             let dragging = false, moved = false, sx = 0, sy = 0, origL = 0, origT = 0;
 
-            resetBtn.addEventListener('pointerdown', e => e.stopPropagation());
-            resetBtn.addEventListener('click', e => {
+            resetBtn.addEventListener('pointerdown', e => {
                 e.stopPropagation();
+                e.preventDefault();
                 state.tasbih = 0;
                 playSmoothTasbihTone(true);
-                triggerHaptic([25, 25, 25]);
+                triggerHaptic([20, 20, 20]);
                 save();
-            });
+            }, { passive: false });
 
             orb.addEventListener('pointerdown', e => {
                 if (e.target === resetBtn) return;
@@ -1141,7 +1135,7 @@
             orb.addEventListener('pointermove', e => {
                 if (!dragging) return;
                 const dx = e.clientX - sx, dy = e.clientY - sy;
-                if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+                if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
                 if (!moved) return;
                 const nl = Math.min(Math.max(8, window.innerWidth - orb.offsetWidth - 8), Math.max(8, origL + dx));
                 const nt = Math.min(Math.max(60, window.innerHeight - orb.offsetHeight - 80), Math.max(60, origT + dy));
@@ -1155,13 +1149,28 @@
                 if (!moved) {
                     state.tasbih = (state.tasbih || 0) + 1;
                     playSmoothTasbihTone(false);
-                    triggerHaptic(22);
+                    triggerHaptic(18);
                 }
                 save();
             };
             orb.addEventListener('pointerup', done);
             orb.addEventListener('pointercancel', done);
         })();
+
+        document.getElementById('openMenuTopBtn').addEventListener('pointerdown', e => {
+            e.preventDefault();
+            openMenuDrawer();
+        }, { passive: false });
+
+        document.getElementById('themeBtn').addEventListener('pointerdown', e => {
+            e.preventDefault();
+            toggleTheme();
+        }, { passive: false });
+
+        document.getElementById('zikrBannerBtn').addEventListener('pointerdown', e => {
+            e.preventDefault();
+            nextZikr();
+        }, { passive: false });
 
         function syncDailyDate(force = false) {
             const now = new Date();
@@ -1245,7 +1254,7 @@
             });
             document.getElementById('amount').value = '';
             document.getElementById('title').value = '';
-            triggerHaptic(25);
+            triggerHaptic(22);
             save();
         }
 
@@ -1267,7 +1276,7 @@
             });
             document.getElementById('debtAmount').value = '';
             document.getElementById('debtPerson').value = '';
-            triggerHaptic(25);
+            triggerHaptic(22);
             save();
         }
 
@@ -1310,7 +1319,7 @@
             }
 
             closePayDebtModal();
-            triggerHaptic(30);
+            triggerHaptic(25);
             save();
         }
 
@@ -1326,7 +1335,7 @@
             d.settled = true;
 
             closePayDebtModal();
-            triggerHaptic(30);
+            triggerHaptic(25);
             save();
         }
 
@@ -1436,7 +1445,7 @@
         function exportBackup() {
             const cleanBackup = {
                 app: 'Jzdanakam',
-                version: 7,
+                version: 8,
                 exportedAt: new Date().toISOString(),
                 cashTxs: state.cashTxs.map(t => ({
                     id: String(t.id),

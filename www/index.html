@@ -72,7 +72,6 @@
             touch-action: manipulation;
         }
 
-        /* Welcome / Auth Gate Screen */
         #authGate {
             position: fixed;
             inset: 0;
@@ -125,6 +124,23 @@
             border-color: #38bdf8;
             color: var(--text-main);
             background: rgba(56, 189, 248, 0.14);
+        }
+
+        .otp-box {
+            background: var(--input-bg);
+            border: 1px dashed #38bdf8;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .otp-badge {
+            font-size: 12px;
+            color: #38bdf8;
+            font-weight: 800;
+            margin-bottom: 8px;
+            direction: ltr;
+            text-align: center;
         }
 
         .auth-skip-btn {
@@ -473,6 +489,17 @@
             cursor: pointer;
         }
 
+        .btn-danger-mini {
+            padding: 8px 10px;
+            border-radius: 11px;
+            border: 1px solid rgba(251, 113, 133, 0.35);
+            background: var(--danger-bg);
+            color: var(--danger);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
         .totals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .total-box { padding: 12px; border-radius: 15px; border: 1px solid var(--border); }
         .total-box.d-giv { background: var(--blue-bg); }
@@ -576,7 +603,6 @@
 </head>
 <body>
 
-    <!-- Login Gate Screen -->
     <div id="authGate">
         <div class="auth-card">
             <div class="auth-header">
@@ -609,9 +635,17 @@
                 <input type="email" id="authEmailInput" class="ltr-num" inputmode="email" lang="en" placeholder="name@example.com">
             </div>
 
-            <button type="button" class="btn-save" onclick="submitAuthLogin()">چوونەژوورەوە ✓</button>
+            <button type="button" class="btn-save" id="sendOtpBtn" onclick="sendOtpCode()">ناردنی کۆدی پشتڕاستکردنەوە</button>
+
+            <div id="otpVerifyBox" class="otp-box" style="display:none; margin-top:10px;">
+                <div class="otp-badge" id="otpDisplayHint">OTP: ------</div>
+                <label>کۆدی 6 ژمارەیی بنووسە</label>
+                <input type="text" id="otpCodeInput" class="ltr-num" inputmode="numeric" lang="en" maxlength="6" placeholder="123456">
+                <button type="button" class="btn-save" style="margin-top:8px;" onclick="verifyOtpAndLogin()">پشتڕاستکردنەوە و چوونەژوورەوە ✓</button>
+            </div>
+
             <button type="button" class="auth-skip-btn" onclick="skipAuthLogin()">نەخێر خۆم داخیل ناکەم</button>
-            <div class="auth-hint">هەڵبژاردنەکەت لەسەر ئەم ئامێرە پاشەکەوت دەکرێت و لە مینیوی ☰ دەتوانیت بیگۆڕیت.</div>
+            <div class="auth-hint">کۆدی پشتڕاستکردنەوە لە ناو بەرنامەدا دروست دەبێت و لە مینیوی ☰ دەتوانیت هەژمار بگۆڕیت یان بیسڕیتەوە.</div>
         </div>
     </div>
 
@@ -640,7 +674,10 @@
 
             <div class="account-badge">
                 <div id="accountStatusLabel" style="font-weight:800;">هەژمار: بەبێ چوونەژوورەوە</div>
-                <button type="button" class="btn-outline-mini" style="margin-top:8px; width:100%;" onclick="reopenAuthScreen()">گۆڕینی دۆخی چوونەژوورەوە</button>
+                <div class="row-2" style="margin-top:8px; margin-bottom:0;">
+                    <button type="button" class="btn-outline-mini" onclick="logoutAccount()">دەرچوون لە هەژمار</button>
+                    <button type="button" class="btn-danger-mini" onclick="deleteAccountData()">سڕینەوەی هەژمار</button>
+                </div>
             </div>
 
             <button class="menu-item active" data-sec="home" onclick="selectMenuSection('home', this)">
@@ -954,7 +991,7 @@
     </div>
 
     <script>
-        const KEY = 'jzdanakam_v2026_auth_gate_v1';
+        const KEY = 'jzdanakam_v2026_otp_full_v1';
         const NTFY_SERVER = 'https://ntfy.sh';
         const NTFY_TOPICS = ['Jzdanakam_public_2026'];
         const ZIKRS = [
@@ -983,10 +1020,13 @@
             auth: {
                 decided: false,
                 mode: 'guest',
-                value: ''
+                value: '',
+                verified: false
             }
         };
         let authInputMethod = 'phone';
+        let pendingOtpCode = '';
+        let pendingAuthValue = '';
         let currentCashType = 'expense';
         let currentDebtType = 'debt_given';
         let activePayingDebtId = null;
@@ -1000,39 +1040,76 @@
             document.getElementById('tabEmail').classList.toggle('active', authInputMethod === 'email');
             document.getElementById('authPhoneBox').style.display = authInputMethod === 'phone' ? 'block' : 'none';
             document.getElementById('authEmailBox').style.display = authInputMethod === 'email' ? 'block' : 'none';
+            document.getElementById('otpVerifyBox').style.display = 'none';
+            pendingOtpCode = '';
         }
 
-        function submitAuthLogin() {
+        function sendOtpCode() {
             const rawVal = authInputMethod === 'phone'
                 ? document.getElementById('authPhoneInput').value
                 : document.getElementById('authEmailInput').value;
             const cleaned = toEngDigits(String(rawVal || '')).trim();
             if (!cleaned) return;
-            state.auth = { decided: true, mode: authInputMethod, value: cleaned };
+
+            pendingAuthValue = cleaned;
+            pendingOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+            document.getElementById('otpDisplayHint').textContent = `کۆدی پشتڕاستکردنەوە: ${pendingOtpCode}`;
+            document.getElementById('otpCodeInput').value = '';
+            document.getElementById('otpVerifyBox').style.display = 'block';
+            sendExternalNotification('کۆدی پشتڕاستکردنەوەی Jzdanakam', `کۆد: ${pendingOtpCode} بۆ ${cleaned}`, 1);
+        }
+
+        function verifyOtpAndLogin() {
+            const entered = toEngDigits(document.getElementById('otpCodeInput').value).trim();
+            if (!pendingOtpCode || entered !== pendingOtpCode) return;
+
+            state.auth = {
+                decided: true,
+                mode: authInputMethod,
+                value: pendingAuthValue,
+                verified: true
+            };
+            pendingOtpCode = '';
+            pendingAuthValue = '';
             save();
             syncAuthGate();
         }
 
         function skipAuthLogin() {
-            state.auth = { decided: true, mode: 'guest', value: '' };
+            state.auth = { decided: true, mode: 'guest', value: '', verified: false };
             save();
             syncAuthGate();
         }
 
-        function reopenAuthScreen() {
+        function logoutAccount() {
+            state.auth = { decided: false, mode: 'guest', value: '', verified: false };
+            document.getElementById('otpVerifyBox').style.display = 'none';
+            document.getElementById('otpCodeInput').value = '';
+            save();
             closeMenuDrawer();
-            document.getElementById('authGate').style.display = 'flex';
+            syncAuthGate();
+        }
+
+        function deleteAccountData() {
+            state.auth = { decided: false, mode: 'guest', value: '', verified: false };
+            document.getElementById('authPhoneInput').value = '';
+            document.getElementById('authEmailInput').value = '';
+            document.getElementById('otpCodeInput').value = '';
+            document.getElementById('otpVerifyBox').style.display = 'none';
+            save();
+            closeMenuDrawer();
+            syncAuthGate();
         }
 
         function syncAuthGate() {
             const gate = document.getElementById('authGate');
             const labelEl = document.getElementById('accountStatusLabel');
-            const auth = state.auth || { decided: false, mode: 'guest', value: '' };
+            const auth = state.auth || { decided: false, mode: 'guest', value: '', verified: false };
 
             if (auth.mode === 'phone' && auth.value) {
-                labelEl.textContent = 'هەژمار (مۆبایل): ' + auth.value;
+                labelEl.textContent = `مۆبایل: ${auth.value} ${auth.verified ? '(پشتڕاستکراو)' : ''}`;
             } else if (auth.mode === 'email' && auth.value) {
-                labelEl.textContent = 'هەژمار (ئیمێل): ' + auth.value;
+                labelEl.textContent = `ئیمێل: ${auth.value} ${auth.verified ? '(پشتڕاستکراو)' : ''}`;
             } else {
                 labelEl.textContent = 'هەژمار: بەبێ چوونەژوورەوە';
             }

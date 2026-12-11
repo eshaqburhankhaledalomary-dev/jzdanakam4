@@ -6,6 +6,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Jzdanakam">
+    <link rel="apple-touch-icon" href="./icon.png">
+    <link rel="icon" type="image/png" href="./icon.png">
     <title>Jzdanakam - بەڕێوەبردنی دارایی</title>
     <style>
         :root {
@@ -19,13 +21,14 @@
             --danger-bg: rgba(251, 113, 133, 0.18);
             --success: #34d399;
             --success-bg: rgba(52, 211, 153, 0.18);
+            --bg-solid: #070c20;
             --bg-body:
-                radial-gradient(circle at 15% 12%, rgba(139, 92, 246, 0.42) 0%, transparent 42%),
-                radial-gradient(circle at 85% 18%, rgba(6, 182, 212, 0.34) 0%, transparent 45%),
-                radial-gradient(circle at 50% 88%, rgba(236, 72, 153, 0.24) 0%, transparent 50%),
-                linear-gradient(160deg, #060918 0%, #0d1330 48%, #071b26 100%);
-            --card-bg: rgba(15, 23, 48, 0.8);
-            --input-bg: rgba(8, 13, 30, 0.88);
+                radial-gradient(circle at 15% 12%, rgba(139, 92, 246, 0.36) 0%, transparent 45%),
+                radial-gradient(circle at 85% 18%, rgba(6, 182, 212, 0.28) 0%, transparent 48%),
+                radial-gradient(circle at 50% 82%, rgba(236, 72, 153, 0.2) 0%, transparent 52%),
+                linear-gradient(160deg, #060918 0%, #0d1330 50%, #071624 100%);
+            --card-bg: rgba(15, 23, 48, 0.82);
+            --input-bg: rgba(8, 13, 30, 0.9);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --border: rgba(148, 163, 255, 0.22);
@@ -33,11 +36,12 @@
         }
 
         body.light-mode {
+            --bg-solid: #eef2ff;
             --bg-body:
-                radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.22) 0%, transparent 42%),
-                radial-gradient(circle at 88% 15%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
-                linear-gradient(160deg, #f5f3ff 0%, #eff6ff 52%, #ecfdf5 100%);
-            --card-bg: rgba(255, 255, 255, 0.88);
+                radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.2) 0%, transparent 45%),
+                radial-gradient(circle at 88% 15%, rgba(14, 165, 233, 0.2) 0%, transparent 48%),
+                linear-gradient(160deg, #f5f3ff 0%, #eff6ff 55%, #ecfdf5 100%);
+            --card-bg: rgba(255, 255, 255, 0.9);
             --input-bg: rgba(248, 250, 252, 0.96);
             --text-main: #0f172a;
             --text-muted: #64748b;
@@ -56,38 +60,47 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
         }
 
-        html, body {
+        html {
+            background-color: var(--bg-solid);
+            overscroll-behavior: none;
+        }
+
+        body {
             margin: 0;
             background: var(--bg-body);
-            background-attachment: fixed;
+            background-color: var(--bg-solid);
             color: var(--text-main);
             font-size: 14px;
             line-height: 1.45;
-            padding-bottom: 56px;
-            min-height: 100vh;
-            overscroll-behavior-y: contain;
+            padding-bottom: calc(36px + env(safe-area-inset-bottom));
+            min-height: 100dvh;
+            overscroll-behavior: none;
         }
 
-        .icon-j {
+        .app-icon-box {
             width: 36px;
             height: 36px;
             border-radius: 11px;
-            background: linear-gradient(135deg, #fbbf24 0%, #ec4899 52%, #7c3aed 100%);
-            color: #ffffff;
-            font-weight: 900;
-            font-size: 20px;
+            overflow: hidden;
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35);
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 6px 18px rgba(236, 72, 153, 0.42);
-            border: 1.5px solid rgba(255, 255, 255, 0.75);
             flex-shrink: 0;
-            direction: ltr;
+        }
+
+        .app-icon-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         #floatingTasbih {
             position: fixed;
-            bottom: calc(22px + env(safe-area-inset-bottom));
+            bottom: calc(20px + env(safe-area-inset-bottom));
             left: 14px;
             width: 64px;
             height: 64px;
@@ -171,33 +184,13 @@
             border-color: transparent;
         }
 
-        #appAlertToast, #receiptModal, #restoreModal {
+        #receiptModal, #restoreModal, #payDebtModal {
             position: fixed;
-            z-index: 10000;
-            display: none;
-        }
-
-        #appAlertToast {
-            top: max(54px, calc(env(safe-area-inset-top) + 10px));
-            left: 14px;
-            right: 14px;
-            max-width: 560px;
-            margin: 0 auto;
-            background: linear-gradient(135deg, #064e3b 0%, #0284c7 100%);
-            color: white;
-            border: 2px solid #fde047;
-            border-radius: 18px;
-            padding: 12px 14px;
-            box-shadow: 0 16px 36px rgba(0,0,0,0.5);
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        #receiptModal, #restoreModal {
             inset: 0;
             background: rgba(2, 6, 23, 0.82);
             backdrop-filter: blur(8px);
+            z-index: 10000;
+            display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
@@ -285,7 +278,7 @@
         .date-pill {
             background: rgba(15, 23, 42, 0.42);
             border: 1px solid rgba(255, 255, 255, 0.22);
-            padding: 5px 8px;
+            padding: 5px 9px;
             border-radius: 9px;
             font-size: 11px;
             font-weight: 800;
@@ -321,7 +314,7 @@
         .wallet-label { font-size: 11px; font-weight: 700; margin-bottom: 3px; color: #e2e8f0; }
         .wallet-value { font-size: 16px; font-weight: 900; direction: ltr; text-align: right; }
 
-        .container { max-width: 580px; margin: 0 auto; padding: 12px; }
+        .container { max-width: 580px; margin: 0 auto; padding: 12px 12px 0; }
 
         .card {
             background: var(--card-bg);
@@ -402,12 +395,12 @@
         }
 
         .btn-outline-mini {
-            padding: 10px;
-            border-radius: 12px;
+            padding: 8px 10px;
+            border-radius: 11px;
             border: 1px solid var(--border);
             background: var(--input-bg);
             color: var(--text-main);
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 800;
             cursor: pointer;
         }
@@ -431,8 +424,8 @@
         }
 
         .tx-name { font-size: 13.5px; font-weight: 800; }
-        .tx-sub { font-size: 11px; color: var(--text-muted); }
-        .tx-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+        .tx-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .tx-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
         .tx-val { font-size: 13.5px; font-weight: 900; direction: ltr; }
 
         .act-btn {
@@ -525,7 +518,9 @@
         <div class="menu-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
                 <div style="display:flex; align-items:center; gap:8px; font-weight:900; font-size:15px;">
-                    <span class="icon-j">J</span>
+                    <span class="app-icon-box">
+                        <img src="./icon.png" alt="Jzdanakam" onerror="this.style.display='none';">
+                    </span>
                     <span>بەشەکانی Jzdanakam</span>
                 </div>
                 <button class="act-btn" onclick="closeMenuDrawer()">✕</button>
@@ -558,19 +553,27 @@
         </div>
     </div>
 
-    <div id="appAlertToast">
-        <div>
-            <div style="font-size:11px; color:#fde047; font-weight:800;" id="alertTitle">🔒 نۆتیفیکەیشنی لۆک سکرین</div>
-            <div id="alertBody" style="font-size:13px; font-weight:900; margin-top:2px;"></div>
-        </div>
-        <button onclick="document.getElementById('appAlertToast').style.display='none'" style="background:#fde047; color:#0f172a; border:none; border-radius:9px; padding:6px 11px; font-weight:900; cursor:pointer;">باشە ✓</button>
-    </div>
-
     <div id="receiptModal" onclick="if(event.target===this) document.getElementById('receiptModal').style.display='none'">
         <div class="receipt-card">
             <div style="text-align:center; font-weight:900; font-size:15px; color:#4c1d95; margin-bottom:10px;">💎 پسوڵەی قەرز - Jzdanakam</div>
             <div id="receiptBody"></div>
             <button class="btn-save" style="margin-top:12px; padding:10px;" onclick="document.getElementById('receiptModal').style.display='none'">داخستن</button>
+        </div>
+    </div>
+
+    <div id="payDebtModal" onclick="if(event.target===this) closePayDebtModal()">
+        <div class="modal-box">
+            <div style="font-weight:900; font-size:15px; margin-bottom:8px;" id="payDebtTitle">💳 دانەوەی قەرز</div>
+            <div class="tx-sub" id="payDebtCurrentInfo" style="margin-bottom:10px;"></div>
+            <div class="field">
+                <label>بڕی پارەی دراوە / وەرگیراو (بۆ بەشێک لە قەرز)</label>
+                <input type="text" id="payDebtInput" class="ltr-num" inputmode="decimal" lang="en" placeholder="0" oninput="formatNumInput(this)">
+            </div>
+            <div class="row-2" style="margin-bottom:8px;">
+                <button type="button" class="btn-save" style="padding:10px;" onclick="confirmPartialPay()">دانەوەی ئەم بڕە ✓</button>
+                <button type="button" class="btn-outline-mini" onclick="confirmFullSettle()">دانەوەی تەواو (پاکتاو)</button>
+            </div>
+            <button type="button" class="btn-outline-mini" style="width:100%;" onclick="closePayDebtModal()">داخستن</button>
         </div>
     </div>
 
@@ -595,7 +598,9 @@
     <div class="hero-header">
         <div class="top-bar">
             <div class="brand">
-                <span class="icon-j">J</span>
+                <span class="app-icon-box">
+                    <img src="./icon.png" alt="Jzdanakam" onerror="this.style.display='none';">
+                </span>
                 <span style="direction:ltr;">Jzdanakam</span>
             </div>
             <div class="header-actions">
@@ -611,7 +616,7 @@
 
         <div class="wallet-grid">
             <div class="wallet-box">
-                <div class="wallet-label">کۆی خەرجی (IQD)</div>
+                <div class="wallet-label">باڵانسی کاش (IQD)</div>
                 <div class="wallet-value" id="balIQD">-243,750 IQD</div>
             </div>
             <div class="wallet-box">
@@ -666,7 +671,7 @@
             <div class="card">
                 <div class="card-header">
                     <span>📊 پوختەی قەرزەکان</span>
-                    <button class="btn-outline-mini" style="padding:5px 9px; font-size:11px;" onclick="selectMenuSection('home')">سەرەکی</button>
+                    <button class="btn-outline-mini" onclick="selectMenuSection('home')">سەرەکی</button>
                 </div>
                 <div class="totals-grid">
                     <div class="total-box d-giv">
@@ -827,7 +832,7 @@
     </div>
 
     <script>
-        const KEY = 'jzdanakam_v2026_restored_v6';
+        const KEY = 'jzdanakam_v2026_final_v7';
         const NTFY_SERVER = 'https://ntfy.sh';
         const NTFY_TOPICS = ['Jzdanakam_eshaq_2001', 'jzdanakam_eshar_9821'];
         const ZIKRS = [
@@ -876,21 +881,21 @@
                 { id: "1796581741585", kind: "cash", type: "expense", amount: 19750, currency: "IQD", title: "نانی بەیانی", date: "2026-12-03" }
             ],
             debtTxs: [
-                { id: "1796907231617", kind: "debt", type: "debt_taken", amount: 50000, currency: "IQD", title: "محل", date: "2026-12-10", settled: false },
-                { id: "1796807286447", kind: "debt", type: "debt_taken", amount: 4000, currency: "IQD", title: "خالد", date: "2026-12-09", settled: false },
-                { id: "1796807276733", kind: "debt", type: "debt_given", amount: 5000, currency: "IQD", title: "صفوان کەڤەر سویچ", date: "2026-12-09", settled: false },
-                { id: "1796800576917", kind: "debt", type: "debt_given", amount: 225000, currency: "IQD", title: "اسماعیل پانزین", date: "2026-12-09", settled: false },
-                { id: "1796780728163", kind: "debt", type: "debt_taken", amount: 10000, currency: "IQD", title: "صفوان FIB", date: "2026-12-09", settled: false },
-                { id: "1796753154891", kind: "debt", type: "debt_given", amount: 17000, currency: "IQD", title: "محل ئاو و پانزین", date: "2026-12-08", settled: true },
-                { id: "1796753137519", kind: "debt", type: "debt_given", amount: 10000, currency: "IQD", title: "صفوان پەرۆی سەر دەشبول", date: "2026-12-08", settled: true },
-                { id: "1796716091264", kind: "debt", type: "debt_taken", amount: 39000, currency: "IQD", title: "محل", date: "2026-12-08", settled: false },
-                { id: "1796655655454", kind: "debt", type: "debt_given", amount: 6000, currency: "IQD", title: "رافیعە", date: "2026-12-07", settled: true },
-                { id: "1796619651863", kind: "debt", type: "debt_given", amount: 38000, currency: "IQD", title: "مامو موسا (تێبینی: دانەوەی بەشێک 10,000 د.ع)", date: "2026-12-07", settled: false },
-                { id: "1796582245205", kind: "debt", type: "debt_given", amount: 5000, currency: "IQD", title: "محل رافیعە", date: "2026-12-01", settled: true },
-                { id: "1796582224177", kind: "debt", type: "debt_taken", amount: 100000, currency: "IQD", title: "محل", date: "2026-12-05", settled: false },
-                { id: "1796582203914", kind: "debt", type: "debt_taken", amount: 100000, currency: "IQD", title: "محل", date: "2026-12-06", settled: false },
-                { id: "1796582147004", kind: "debt", type: "debt_given", amount: 30000, currency: "IQD", title: "اسماعیل (تێبینی: دانەوەی بەشێک 50,000 د.ع)", date: "2026-12-06", settled: false },
-                { id: "1796582129123", kind: "debt", type: "debt_given", amount: 100000, currency: "IQD", title: "عبداللە محل بغداد", date: "2026-12-06", settled: true }
+                { id: "1796907231617", kind: "debt", type: "debt_taken", amount: 50000, currency: "IQD", title: "محل", date: "2026-12-10", settled: false, paidNote: "" },
+                { id: "1796807286447", kind: "debt", type: "debt_taken", amount: 4000, currency: "IQD", title: "خالد", date: "2026-12-09", settled: false, paidNote: "" },
+                { id: "1796807276733", kind: "debt", type: "debt_given", amount: 5000, currency: "IQD", title: "صفوان کەڤەر سویچ", date: "2026-12-09", settled: false, paidNote: "" },
+                { id: "1796800576917", kind: "debt", type: "debt_given", amount: 225000, currency: "IQD", title: "اسماعیل پانزین", date: "2026-12-09", settled: false, paidNote: "" },
+                { id: "1796780728163", kind: "debt", type: "debt_taken", amount: 10000, currency: "IQD", title: "صفوان FIB", date: "2026-12-09", settled: false, paidNote: "" },
+                { id: "1796753154891", kind: "debt", type: "debt_given", amount: 17000, currency: "IQD", title: "محل ئاو و پانزین", date: "2026-12-08", settled: true, paidNote: "تەواو پاکتاو" },
+                { id: "1796753137519", kind: "debt", type: "debt_given", amount: 10000, currency: "IQD", title: "صفوان پەرۆی سەر دەشبول", date: "2026-12-08", settled: true, paidNote: "تەواو پاکتاو" },
+                { id: "1796716091264", kind: "debt", type: "debt_taken", amount: 39000, currency: "IQD", title: "محل", date: "2026-12-08", settled: false, paidNote: "" },
+                { id: "1796655655454", kind: "debt", type: "debt_given", amount: 6000, currency: "IQD", title: "رافیعە", date: "2026-12-07", settled: true, paidNote: "تەواو پاکتاو" },
+                { id: "1796619651863", kind: "debt", type: "debt_given", amount: 38000, currency: "IQD", title: "مامو موسا", date: "2026-12-07", settled: false, paidNote: "دانەوەی بەشێک: 10,000 د.ع" },
+                { id: "1796582245205", kind: "debt", type: "debt_given", amount: 5000, currency: "IQD", title: "محل رافیعە", date: "2026-12-01", settled: true, paidNote: "تەواو پاکتاو" },
+                { id: "1796582224177", kind: "debt", type: "debt_taken", amount: 100000, currency: "IQD", title: "محل", date: "2026-12-05", settled: false, paidNote: "" },
+                { id: "1796582203914", kind: "debt", type: "debt_taken", amount: 100000, currency: "IQD", title: "محل", date: "2026-12-06", settled: false, paidNote: "" },
+                { id: "1796582147004", kind: "debt", type: "debt_given", amount: 30000, currency: "IQD", title: "اسماعیل", date: "2026-12-06", settled: false, paidNote: "دانەوەی بەشێک: 50,000 د.ع" },
+                { id: "1796582129123", kind: "debt", type: "debt_given", amount: 100000, currency: "IQD", title: "عبداللە محل بغداد", date: "2026-12-06", settled: true, paidNote: "تەواو پاکتاو" }
             ],
             tasks: [
                 { id: "1796780793493", title: "مەجمەعە بۆ مال", date: "2026-12-09", time: "09:30", done: false, notified: false },
@@ -913,7 +918,7 @@
                 { id: "1796587362682", title: "شاحینە بۆ بابو", date: "2026-12-06", time: "09:30", done: true, notified: true }
             ],
             tasbih: 123,
-            tasbihPos: { left: 340.66, top: 380.33 },
+            tasbihPos: null,
             lightMode: false
         };
 
@@ -928,8 +933,10 @@
         };
         let currentCashType = 'expense';
         let currentDebtType = 'debt_given';
+        let activePayingDebtId = null;
         let zikrIdx = 0;
         let lastDateISO = '';
+        let sharedAudioCtx = null;
 
         function getCapLocalNotif() {
             return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications
@@ -959,37 +966,63 @@
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         }
 
-        function playSound(freq = 760, durationMs = 140) {
+        function getAudioContext() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+            if (sharedAudioCtx.state === 'suspended') {
+                sharedAudioCtx.resume().catch(() => {});
+            }
+            return sharedAudioCtx;
+        }
+
+        function playSmoothTasbihTone(isReset = false) {
             try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                const ctx = new AudioCtx();
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, ctx.currentTime);
-                gain.gain.setValueAtTime(0.14, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durationMs / 1000);
+                osc.frequency.setValueAtTime(isReset ? 523.25 : 659.25, now);
+                if (isReset) {
+                    osc.frequency.exponentialRampToValueAtTime(392.0, now + 0.14);
+                }
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.06, now + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + (isReset ? 0.16 : 0.085));
                 osc.connect(gain);
                 gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + durationMs / 1000);
-                setTimeout(() => ctx.close().catch(() => {}), durationMs + 50);
+                osc.start(now);
+                osc.stop(now + (isReset ? 0.17 : 0.095));
             } catch (e) {}
         }
 
-        function triggerHaptic(ms = 40) {
-            try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+        function playPleasantAlarmMelody() {
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                const now = ctx.currentTime;
+                notes.forEach((freq, idx) => {
+                    const start = now + idx * 0.14;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.0001, start);
+                    gain.gain.linearRampToValueAtTime(0.11, start + 0.025);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.24);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + 0.26);
+                });
+            } catch (e) {}
         }
 
-        function feedbackTasbih(isReset = false) {
-            if (isReset) {
-                playSound(440, 180);
-                triggerHaptic([35, 30, 35]);
-            } else {
-                playSound(880, 90);
-                triggerHaptic(35);
-            }
+        function triggerHaptic(pattern = 30) {
+            try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
         }
 
         async function scheduleSystemLocalNotif(title, body, delaySec = 1) {
@@ -1002,28 +1035,16 @@
                         id: notifId,
                         title: String(title || 'Jzdanakam'),
                         body: String(body || ''),
-                        schedule: { at: new Date(Date.now() + delaySec * 1000) }
+                        schedule: { at: new Date(Date.now() + Math.max(1, delaySec) * 1000) }
                     }]
                 });
             } catch (e) {}
         }
 
-        function notifyLockScreen(title, body) {
-            playSound(980, 260);
-            triggerHaptic([80, 50, 80]);
-
-            const toast = document.getElementById('appAlertToast');
-            document.getElementById('alertTitle').textContent = '🔒 لۆک سکرین • ' + title;
-            document.getElementById('alertBody').textContent = body;
-            toast.style.display = 'flex';
-
-            scheduleSystemLocalNotif(title, body, 1);
-
-            try {
-                if ('Notification' in window && Notification.permission === 'granted') {
-                    new Notification(title, { body });
-                }
-            } catch (e) {}
+        function sendExternalNotification(title, body, delaySec = 1) {
+            playPleasantAlarmMelody();
+            triggerHaptic([60, 40, 60]);
+            scheduleSystemLocalNotif(title, body, delaySec);
 
             const cleanMsg = String(body || '').trim();
             if (cleanMsg) {
@@ -1031,7 +1052,7 @@
                     NTFY_TOPICS.map(topic =>
                         fetch(`${NTFY_SERVER}/${encodeURIComponent(topic)}`, {
                             method: 'POST',
-                            headers: { 'Title': 'Jzdanakam LockScreen', 'Priority': 'high' },
+                            headers: { 'Title': 'Jzdanakam', 'Priority': 'high' },
                             body: `${title}: ${cleanMsg}`
                         })
                     )
@@ -1044,10 +1065,7 @@
             if (capNotif && typeof capNotif.requestPermissions === 'function') {
                 await capNotif.requestPermissions().catch(() => {});
             }
-            if ('Notification' in window) {
-                await Notification.requestPermission().catch(() => {});
-            }
-            notifyLockScreen('نۆتیفیکەیشنی لۆک سکرین', 'مۆڵەتی نۆتیفیکەیشنی ئەرکەکان چالاک کرا ✓');
+            sendExternalNotification('نۆتیفیکەیشنی دەرەکی چالاک کرا', 'ئاگاداریی ئەرک و زیکرەکان بە دەنگی ئەلەرم چالاکن ✓', 1);
         }
 
         function openMenuDrawer() {
@@ -1075,8 +1093,16 @@
         function nextZikr() {
             zikrIdx = (zikrIdx + 1) % ZIKRS.length;
             document.getElementById('zikrText').textContent = ZIKRS[zikrIdx];
-            playSound(660, 80);
-            triggerHaptic(25);
+            playSmoothTasbihTone(false);
+            triggerHaptic(20);
+        }
+
+        function sendPeriodicZikrExternal() {
+            const z = ZIKRS[zikrIdx % ZIKRS.length];
+            zikrIdx = (zikrIdx + 1) % ZIKRS.length;
+            const zikrEl = document.getElementById('zikrText');
+            if (zikrEl) zikrEl.textContent = z;
+            sendExternalNotification('زیکری ٥ خولەک - Jzdanakam', z, 1);
         }
 
         function applyTasbihPos() {
@@ -1099,7 +1125,8 @@
             resetBtn.addEventListener('click', e => {
                 e.stopPropagation();
                 state.tasbih = 0;
-                feedbackTasbih(true);
+                playSmoothTasbihTone(true);
+                triggerHaptic([25, 25, 25]);
                 save();
             });
 
@@ -1127,7 +1154,8 @@
                 dragging = false;
                 if (!moved) {
                     state.tasbih = (state.tasbih || 0) + 1;
-                    feedbackTasbih(false);
+                    playSmoothTasbihTone(false);
+                    triggerHaptic(22);
                 }
                 save();
             };
@@ -1138,7 +1166,7 @@
         function syncDailyDate(force = false) {
             const now = new Date();
             const iso = getLocalISO(now);
-            document.getElementById('todayDate').textContent = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            document.getElementById('todayDate').textContent = iso;
             const txDateEl = document.getElementById('txDate');
             const taskDateEl = document.getElementById('taskDate');
             const taskTimeEl = document.getElementById('taskTime');
@@ -1217,7 +1245,7 @@
             });
             document.getElementById('amount').value = '';
             document.getElementById('title').value = '';
-            triggerHaptic(30);
+            triggerHaptic(25);
             save();
         }
 
@@ -1234,29 +1262,85 @@
                 currency: cur,
                 title: person,
                 date: getLocalISO(),
-                settled: false
+                settled: false,
+                paidNote: ''
             });
             document.getElementById('debtAmount').value = '';
             document.getElementById('debtPerson').value = '';
+            triggerHaptic(25);
+            save();
+        }
+
+        function openPayDebtModal(id) {
+            const d = state.debtTxs.find(x => x.id === id);
+            if (!d) return;
+            activePayingDebtId = id;
+            const kindText = d.type === 'debt_given' ? 'قەرز لای خەڵک' : 'قەرز لەسەرم';
+            const remStr = d.currency === 'USD'
+                ? '$' + parseAmt(d.amount).toLocaleString('en-US')
+                : Math.round(parseAmt(d.amount)).toLocaleString('en-US') + ' IQD';
+            document.getElementById('payDebtTitle').textContent = `💳 دانەوەی قەرز • ${d.title}`;
+            document.getElementById('payDebtCurrentInfo').textContent = `${kindText} • بڕی ماوە: ${remStr}`;
+            document.getElementById('payDebtInput').value = '';
+            document.getElementById('payDebtModal').style.display = 'flex';
+        }
+
+        function closePayDebtModal() {
+            activePayingDebtId = null;
+            document.getElementById('payDebtModal').style.display = 'none';
+        }
+
+        function confirmPartialPay() {
+            if (!activePayingDebtId) return;
+            const d = state.debtTxs.find(x => x.id === activePayingDebtId);
+            const payAmt = parseAmt(document.getElementById('payDebtInput').value);
+            if (!d || payAmt <= 0) return;
+
+            const curAmt = parseAmt(d.amount);
+            const paidDisplay = d.currency === 'USD' ? '$' + payAmt.toLocaleString('en-US') : Math.round(payAmt).toLocaleString('en-US') + ' IQD';
+            const notePiece = `دانەوەی بەشێک: ${paidDisplay} (${getLocalISO()})`;
+            d.paidNote = d.paidNote ? `${d.paidNote} | ${notePiece}` : notePiece;
+
+            if (payAmt >= curAmt) {
+                d.amount = 0;
+                d.settled = true;
+            } else {
+                d.amount = curAmt - payAmt;
+                d.settled = false;
+            }
+
+            closePayDebtModal();
             triggerHaptic(30);
             save();
         }
 
-        function settleDebt(id) {
-            const x = state.debtTxs.find(t => t.id === id);
-            if (x) { x.settled = !x.settled; save(); }
+        function confirmFullSettle() {
+            if (!activePayingDebtId) return;
+            const d = state.debtTxs.find(x => x.id === activePayingDebtId);
+            if (!d) return;
+            const prevAmt = parseAmt(d.amount);
+            const prevDisplay = d.currency === 'USD' ? '$' + prevAmt.toLocaleString('en-US') : Math.round(prevAmt).toLocaleString('en-US') + ' IQD';
+            const notePiece = `دانەوەی تەواو (${prevDisplay})`;
+            d.paidNote = d.paidNote ? `${d.paidNote} | ${notePiece}` : notePiece;
+            d.amount = 0;
+            d.settled = true;
+
+            closePayDebtModal();
+            triggerHaptic(30);
+            save();
         }
 
         function openReceipt(id) {
             const x = state.debtTxs.find(t => t.id === id);
             if (!x) return;
-            const amtStr = x.currency === 'USD' ? '$' + x.amount.toLocaleString('en-US') : Math.round(x.amount).toLocaleString('en-US') + ' IQD';
+            const amtStr = x.currency === 'USD' ? '$' + parseAmt(x.amount).toLocaleString('en-US') : Math.round(parseAmt(x.amount)).toLocaleString('en-US') + ' IQD';
             document.getElementById('receiptBody').innerHTML = `
                 <div class="receipt-row"><span>جۆر:</span><strong>${x.type === 'debt_given' ? 'قەرز لای خەڵک' : 'قەرز لەسەرم'}</strong></div>
                 <div class="receipt-row"><span>ناو:</span><strong>${x.title}</strong></div>
-                <div class="receipt-row"><span>بڕ:</span><strong>${amtStr}</strong></div>
+                <div class="receipt-row"><span>بڕی ماوە:</span><strong>${amtStr}</strong></div>
                 <div class="receipt-row"><span>بەروار:</span><strong>${x.date}</strong></div>
                 <div class="receipt-row"><span>دۆخ:</span><strong>${x.settled ? 'پاکتاو ✓' : 'چالاک'}</strong></div>
+                <div class="receipt-row"><span>تۆماری دانەوە:</span><strong>${x.paidNote || '-'}</strong></div>
             `;
             document.getElementById('receiptModal').style.display = 'flex';
         }
@@ -1291,8 +1375,7 @@
 
             const targetMs = new Date(`${date}T${time}:00`).getTime();
             const diffSec = Math.max(1, Math.floor((targetMs - Date.now()) / 1000));
-            scheduleSystemLocalNotif('ئەرک - ' + title, `${date} لە کات ${time}`, diffSec);
-            notifyLockScreen('ئەرک تۆمار کرا', `${title} (${date} • ${time})`);
+            sendExternalNotification('ئەرک - ' + title, `${date} لە کات ${time}`, diffSec);
         }
 
         function toggleTask(id) {
@@ -1302,7 +1385,7 @@
 
         function triggerTaskLockNow(id) {
             const t = state.tasks.find(x => x.id === id);
-            if (t) notifyLockScreen(t.title, `بەروار: ${t.date} • کات: ${t.time}`);
+            if (t) sendExternalNotification(t.title, `بەروار: ${t.date} • کات: ${t.time}`, 1);
         }
 
         function delTask(id) {
@@ -1344,7 +1427,7 @@
                             return item;
                         });
                         save();
-                        notifyLockScreen('بۆرسەی جیهانی', 'نرخی دراوە جیهانییەکان نوێ کرانەوە ✓');
+                        sendExternalNotification('بۆرسەی جیهانی', 'نرخی دراوە جیهانییەکان نوێ کرانەوە ✓', 1);
                     }
                 }
             } catch (e) {}
@@ -1353,7 +1436,7 @@
         function exportBackup() {
             const cleanBackup = {
                 app: 'Jzdanakam',
-                version: 6,
+                version: 7,
                 exportedAt: new Date().toISOString(),
                 cashTxs: state.cashTxs.map(t => ({
                     id: String(t.id),
@@ -1372,7 +1455,8 @@
                     currency: d.currency === 'USD' ? 'USD' : 'IQD',
                     title: String(d.title || ''),
                     date: String(d.date || getLocalISO()),
-                    settled: Boolean(d.settled)
+                    settled: Boolean(d.settled),
+                    paidNote: String(d.paidNote || '')
                 })),
                 tasks: state.tasks,
                 borsa: state.borsa,
@@ -1431,7 +1515,8 @@
                             currency: d.currency === 'USD' ? 'USD' : 'IQD',
                             title: String(d.title || d.person || ''),
                             date: String(d.date || getLocalISO()),
-                            settled: Boolean(d.settled)
+                            settled: Boolean(d.settled),
+                            paidNote: String(d.paidNote || '')
                         });
                     }
                 }
@@ -1441,7 +1526,6 @@
                         const x = parsed.transactions[i];
                         if (!x) continue;
                         const isDebt = x.type === 'debt_given' || x.type === 'debt_taken' || x.kind === 'debt';
-                        const fullTitle = x.note ? `${x.title || ''} (${x.note})` : String(x.title || '');
                         if (isDebt) {
                             restoredDebts.push({
                                 id: String(x.id || 'rdebt_' + Date.now() + '_' + i),
@@ -1449,9 +1533,10 @@
                                 type: x.type === 'debt_taken' ? 'debt_taken' : 'debt_given',
                                 amount: parseAmt(x.amount),
                                 currency: x.currency === 'USD' ? 'USD' : 'IQD',
-                                title: fullTitle,
+                                title: String(x.title || ''),
                                 date: String(x.date || getLocalISO()),
-                                settled: Boolean(x.settled)
+                                settled: Boolean(x.settled),
+                                paidNote: String(x.note || x.paidNote || '')
                             });
                         } else {
                             restoredCash.push({
@@ -1460,7 +1545,7 @@
                                 type: x.type === 'income' ? 'income' : 'expense',
                                 amount: parseAmt(x.amount),
                                 currency: x.currency === 'USD' ? 'USD' : 'IQD',
-                                title: fullTitle,
+                                title: x.note ? `${x.title || ''} (${x.note})` : String(x.title || ''),
                                 date: String(x.date || getLocalISO())
                             });
                         }
@@ -1480,7 +1565,8 @@
                                 currency: x.currency === 'USD' ? 'USD' : 'IQD',
                                 title: String(x.title || ''),
                                 date: String(x.date || getLocalISO()),
-                                settled: Boolean(x.settled)
+                                settled: Boolean(x.settled),
+                                paidNote: String(x.paidNote || '')
                             });
                         } else {
                             restoredCash.push({
@@ -1531,7 +1617,7 @@
 
                 save();
                 closeRestoreModal();
-                notifyLockScreen('هێنانەوەی باکئەپ', `خەرجی/داهات: ${restoredCash.length} • قەرز: ${restoredDebts.length} ✓`);
+                sendExternalNotification('هێنانەوەی باکئەپ', `خەرجی/داهات: ${restoredCash.length} • قەرز: ${restoredDebts.length} ✓`, 1);
             } catch (err) {
                 alert('دەق یان فایلی باکئەپەکە دروست نییە.');
             }
@@ -1679,19 +1765,26 @@
                 : '<div class="empty">هیچ تۆمارێک نییە.</div>';
 
             document.getElementById('debtList').innerHTML = state.debtTxs.length
-                ? state.debtTxs.map(d => `
-                    <div class="debt-row">
-                        <div>
-                            <div class="tx-name" style="${d.settled ? 'text-decoration:line-through; opacity:0.6;' : ''}">${d.type === 'debt_given' ? '🔵' : '🟠'} ${d.title}</div>
-                            <div class="tx-sub">${d.currency === 'USD' ? '$' + parseAmt(d.amount).toLocaleString('en-US') : Math.round(parseAmt(d.amount)).toLocaleString('en-US') + ' IQD'} • ${d.date}</div>
+                ? state.debtTxs.map(d => {
+                    const amtNum = parseAmt(d.amount);
+                    const amtStr = d.currency === 'USD' ? '$' + amtNum.toLocaleString('en-US') : Math.round(amtNum).toLocaleString('en-US') + ' IQD';
+                    const kindText = d.type === 'debt_given' ? '🔵 قەرز لای خەڵک' : '🟠 قەرز لەسەرم';
+                    const noteLine = d.paidNote ? `<div class="tx-sub" style="color:var(--success);">${d.paidNote}</div>` : '';
+                    return `
+                        <div class="debt-row">
+                            <div>
+                                <div class="tx-name" style="${d.settled ? 'text-decoration:line-through; opacity:0.6;' : ''}">${kindText} • ${d.title}</div>
+                                <div class="tx-sub">${amtStr} • ${d.date} ${d.settled ? '• پاکتاو' : ''}</div>
+                                ${noteLine}
+                            </div>
+                            <div class="tx-right">
+                                ${!d.settled ? `<button class="btn-outline-mini" onclick="openPayDebtModal('${d.id}')">دانەوە</button>` : ''}
+                                <button class="btn-outline-mini" onclick="openReceipt('${d.id}')">پسوڵە</button>
+                                <button class="act-btn" onclick="delDebtTx('${d.id}')">✕</button>
+                            </div>
                         </div>
-                        <div class="tx-right">
-                            <button class="btn-outline-mini" style="padding:5px 8px;" onclick="settleDebt('${d.id}')">${d.settled ? '↺' : '✓'}</button>
-                            <button class="btn-outline-mini" style="padding:5px 8px;" onclick="openReceipt('${d.id}')">پسوڵە</button>
-                            <button class="act-btn" onclick="delDebtTx('${d.id}')">✕</button>
-                        </div>
-                    </div>
-                `).join('')
+                    `;
+                }).join('')
                 : '<div class="empty">هیچ قەرزێک نییە.</div>';
 
             document.getElementById('taskList').innerHTML = state.tasks.length
@@ -1702,7 +1795,7 @@
                             <div class="tx-sub">${t.date} • کات: ${t.time || '--:--'}</div>
                         </div>
                         <div class="tx-right">
-                            <button class="btn-outline-mini" style="padding:5px 8px;" onclick="triggerTaskLockNow('${t.id}')">🔒</button>
+                            <button class="btn-outline-mini" onclick="triggerTaskLockNow('${t.id}')">🔔</button>
                             <button class="act-btn" onclick="delTask('${t.id}')">✕</button>
                         </div>
                     </div>
@@ -1735,6 +1828,7 @@
         initMemoryGame();
         init2048Game();
         setInterval(() => syncDailyDate(false), 60000);
+        setInterval(sendPeriodicZikrExternal, 5 * 60 * 1000);
         setInterval(() => {
             const now = new Date();
             const curDate = getLocalISO(now);
@@ -1743,7 +1837,7 @@
                 if (!t.done && !t.notified && t.date === curDate && t.time && t.time <= curTime) {
                     t.notified = true;
                     save();
-                    notifyLockScreen(t.title, `کاتی ئەرکەکەت هاتووە (${t.time})`);
+                    sendExternalNotification(t.title, `کاتی ئەرکەکەت هاتووە (${t.time})`, 1);
                     break;
                 }
             }

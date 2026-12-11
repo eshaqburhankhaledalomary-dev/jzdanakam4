@@ -993,7 +993,7 @@
     </div>
 
     <script>
-        const KEY = 'jzdanakam_v2026_backup_dl_v1';
+        const KEY = 'jzdanakam_v2026_clean_backup_v2';
         const ZIKRS = [
             'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ',
             'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
@@ -1671,12 +1671,20 @@
             return JSON.stringify(cleanBackup, null, 2);
         }
 
-        function downloadBackupFile() {
+        async function downloadBackupFile() {
             const txt = buildCleanBackupJson();
             document.getElementById('restoreJsonText').value = txt;
             const fileName = `jzdanakam-backup-${getLocalISO()}.json`;
             try {
-                const blob = new Blob([txt], { type: 'application/json;charset=utf-8' });
+                const file = new File([txt], fileName, { type: 'application/json' });
+                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({ files: [file], title: fileName });
+                    return;
+                }
+            } catch (e) {}
+
+            try {
+                const blob = new Blob([txt], { type: 'application/octet-stream' });
                 const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
                 link.href = url;
@@ -1685,9 +1693,12 @@
                 link.click();
                 document.body.removeChild(link);
                 setTimeout(() => URL.revokeObjectURL(url), 1500);
-            } catch (e) {
-                openRestoreModal();
+            } catch (e) {}
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).catch(() => {});
             }
+            openRestoreModal();
         }
 
         function exportBackup() {

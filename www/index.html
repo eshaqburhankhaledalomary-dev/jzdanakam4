@@ -12,45 +12,54 @@
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <style>
         :root {
-            --primary: #8b5cf6;
-            --gold: #fbbf24;
-            --gold-bg: rgba(251, 191, 36, 0.16);
+            --primary: #6366f1;
+            --primary-2: #0ea5e9;
+            --gold: #f59e0b;
+            --gold-bg: rgba(245, 158, 11, 0.14);
             --blue: #38bdf8;
-            --blue-bg: rgba(56, 189, 248, 0.16);
-            --pink: #f472b6;
-            --danger: #fb7185;
-            --danger-bg: rgba(251, 113, 133, 0.18);
-            --success: #34d399;
-            --success-bg: rgba(52, 211, 153, 0.18);
-            --bg-solid: #070c20;
-            --bg-body: linear-gradient(160deg, #070c20 0%, #0e1638 52%, #071929 100%);
-            --card-bg: #0f1730;
-            --input-bg: #090e20;
+            --blue-bg: rgba(56, 189, 248, 0.14);
+            --pink: #ec4899;
+            --danger: #f43f5e;
+            --danger-bg: rgba(244, 63, 94, 0.14);
+            --success: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.14);
+            --bg-solid: #060b19;
+            --bg-body: radial-gradient(circle at top right, rgba(99, 102, 241, 0.18), transparent 42%),
+                       radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.14), transparent 45%),
+                       linear-gradient(180deg, #060b19 0%, #0b1224 100%);
+            --card-bg: rgba(15, 23, 42, 0.92);
+            --card-elevated: rgba(20, 30, 54, 0.96);
+            --input-bg: #080d1a;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --border: rgba(148, 163, 255, 0.22);
-            --shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55);
+            --border: rgba(148, 163, 184, 0.18);
+            --border-strong: rgba(148, 163, 184, 0.3);
+            --shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.65);
         }
 
         body.light-mode {
-            --bg-solid: #eef2ff;
-            --bg-body: linear-gradient(160deg, #f5f3ff 0%, #eff6ff 55%, #ecfdf5 100%);
+            --bg-solid: #f1f5f9;
+            --bg-body: radial-gradient(circle at top right, rgba(99, 102, 241, 0.10), transparent 42%),
+                       radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.10), transparent 45%),
+                       linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
             --card-bg: #ffffff;
-            --input-bg: #f8fafc;
+            --card-elevated: #f8fafc;
+            --input-bg: #f1f5f9;
             --text-main: #0f172a;
             --text-muted: #64748b;
-            --border: rgba(148, 163, 184, 0.35);
+            --border: rgba(15, 23, 42, 0.10);
+            --border-strong: rgba(15, 23, 42, 0.18);
             --danger-bg: #ffe4e6;
             --success-bg: #d1fae5;
             --blue-bg: #e0f2fe;
             --gold-bg: #fef3c7;
-            --shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.12);
+            --shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.10);
         }
 
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Tahoma, sans-serif;
         }
 
         html {
@@ -64,8 +73,8 @@
             background-color: var(--bg-solid);
             color: var(--text-main);
             font-size: 14px;
-            line-height: 1.45;
-            padding-bottom: calc(36px + env(safe-area-inset-bottom));
+            line-height: 1.5;
+            padding-bottom: calc(44px + env(safe-area-inset-bottom));
             min-height: 100dvh;
             overscroll-behavior: none;
             -webkit-overflow-scrolling: touch;
@@ -73,6 +82,11 @@
 
         button, .type-pill, .menu-item, .zikr-banner, .dir-btn, .game-tab-btn, .mem-card, .azkar-card-item {
             touch-action: manipulation;
+            transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+        }
+
+        button:active, .type-pill:active, .menu-item:active, .zikr-banner:active, .dir-btn:active, .game-tab-btn:active, .mem-card:active {
+            transform: scale(0.985);
         }
 
         #authGate {
@@ -92,31 +106,36 @@
             width: 100%;
             max-width: 410px;
             background: var(--card-bg);
-            border: 1.5px solid var(--border);
-            border-radius: 24px;
-            padding: 20px;
+            border: 1px solid var(--border-strong);
+            border-radius: 26px;
+            padding: 22px;
             box-shadow: var(--shadow);
+            backdrop-filter: blur(14px);
         }
 
         .auth-header {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 14px;
+            gap: 12px;
+            margin-bottom: 16px;
         }
 
         .auth-tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
+            background: var(--input-bg);
+            padding: 4px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
         }
 
         .auth-tab {
-            padding: 10px;
-            border-radius: 12px;
-            border: 1.5px solid var(--border);
-            background: var(--input-bg);
+            padding: 9px 10px;
+            border-radius: 11px;
+            border: 1px solid transparent;
+            background: transparent;
             color: var(--text-muted);
             font-size: 13px;
             font-weight: 800;
@@ -124,13 +143,14 @@
         }
 
         .auth-tab.active {
-            border-color: #38bdf8;
+            border-color: var(--border-strong);
             color: var(--text-main);
-            background: rgba(56, 189, 248, 0.14);
+            background: var(--card-elevated);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
         }
 
         .auth-msg {
-            margin-top: 8px;
+            margin-top: 10px;
             font-size: 12px;
             font-weight: 700;
             color: var(--gold);
@@ -143,28 +163,28 @@
             margin-top: 10px;
             padding: 12px;
             border-radius: 14px;
-            border: 1.5px solid var(--border);
+            border: 1px solid var(--border-strong);
             background: var(--input-bg);
             color: var(--text-muted);
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 800;
             cursor: pointer;
         }
 
         .auth-hint {
-            margin-top: 10px;
-            font-size: 11px;
+            margin-top: 12px;
+            font-size: 11.5px;
             color: var(--text-muted);
             text-align: center;
         }
 
         .wallet-badge-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 11px;
-            background: linear-gradient(145deg, #1d4ed8 0%, #0284c7 60%, #0ea5e9 100%);
-            border: 1.5px solid rgba(255, 255, 255, 0.78);
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #4f46e5 0%, #0284c7 100%);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -173,14 +193,14 @@
 
         #floatingTasbih {
             position: fixed;
-            bottom: calc(20px + env(safe-area-inset-bottom));
-            left: 14px;
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #8b5cf6 100%);
-            border: 2px solid #ffffff;
-            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.45);
+            bottom: calc(22px + env(safe-area-inset-bottom));
+            left: 16px;
+            width: 66px;
+            height: 66px;
+            border-radius: 22px;
+            background: linear-gradient(145deg, #4f46e5 0%, #7c3aed 55%, #0284c7 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 12px 24px rgba(79, 70, 229, 0.38);
             color: #ffffff;
             z-index: 9500;
             display: flex;
@@ -192,19 +212,33 @@
             will-change: transform, left, top;
         }
 
-        .ft-count { font-size: 16px; font-weight: 900; line-height: 1.05; pointer-events: none; direction: ltr; }
-        .ft-lbl { font-size: 9px; font-weight: 800; margin-top: 2px; pointer-events: none; }
+        .ft-count {
+            font-size: 17px;
+            font-weight: 900;
+            line-height: 1.05;
+            pointer-events: none;
+            direction: ltr;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .ft-lbl {
+            font-size: 9.5px;
+            font-weight: 800;
+            margin-top: 2px;
+            pointer-events: none;
+            opacity: 0.95;
+        }
 
         .ft-reset {
             position: absolute;
-            top: -4px;
-            right: -4px;
-            width: 21px;
-            height: 21px;
-            border-radius: 50%;
+            top: -5px;
+            right: -5px;
+            width: 22px;
+            height: 22px;
+            border-radius: 8px;
             background: #0f172a;
             color: #fbbf24;
-            border: 1.5px solid #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.7);
             font-size: 11px;
             font-weight: 900;
             display: flex;
@@ -218,32 +252,33 @@
             position: fixed;
             inset: 0;
             background: rgba(2, 6, 23, 0.65);
+            backdrop-filter: blur(4px);
             z-index: 9997;
             display: none;
             justify-content: flex-start;
         }
 
         .menu-panel {
-            width: 286px;
+            width: 292px;
             max-width: 85vw;
             height: 100%;
             background: var(--card-bg);
             color: var(--text-main);
-            padding: max(44px, calc(env(safe-area-inset-top) + 14px)) 14px 24px 14px;
-            box-shadow: 10px 0 28px rgba(0,0,0,0.4);
-            border-left: 1px solid var(--border);
+            padding: max(46px, calc(env(safe-area-inset-top) + 14px)) 14px 26px 14px;
+            box-shadow: 12px 0 32px rgba(0, 0, 0, 0.45);
+            border-left: 1px solid var(--border-strong);
             overflow-y: auto;
         }
 
         .menu-item {
             width: 100%;
-            padding: 12px 13px;
+            padding: 12px 14px;
             margin-bottom: 8px;
             border-radius: 14px;
             border: 1px solid var(--border);
             background: var(--input-bg);
             color: var(--text-main);
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 800;
             display: flex;
             align-items: center;
@@ -252,24 +287,26 @@
         }
 
         .menu-item.active {
-            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
             color: #ffffff;
             border-color: transparent;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
         }
 
         .account-badge {
             background: var(--input-bg);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 10px 12px;
-            margin-bottom: 12px;
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 14px;
             font-size: 12px;
         }
 
         #receiptModal, #restoreModal, #payDebtModal {
             position: fixed;
             inset: 0;
-            background: rgba(2, 6, 23, 0.8);
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(4px);
             z-index: 10000;
             display: none;
             flex-direction: column;
@@ -285,7 +322,8 @@
             max-width: 410px;
             border-radius: 24px;
             padding: 20px;
-            border: 2px solid #8b5cf6;
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow);
         }
 
         .receipt-card { background: #ffffff; color: #0f172a; }
@@ -293,7 +331,7 @@
         .receipt-row {
             display: flex;
             justify-content: space-between;
-            padding: 7px 0;
+            padding: 8px 0;
             font-size: 13px;
             border-bottom: 1px solid #f1f5f9;
         }
@@ -301,9 +339,9 @@
         textarea {
             width: 100%;
             min-height: 115px;
-            padding: 10px 12px;
-            border-radius: 13px;
-            border: 1.5px solid var(--border);
+            padding: 11px 12px;
+            border-radius: 14px;
+            border: 1px solid var(--border-strong);
             background: var(--input-bg);
             color: var(--text-main);
             font-size: 12px;
@@ -313,94 +351,117 @@
         }
 
         .hero-header {
-            background: linear-gradient(135deg, #4c1d95 0%, #2563eb 48%, #0891b2 100%);
-            padding: max(48px, calc(env(safe-area-inset-top) + 12px)) 14px 16px 14px;
+            background: linear-gradient(145deg, #1e1b4b 0%, #1d4ed8 55%, #0369a1 100%);
+            padding: max(48px, calc(env(safe-area-inset-top) + 12px)) 16px 18px 16px;
             border-bottom-left-radius: 28px;
             border-bottom-right-radius: 28px;
-            color: white;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.65);
         }
 
         .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             gap: 8px;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 9px;
-            font-size: 16px;
+            gap: 10px;
+            font-size: 16.5px;
             font-weight: 900;
+            letter-spacing: 0.2px;
         }
 
-        .header-actions { display: flex; align-items: center; gap: 6px; }
+        .header-actions { display: flex; align-items: center; gap: 7px; }
 
         .icon-pill {
-            background: rgba(15, 23, 42, 0.36);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: white;
-            height: 32px;
-            min-width: 32px;
-            padding: 0 8px;
-            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            height: 34px;
+            min-width: 34px;
+            padding: 0 9px;
+            border-radius: 11px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 14px;
-            font-weight: 900;
+            font-weight: 800;
             cursor: pointer;
+            backdrop-filter: blur(8px);
         }
 
         .date-pill {
-            background: rgba(15, 23, 42, 0.42);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            padding: 5px 9px;
-            border-radius: 9px;
-            font-size: 11px;
+            background: rgba(15, 23, 42, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 11.5px;
             font-weight: 800;
             direction: ltr;
-            color: #fef08a;
+            color: #fde68a;
+            font-variant-numeric: tabular-nums;
         }
 
         .zikr-banner {
-            background: rgba(15, 23, 42, 0.38);
-            border: 1px solid rgba(253, 224, 71, 0.4);
-            border-radius: 15px;
-            padding: 9px 11px;
+            background: rgba(15, 23, 42, 0.32);
+            border: 1px solid rgba(254, 240, 138, 0.28);
+            border-radius: 16px;
+            padding: 10px 12px;
             text-align: center;
             cursor: pointer;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            backdrop-filter: blur(8px);
         }
 
-        .zikr-text { font-size: 13.5px; font-weight: 800; color: #fef9c3; }
+        .zikr-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: #fef9c3;
+            letter-spacing: 0.2px;
+        }
 
         .wallet-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            gap: 10px;
         }
 
         .wallet-box {
-            background: rgba(15, 23, 42, 0.42);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 16px;
-            padding: 10px 12px;
+            background: rgba(15, 23, 42, 0.36);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 18px;
+            padding: 12px 13px;
+            backdrop-filter: blur(8px);
         }
 
-        .wallet-label { font-size: 11px; font-weight: 700; margin-bottom: 3px; color: #e2e8f0; }
-        .wallet-value { font-size: 16px; font-weight: 900; direction: ltr; text-align: right; }
+        .wallet-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: rgba(241, 245, 249, 0.85);
+        }
 
-        .container { max-width: 580px; margin: 0 auto; padding: 12px 12px 0; }
+        .wallet-value {
+            font-size: 16.5px;
+            font-weight: 900;
+            direction: ltr;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .container { max-width: 580px; margin: 0 auto; padding: 14px 14px 0; }
 
         .card {
             background: var(--card-bg);
             border-radius: 22px;
-            padding: 15px;
-            margin-bottom: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
             box-shadow: var(--shadow);
             border: 1px solid var(--border);
         }
@@ -408,18 +469,18 @@
         .card-header {
             font-size: 14.5px;
             font-weight: 900;
-            margin-bottom: 11px;
+            margin-bottom: 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
 
-        .type-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .type-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
         .type-pill {
-            padding: 10px;
-            border-radius: 13px;
-            border: 1.5px solid var(--border);
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 1px solid var(--border-strong);
             background: var(--input-bg);
             color: var(--text-muted);
             font-size: 13px;
@@ -431,17 +492,23 @@
         .type-pill.active[data-type="debt_given"] { background: var(--blue-bg); border-color: var(--blue); color: var(--blue); }
         .type-pill.active[data-type="debt_taken"] { background: var(--gold-bg); border-color: var(--gold); color: var(--gold); }
 
-        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
         .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-        .field { margin-bottom: 10px; }
-        label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+        .field { margin-bottom: 12px; }
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
 
         input, select {
             width: 100%;
             min-width: 0;
-            padding: 11px 12px;
-            border-radius: 13px;
-            border: 1.5px solid var(--border);
+            padding: 11px 13px;
+            border-radius: 14px;
+            border: 1px solid var(--border-strong);
             background: var(--input-bg);
             color: var(--text-main);
             font-size: 13.5px;
@@ -449,35 +516,41 @@
             outline: none;
         }
 
-        .ltr-num { direction: ltr; text-align: left; }
+        input:focus, select:focus {
+            border-color: var(--primary-2);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+        }
+
+        .ltr-num { direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
 
         .btn-save {
             width: 100%;
-            padding: 13px;
+            padding: 13px 16px;
             border-radius: 15px;
-            border: none;
-            background: linear-gradient(135deg, #7c3aed 0%, #2563eb 50%, #06b6d4 100%);
-            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: linear-gradient(135deg, #4f46e5 0%, #2563eb 55%, #0284c7 100%);
+            color: #ffffff;
             font-size: 14px;
             font-weight: 900;
             cursor: pointer;
+            box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.55);
         }
 
         .btn-mini {
-            padding: 7px 11px;
-            border-radius: 10px;
+            padding: 7px 12px;
+            border-radius: 11px;
             border: none;
-            background: #0284c7;
-            color: white;
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            color: #ffffff;
             font-size: 11.5px;
             font-weight: 800;
             cursor: pointer;
         }
 
         .btn-outline-mini {
-            padding: 9px 10px;
+            padding: 9px 11px;
             border-radius: 12px;
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-strong);
             background: var(--input-bg);
             color: var(--text-main);
             font-size: 12px;
@@ -488,7 +561,7 @@
         .btn-danger-mini {
             padding: 8px 10px;
             border-radius: 11px;
-            border: 1px solid rgba(251, 113, 133, 0.35);
+            border: 1px solid rgba(244, 63, 94, 0.35);
             background: var(--danger-bg);
             color: var(--danger);
             font-size: 12px;
@@ -496,30 +569,37 @@
             cursor: pointer;
         }
 
-        .totals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .total-box { padding: 12px; border-radius: 15px; border: 1px solid var(--border); }
+        .totals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .total-box { padding: 13px; border-radius: 16px; border: 1px solid var(--border); }
         .total-box.d-giv { background: var(--blue-bg); }
         .total-box.d-tak { background: var(--gold-bg); }
-        .total-num { font-size: 13.5px; font-weight: 900; direction: ltr; text-align: right; margin-top: 2px; }
+        .total-num {
+            font-size: 13.5px;
+            font-weight: 900;
+            direction: ltr;
+            text-align: right;
+            margin-top: 3px;
+            font-variant-numeric: tabular-nums;
+        }
 
         .tx-row, .task-row, .debt-row, .borsa-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 11px;
-            margin-bottom: 7px;
+            padding: 11px 13px;
+            margin-bottom: 8px;
             background: var(--input-bg);
-            border-radius: 14px;
+            border-radius: 15px;
             border: 1px solid var(--border);
-            gap: 8px;
+            gap: 10px;
         }
 
         .azkar-card-item {
             background: var(--input-bg);
-            border: 1.5px solid var(--border);
-            border-radius: 16px;
-            padding: 12px;
-            margin-bottom: 9px;
+            border: 1px solid var(--border-strong);
+            border-radius: 18px;
+            padding: 13px 14px;
+            margin-bottom: 10px;
             cursor: pointer;
         }
 
@@ -529,11 +609,15 @@
         }
 
         .azkar-arabic-text {
-            font-size: 16px;
+            font-size: 16.5px;
             font-weight: 900;
             color: var(--gold);
-            line-height: 1.65;
+            line-height: 1.7;
             margin-bottom: 4px;
+        }
+
+        body.light-mode .azkar-arabic-text {
+            color: #b45309;
         }
 
         .azkar-title-line {
@@ -559,19 +643,24 @@
         }
 
         .azkar-counter-pill {
-            padding: 7px 14px;
+            padding: 6px 13px;
             border-radius: 12px;
-            border: 1.5px solid var(--gold);
+            border: 1px solid rgba(245, 158, 11, 0.45);
             background: var(--gold-bg);
             color: var(--gold);
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 900;
             direction: ltr;
+            font-variant-numeric: tabular-nums;
+        }
+
+        body.light-mode .azkar-counter-pill {
+            color: #b45309;
         }
 
         .azkar-card-item.completed .azkar-counter-pill {
             border-color: var(--success);
-            background: rgba(52, 211, 153, 0.22);
+            background: rgba(16, 185, 129, 0.2);
             color: var(--success);
         }
 
@@ -583,63 +672,87 @@
         }
 
         .debt-amt-big {
-            font-size: 17px;
+            font-size: 16.5px;
             font-weight: 900;
             direction: ltr;
             color: var(--gold);
             white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        body.light-mode .debt-amt-big {
+            color: #b45309;
         }
 
         .debt-amt-big.given {
             color: var(--blue);
         }
 
+        body.light-mode .debt-amt-big.given {
+            color: #0284c7;
+        }
+
         .tx-name { font-size: 13.5px; font-weight: 800; }
-        .tx-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-        .tx-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
-        .tx-val { font-size: 13.5px; font-weight: 900; direction: ltr; }
+        .tx-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+        .tx-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+        .tx-val { font-size: 13.5px; font-weight: 900; direction: ltr; font-variant-numeric: tabular-nums; }
 
         .act-btn {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            border: 1px solid var(--border-strong);
+            background: var(--card-elevated);
             color: var(--danger);
             font-weight: 800;
             cursor: pointer;
         }
 
-        .game-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 11px; }
+        .game-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+            background: var(--card-bg);
+            padding: 5px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
         .game-tab-btn {
             padding: 9px 6px;
             border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
+            border: 1px solid transparent;
+            background: transparent;
             color: var(--text-muted);
             font-size: 12px;
             font-weight: 800;
             cursor: pointer;
         }
-        .game-tab-btn.active { border-color: var(--pink); color: var(--pink); }
+        .game-tab-btn.active {
+            border-color: var(--border-strong);
+            background: var(--card-elevated);
+            color: var(--text-main);
+        }
         .game-panel { display: none; }
         .game-panel.active { display: block; }
 
         #catcherCanvas {
             width: 100%;
             height: 240px;
-            background: linear-gradient(180deg, #311042 0%, #1e1b4b 55%, #064e3b 100%);
-            border-radius: 14px;
+            background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 60%, #064e3b 100%);
+            border-radius: 16px;
+            border: 1px solid var(--border);
             display: block;
             touch-action: none;
         }
 
-        .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+        .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
         .mem-card {
             aspect-ratio: 1;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #7c3aed, #ec4899);
-            color: #fde047;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #4f46e5, #0284c7);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #fef08a;
             font-size: 20px;
             font-weight: 900;
             display: flex;
@@ -652,16 +765,17 @@
         .g2048-board {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            background: #1e1b4b;
-            padding: 8px;
-            border-radius: 14px;
+            gap: 7px;
+            background: #0f172a;
+            border: 1px solid var(--border);
+            padding: 9px;
+            border-radius: 16px;
             direction: ltr;
         }
         .g2048-cell {
             aspect-ratio: 1;
-            border-radius: 10px;
-            background: rgba(255,255,255,0.12);
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.08);
             color: #fde047;
             font-size: 18px;
             font-weight: 900;
@@ -669,12 +783,12 @@
             align-items: center;
             justify-content: center;
         }
-        .g2048-controls { display: grid; grid-template-columns: repeat(3, 52px); gap: 6px; justify-content: center; margin-top: 10px; direction: ltr; }
-        .dir-btn { height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text-main); font-size: 16px; font-weight: 900; cursor: pointer; }
+        .g2048-controls { display: grid; grid-template-columns: repeat(3, 54px); gap: 7px; justify-content: center; margin-top: 12px; direction: ltr; }
+        .dir-btn { height: 42px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--input-bg); color: var(--text-main); font-size: 16px; font-weight: 900; cursor: pointer; }
 
         .section-panel { display: none; }
         .section-panel.active { display: block; }
-        .empty { text-align: center; color: var(--text-muted); padding: 14px; font-size: 12.5px; }
+        .empty { text-align: center; color: var(--text-muted); padding: 16px; font-size: 12.5px; }
     </style>
 </head>
 <body>
@@ -691,7 +805,7 @@
                     </svg>
                 </span>
                 <div>
-                    <div style="font-weight:900; font-size:16px;">بەخێربێیت بۆ Jzdanakam</div>
+                    <div style="font-weight:900; font-size:16.5px;">بەخێربێیت بۆ Jzdanakam</div>
                     <div class="tx-sub">بە ئیمێلی ڕاستەقینە بچۆ ژوورەوە یان ئەکاونت دروست بکە</div>
                 </div>
             </div>
@@ -727,8 +841,8 @@
 
     <div id="menuDrawer" onclick="if(event.target===this) closeMenuDrawer()">
         <div class="menu-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                <div style="display:flex; align-items:center; gap:8px; font-weight:900; font-size:15px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <div style="display:flex; align-items:center; gap:9px; font-weight:900; font-size:15px;">
                     <span class="wallet-badge-icon" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                             <rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="#93c5fd" stroke="#ffffff" stroke-width="1.6"/>
@@ -744,7 +858,7 @@
 
             <div class="account-badge">
                 <div id="accountStatusLabel" style="font-weight:800;">هەژمار: بەبێ چوونەژوورەوە</div>
-                <div class="row-2" style="margin-top:8px; margin-bottom:0;">
+                <div class="row-2" style="margin-top:9px; margin-bottom:0;">
                     <button type="button" class="btn-outline-mini" onclick="logoutAccount()">دەرچوون لە هەژمار</button>
                     <button type="button" class="btn-outline-mini" onclick="openAuthGateFromMenu()">گۆڕینی ئەکاونت</button>
                 </div>
@@ -787,7 +901,7 @@
 
     <div id="receiptModal" onclick="if(event.target===this) document.getElementById('receiptModal').style.display='none'">
         <div class="receipt-card">
-            <div style="text-align:center; font-weight:900; font-size:15px; color:#4c1d95; margin-bottom:10px;">💎 پسوڵەی قەرز - Jzdanakam</div>
+            <div style="text-align:center; font-weight:900; font-size:15px; color:#1e1b4b; margin-bottom:10px;">💎 پسوڵەی قەرز - Jzdanakam</div>
             <div id="receiptBody"></div>
             <button class="btn-save" style="margin-top:12px; padding:10px;" onclick="document.getElementById('receiptModal').style.display='none'">داخستن</button>
         </div>

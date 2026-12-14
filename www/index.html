@@ -726,7 +726,7 @@
             </div>
 
             <button type="button" class="auth-skip-btn" onclick="skipAuthLogin()">نەخێر خۆم داخیل ناکەم</button>
-            <div class="auth-hint">زیکرەکانی بەیانیان و ئێواران بە دەقی دیار و تەسبیحی ژماردنی تایبەت رێکخراون.</div>
+            <div class="auth-hint">نۆتیفیکەیشنی زیکر لە لۆک سکریندا تەنها نۆتیفیکەیشنە بە دەنگی نۆتیفیکەیشن.</div>
         </div>
     </div>
 
@@ -1107,7 +1107,8 @@
     </div>
 
     <script>
-        const KEY = 'jzdanakam_v2026_clear_azkar_v1';
+        const KEY = 'jzdanakam_v2026_mishary_notif_v1';
+        const ZIKR_SOUND_FILE = 'mishary_zikr.caf';
         const BANNER_ZIKRS = [
             'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
             'سُبْحَانَ اللَّهِ الْعَظِيمِ',
@@ -1200,7 +1201,7 @@
             document.getElementById('otpDisplayHint').textContent = `کۆدی پشتڕاستکردنەوە: ${pendingOtpCode}`;
             document.getElementById('otpCodeInput').value = '';
             document.getElementById('otpVerifyBox').style.display = 'block';
-            sendNativeNotification('کۆدی پشتڕاستکردنەوەی Jzdanakam', `کۆد: ${pendingOtpCode} بۆ ${cleaned}`, 1, null, false);
+            sendNativeNotification('کۆدی پشتڕاستکردنەوەی Jzdanakam', `کۆد: ${pendingOtpCode} بۆ ${cleaned}`, 1, null, 'default', false);
         }
 
         function verifyOtpAndLogin() {
@@ -1302,6 +1303,7 @@
         }
 
         function speakZikrVoice(textToSpeak) {
+            if (document.hidden) return;
             const phrase = String(textToSpeak || '').trim();
             if (!phrase || !('speechSynthesis' in window)) return;
             try {
@@ -1363,7 +1365,7 @@
             try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
         }
 
-        async function scheduleNativeLocalNotif(title, body, delaySec = 1, customId = null) {
+        async function scheduleNativeLocalNotif(title, body, delaySec = 1, customId = null, soundFile = 'default') {
             const capNotif = getCapLocalNotif();
             if (!capNotif || typeof capNotif.schedule !== 'function') return;
             try {
@@ -1373,20 +1375,22 @@
                         id: notifId,
                         title: String(title || 'Jzdanakam'),
                         body: String(body || ''),
-                        sound: 'default',
+                        sound: soundFile || 'default',
                         schedule: { at: new Date(Date.now() + Math.max(1, delaySec) * 1000) }
                     }]
                 });
             } catch (e) {}
         }
 
-        function sendNativeNotification(title, body, delaySec = 1, customId = null, speakBody = '') {
-            playPleasantAlarmMelody();
-            triggerHaptic([50, 35, 50]);
-            if (speakBody) {
-                speakZikrVoice(speakBody);
+        function sendNativeNotification(title, body, delaySec = 1, customId = null, soundFile = 'default', allowSpeech = false) {
+            if (!document.hidden) {
+                playPleasantAlarmMelody();
+                if (allowSpeech && body) {
+                    speakZikrVoice(body);
+                }
             }
-            scheduleNativeLocalNotif(title, body, delaySec, customId);
+            triggerHaptic([50, 35, 50]);
+            scheduleNativeLocalNotif(title, body, delaySec, customId, soundFile);
         }
 
         async function syncZikrExternalSchedules(force = false) {
@@ -1403,7 +1407,7 @@
                         id: 710000 + step,
                         title: 'زیکر - Jzdanakam',
                         body: zikrLine,
-                        sound: 'default',
+                        sound: ZIKR_SOUND_FILE,
                         schedule: { at: new Date(nowMs + step * 5 * 60 * 1000) }
                     });
                 }
@@ -1418,7 +1422,7 @@
             }
             await syncZikrExternalSchedules(true);
             const activeZikr = BANNER_ZIKRS[zikrIdx % BANNER_ZIKRS.length];
-            sendNativeNotification('زیکر و نۆتیفیکەیشنی دەرەکی', activeZikr, 1, 709999, activeZikr);
+            sendNativeNotification('زیکر و نۆتیفیکەیشنی دەرەکی', activeZikr, 1, 709999, ZIKR_SOUND_FILE, false);
         }
 
         function openMenuDrawer() {
@@ -1457,8 +1461,7 @@
             document.getElementById('zikrText').textContent = currentZikr;
             playSmoothTasbihTone(false);
             triggerHaptic(18);
-            speakZikrVoice(currentZikr);
-            scheduleNativeLocalNotif('زیکر - Jzdanakam', currentZikr, 1, 709998);
+            scheduleNativeLocalNotif('زیکر - Jzdanakam', currentZikr, 1, 709998, ZIKR_SOUND_FILE);
         }
 
         function sendPeriodicZikrNative() {
@@ -1466,7 +1469,7 @@
             zikrIdx = (zikrIdx + 1) % BANNER_ZIKRS.length;
             const zikrEl = document.getElementById('zikrText');
             if (zikrEl) zikrEl.textContent = z;
-            sendNativeNotification('زیکری ٥ خولەک - Jzdanakam', z, 1, 709997, z);
+            sendNativeNotification('زیکری ٥ خولەک - Jzdanakam', z, 1, 709997, ZIKR_SOUND_FILE, false);
             syncZikrExternalSchedules(true);
         }
 
@@ -1629,7 +1632,6 @@
             const currentZikr = BANNER_ZIKRS[zikrIdx % BANNER_ZIKRS.length];
             const zikrEl = document.getElementById('zikrText');
             if (zikrEl) zikrEl.textContent = currentZikr;
-            speakZikrVoice(currentZikr);
         }
 
         document.addEventListener('visibilitychange', () => {
@@ -1858,7 +1860,7 @@
 
             const targetMs = new Date(`${date}T${time}:00`).getTime();
             const diffSec = Math.max(1, Math.floor((targetMs - Date.now()) / 1000));
-            sendNativeNotification('ئەرک - ' + title, `${date} لە کات ${time}`, diffSec, null, title);
+            sendNativeNotification('ئەرک - ' + title, `${date} لە کات ${time}`, diffSec, null, 'default', false);
             syncZikrExternalSchedules(true);
         }
 
@@ -1869,7 +1871,7 @@
 
         function triggerTaskLockNow(id) {
             const t = state.tasks.find(x => x.id === id);
-            if (t) sendNativeNotification(t.title, `بەروار: ${t.date} • کات: ${t.time}`, 1, null, t.title);
+            if (t) sendNativeNotification(t.title, `بەروار: ${t.date} • کات: ${t.time}`, 1, null, 'default', false);
         }
 
         function delTask(id) {
@@ -1911,7 +1913,7 @@
                             return item;
                         });
                         save();
-                        sendNativeNotification('بۆرسەی جیهانی', 'نرخی دراوە جیهانییەکان نوێ کرانەوە ✓', 1, null, '');
+                        sendNativeNotification('بۆرسەی جیهانی', 'نرخی دراوە جیهانییەکان نوێ کرانەوە ✓', 1, null, 'default', false);
                     }
                 }
             } catch (e) {}
@@ -2137,7 +2139,7 @@
 
                 save();
                 closeRestoreModal();
-                sendNativeNotification('هێنانەوەی باکئەپ', `خەرجی/داهات: ${restoredCash.length} • قەرز: ${restoredDebts.length} ✓`, 1, null, '');
+                sendNativeNotification('هێنانەوەی باکئەپ', `خەرجی/داهات: ${restoredCash.length} • قەرز: ${restoredDebts.length} ✓`, 1, null, 'default', false);
             } catch (err) {
                 alert('دەق یان فایلی باکئەپەکە دروست نییە.');
             }
@@ -2368,7 +2370,7 @@
                 if (!t.done && !t.notified && t.date === curDate && t.time && t.time <= curTime) {
                     t.notified = true;
                     save();
-                    sendNativeNotification(t.title, `کاتی ئەرکەکەت هاتووە (${t.time})`, 1, null, t.title);
+                    sendNativeNotification(t.title, `کاتی ئەرکەکەت هاتووە (${t.time})`, 1, null, 'default', false);
                     break;
                 }
             }

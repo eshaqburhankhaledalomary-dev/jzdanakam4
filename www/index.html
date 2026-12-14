@@ -68,7 +68,7 @@
             -webkit-overflow-scrolling: touch;
         }
 
-        button, .type-pill, .menu-item, .zikr-banner, .dir-btn, .game-tab-btn, .mem-card {
+        button, .type-pill, .menu-item, .zikr-banner, .dir-btn, .game-tab-btn, .mem-card, .azkar-card-item {
             touch-action: manipulation;
         }
 
@@ -519,6 +519,78 @@
             gap: 8px;
         }
 
+        .azkar-card-item {
+            background: var(--input-bg);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 9px;
+            cursor: pointer;
+        }
+
+        .azkar-card-item.completed {
+            border-color: var(--success);
+            background: var(--success-bg);
+        }
+
+        .azkar-title-line {
+            font-size: 14.5px;
+            font-weight: 900;
+            color: var(--text-main);
+            line-height: 1.55;
+        }
+
+        .azkar-rule-note {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .azkar-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .azkar-counter-pill {
+            padding: 7px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--gold);
+            background: var(--gold-bg);
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: 900;
+            direction: ltr;
+        }
+
+        .azkar-card-item.completed .azkar-counter-pill {
+            border-color: var(--success);
+            background: rgba(52, 211, 153, 0.22);
+            color: var(--success);
+        }
+
+        .debt-main-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .debt-amt-big {
+            font-size: 17px;
+            font-weight: 900;
+            direction: ltr;
+            color: var(--gold);
+            white-space: nowrap;
+        }
+
+        .debt-amt-big.given {
+            color: var(--blue);
+        }
+
         .tx-name { font-size: 13.5px; font-weight: 800; }
         .tx-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
         .tx-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
@@ -646,7 +718,7 @@
             </div>
 
             <button type="button" class="auth-skip-btn" onclick="skipAuthLogin()">نەخێر خۆم داخیل ناکەم</button>
-            <div class="auth-hint">نۆتیفیکەیشنی دەرەکی بۆ ئەرک و زیکرەکان بە دەنگی سیستەم کار دەکات.</div>
+            <div class="auth-hint">وەشانی خێرا و سووککراوی Jzdanakam بەبێ لۆدی زیادە.</div>
         </div>
     </div>
 
@@ -687,6 +759,14 @@
             </button>
             <button class="menu-item" data-sec="debts" onclick="selectMenuSection('debts', this)">
                 <span>🤝 قەرزەکان</span>
+                <span>›</span>
+            </button>
+            <button class="menu-item" data-sec="morning_azkar" onclick="selectMenuSection('morning_azkar', this)">
+                <span>🌅 زکری بەیانیان</span>
+                <span>›</span>
+            </button>
+            <button class="menu-item" data-sec="evening_azkar" onclick="selectMenuSection('evening_azkar', this)">
+                <span>🌇 زکری ئێواران</span>
                 <span>›</span>
             </button>
             <button class="menu-item" data-sec="tasks" onclick="selectMenuSection('tasks', this)">
@@ -771,7 +851,7 @@
         </div>
 
         <div class="zikr-banner" id="zikrBannerBtn">
-            <div class="zikr-text" id="zikrText">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div>
+            <div class="zikr-text" id="zikrText">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
         </div>
 
         <div class="wallet-grid">
@@ -876,6 +956,32 @@
             <div class="card">
                 <div class="card-header">📋 لیستی قەرزەکان</div>
                 <div id="debtList"></div>
+            </div>
+        </div>
+
+        <div id="sec-morning_azkar" class="section-panel">
+            <div class="card">
+                <div class="card-header">
+                    <span>🌅 زکری بەیانیان (سوننەتی بەیانی)</span>
+                    <button type="button" class="btn-outline-mini" style="padding:6px 10px;" onclick="resetAzkarGroup('morning')">سفرکردنەوە ↺</button>
+                </div>
+                <div class="tx-sub" style="margin-bottom:10px;">
+                    کاتی سوننەت: دوای نوێژی بەیانی تا خۆرهەڵاتن. لەسەر هەر بڕگەیەک دابگرە تا تەسبیحی تایبەت بە خۆی ژمارەکەی بژمێرێت.
+                </div>
+                <div id="morningAzkarList"></div>
+            </div>
+        </div>
+
+        <div id="sec-evening_azkar" class="section-panel">
+            <div class="card">
+                <div class="card-header">
+                    <span>🌇 زکری ئێواران (سوننەتی ئێوارە)</span>
+                    <button type="button" class="btn-outline-mini" style="padding:6px 10px;" onclick="resetAzkarGroup('evening')">سفرکردنەوە ↺</button>
+                </div>
+                <div class="tx-sub" style="margin-bottom:10px;">
+                    کاتی سوننەت: دوای نوێژی عەسر تا خۆرئاوابوون. لەسەر هەر بڕگەیەک دابگرە تا تەسبیحی تایبەت بە خۆی ژمارەکەی بژمێرێت.
+                </div>
+                <div id="eveningAzkarList"></div>
             </div>
         </div>
 
@@ -993,12 +1099,43 @@
     </div>
 
     <script>
-        const KEY = 'jzdanakam_v2026_clean_backup_v2';
-        const ZIKRS = [
-            'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ',
-            'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
-            'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ',
-            'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ'
+        const KEY = 'jzdanakam_v2026_fast_smooth_v1';
+        const BANNER_ZIKRS = [
+            'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
+            'سُبْحَانَ اللَّهِ الْعَظِيمِ',
+            'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ',
+            'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',
+            'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',
+            'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ'
+        ];
+
+        const MORNING_SUNNAH_ITEMS = [
+            { id: 'ms_1', title: 'سوورەتی ئێخلاس و فەلەق و ناس', rule: 'سوننەتە ٣ جار بخوێنرێن لە بەیانیاندا بە دەقی قورئانی خۆیان (بێ زیاد و کەم)', target: 3, speakLabel: 'الإخلاص والمعوذات ثلاث مرات' },
+            { id: 'ms_2', title: 'ئایەتولکورسی', rule: 'سوننەتە ١ جار بخوێنرێت لە بەیانیاندا بە دەقی قورئانی خۆی', target: 1, speakLabel: 'آية الكرسي' },
+            { id: 'ms_3', title: 'زیکری چوونە ناو بەیانی (أصبحنا...)', rule: 'بە دەقی سوننەتی بە «أصبحنا» دەست پێدەکات تا ئێوارەگەڕانەوە، ١ جار', target: 1, speakLabel: 'أصبحنا وأصبح الملك لله' },
+            { id: 'ms_4', title: 'سەیدولئیستیغفار (اللهم أنت ربي...)', rule: 'بە دەقی فەرموودە سوننەتییەکەی خۆی، ١ جار لە بەیانیاندا', target: 1, speakLabel: 'سيد الاستغفار' },
+            { id: 'ms_5', title: 'زیکری پاراستن بە ناوی خوا لە زەوی و ئاسمان', rule: 'بە دەقی سوننەتی خۆی، ٣ جار لە بەیانیاندا', target: 3, speakLabel: 'بسم الله الذي لا يضر مع اسمه شيء' },
+            { id: 'ms_6', title: 'زیکری ڕازیبوون بە خوا، ئیسلام و پێغەمبەر ﷺ', rule: 'بە دەقی سوننەتی خۆی، ٣ جار لە بەیانیاندا', target: 3, speakLabel: 'رضيت بالله ربا وبالإسلام دينا وبمحمد نبيا' },
+            { id: 'ms_7', title: 'زیکری داوای عافیەت و پاراستن لە دین و دونیا', rule: 'بە دەقی سوننەتی خۆی، ١ جار لە بەیانیاندا', target: 1, speakLabel: 'اللهم إني أسألك العفو والعافية' },
+            { id: 'ms_8', title: 'زیکری پشتبەستن بە خوا (حسبي الله...)', rule: 'بە دەقی سوننەتی خۆی، ٧ جار لە بەیانیاندا', target: 7, speakLabel: 'حسبي الله لا إله إلا هو' },
+            { id: 'ms_9', title: 'زیکری تەسبیح و ستایش بە ژمارەی دروستکراوەکانی خوا', rule: 'بە دەقی سوننەتی خۆی، ٣ جار لە بەیانیاندا', target: 3, speakLabel: 'سبحان الله وبحمده عدد خلقه' },
+            { id: 'ms_10', title: 'سەڵاواتدان لەسەر پێغەمبەر ﷺ', rule: 'سوننەتە ١٠ جار یان زیاتر لە بەیانیاندا بخوێنرێت', target: 10, speakLabel: 'اللهم صل وسلم على نبينا محمد' },
+            { id: 'ms_11', title: 'تەهلیل (لا إله إلا الله وحده لا شريك له...)', rule: 'بە دەقی سوننەتی ١٠٠ جار لە بەیانیاندا (یان بە پێی توانا)', target: 100, speakLabel: 'لا إله إلا الله وحده لا شريك له' },
+            { id: 'ms_12', title: 'تەسبیح و ستایشی بەیانی (سبحان الله وبحمده)', rule: 'سوننەتە ١٠٠ جار لە بەیانیاندا بخوێنرێت', target: 100, speakLabel: 'سبحان الله وبحمده' }
+        ];
+
+        const EVENING_SUNNAH_ITEMS = [
+            { id: 'es_1', title: 'سوورەتی ئێخلاس و فەلەق و ناس', rule: 'سوننەتە ٣ جار بخوێنرێن لە ئێواراندا بە دەقی قورئانی خۆیان (بێ زیاد و کەم)', target: 3, speakLabel: 'الإخلاص والمعوذات ثلاث مرات' },
+            { id: 'es_2', title: 'ئایەتولکورسی', rule: 'سوننەتە ١ جار بخوێنرێت لە ئێواراندا بە دەقی قورئانی خۆی', target: 1, speakLabel: 'آية الكرسي' },
+            { id: 'es_3', title: 'زیکری هاتنە ناو ئێوارە (أمسينا...)', rule: 'بە دەقی سوننەتی بە «أمسينا» دەست پێدەکات لە کاتی ئێوارەدا، ١ جار', target: 1, speakLabel: 'أمسينا وأمسى الملك لله' },
+            { id: 'es_4', title: 'سەیدولئیستیغفار (اللهم أنت ربي...)', rule: 'بە دەقی فەرموودە سوننەتییەکەی خۆی، ١ جار لە ئێواراندا', target: 1, speakLabel: 'سيد الاستغفار' },
+            { id: 'es_5', title: 'پەناگرتن بە وشە تەواوەکانی خوا لە خراپەی دروستکراوان', rule: 'بە دەقی سوننەتی خۆی، ٣ جار لە ئێواراندا', target: 3, speakLabel: 'أعوذ بكلمات الله التامات من شر ما خلق' },
+            { id: 'es_6', title: 'زیکری پاراستن بە ناوی خوا لە زەوی و ئاسمان', rule: 'بە دەقی سوننەتی خۆی، ٣ جار لە ئێواراندا', target: 3, speakLabel: 'بسم الله الذي لا يضر مع اسمه شيء' },
+            { id: 'es_7', title: 'زیکری ڕازیبوون بە خوا، ئیسلام و پێغەمبەر ﷺ', rule: 'بە دەقی سوننەتی خۆی، ٣ جار لە ئێواراندا', target: 3, speakLabel: 'رضيت بالله ربا وبالإسلام دينا وبمحمد نبيا' },
+            { id: 'es_8', title: 'زیکری داوای عافیەت و پاراستن لە دین و دونیا', rule: 'بە دەقی سوننەتی خۆی، ١ جار لە ئێواراندا', target: 1, speakLabel: 'اللهم إني أسألك العفو والعافية' },
+            { id: 'es_9', title: 'زیکری پشتبەستن بە خوا (حسبي الله...)', rule: 'بە دەقی سوننەتی خۆی، ٧ جار لە ئێواراندا', target: 7, speakLabel: 'حسبي الله لا إله إلا هو' },
+            { id: 'es_10', title: 'سەڵاواتدان لەسەر پێغەمبەر ﷺ', rule: 'سوننەتە ١٠ جار یان زیاتر لە ئێواراندا بخوێنرێت', target: 10, speakLabel: 'اللهم صل وسلم على نبينا محمد' },
+            { id: 'es_11', title: 'تەسبیح و ستایشی ئێوارە (سبحان الله وبحمده)', rule: 'سوننەتە ١٠٠ جار لە ئێواراندا بخوێنرێت', target: 100, speakLabel: 'سبحان الله وبحمده' }
         ];
 
         const DEFAULT_BORSA = [
@@ -1014,6 +1151,7 @@
             debtTxs: [],
             tasks: [],
             borsa: JSON.parse(JSON.stringify(DEFAULT_BORSA)),
+            azkarCounts: {},
             lightMode: false,
             tasbih: 0,
             tasbihPos: null,
@@ -1030,8 +1168,10 @@
         let currentCashType = 'expense';
         let currentDebtType = 'debt_given';
         let activePayingDebtId = null;
+        let activeSection = 'home';
         let zikrIdx = 0;
         let lastDateISO = '';
+        let lastExternalSyncMs = 0;
         let sharedAudioCtx = null;
 
         function setAuthMethod(method) {
@@ -1056,7 +1196,7 @@
             document.getElementById('otpDisplayHint').textContent = `کۆدی پشتڕاستکردنەوە: ${pendingOtpCode}`;
             document.getElementById('otpCodeInput').value = '';
             document.getElementById('otpVerifyBox').style.display = 'block';
-            sendNativeNotification('کۆدی پشتڕاستکردنەوەی Jzdanakam', `کۆد: ${pendingOtpCode} بۆ ${cleaned}`, 1);
+            sendNativeNotification('کۆدی پشتڕاستکردنەوەی Jzdanakam', `کۆد: ${pendingOtpCode} بۆ ${cleaned}`, 1, null, false);
         }
 
         function verifyOtpAndLogin() {
@@ -1073,14 +1213,14 @@
             pendingAuthValue = '';
             save();
             syncAuthGate();
-            syncZikrExternalSchedules();
+            syncZikrExternalSchedules(true);
         }
 
         function skipAuthLogin() {
             state.auth = { decided: true, mode: 'guest', value: '', verified: false };
             save();
             syncAuthGate();
-            syncZikrExternalSchedules();
+            syncZikrExternalSchedules(true);
         }
 
         function logoutAccount() {
@@ -1157,6 +1297,19 @@
             return sharedAudioCtx;
         }
 
+        function speakZikrVoice(textToSpeak) {
+            const phrase = String(textToSpeak || '').trim();
+            if (!phrase || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(phrase);
+                utter.lang = 'ar-SA';
+                utter.rate = 0.94;
+                utter.pitch = 1.0;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
         function playSmoothTasbihTone(isReset = false) {
             try {
                 const ctx = getAudioContext();
@@ -1223,23 +1376,33 @@
             } catch (e) {}
         }
 
-        function sendNativeNotification(title, body, delaySec = 1, customId = null) {
+        function sendNativeNotification(title, body, delaySec = 1, customId = null, speakBody = '') {
             playPleasantAlarmMelody();
             triggerHaptic([50, 35, 50]);
+            if (speakBody) {
+                speakZikrVoice(speakBody);
+            }
             scheduleNativeLocalNotif(title, body, delaySec, customId);
         }
 
-        async function syncZikrExternalSchedules() {
+        async function syncZikrExternalSchedules(force = false) {
+            const nowMs = Date.now();
+            if (!force && nowMs - lastExternalSyncMs < 4 * 60 * 1000) return;
             const capNotif = getCapLocalNotif();
             if (!capNotif || typeof capNotif.schedule !== 'function') return;
+            lastExternalSyncMs = nowMs;
             try {
-                const batch = ZIKRS.map((zikrLine, idx) => ({
-                    id: 710001 + idx,
-                    title: 'زیکر - Jzdanakam',
-                    body: zikrLine,
-                    sound: 'default',
-                    schedule: { at: new Date(Date.now() + (idx + 1) * 5 * 60 * 1000) }
-                }));
+                const batch = [];
+                for (let step = 1; step <= 24; step++) {
+                    const zikrLine = BANNER_ZIKRS[(zikrIdx + step - 1) % BANNER_ZIKRS.length];
+                    batch.push({
+                        id: 710000 + step,
+                        title: 'زیکر - Jzdanakam',
+                        body: zikrLine,
+                        sound: 'default',
+                        schedule: { at: new Date(nowMs + step * 5 * 60 * 1000) }
+                    });
+                }
                 await capNotif.schedule({ notifications: batch });
             } catch (e) {}
         }
@@ -1249,8 +1412,9 @@
             if (capNotif && typeof capNotif.requestPermissions === 'function') {
                 await capNotif.requestPermissions().catch(() => {});
             }
-            await syncZikrExternalSchedules();
-            sendNativeNotification('زیکر و نۆتیفیکەیشنی دەرەکی', ZIKRS[zikrIdx % ZIKRS.length], 1, 709999);
+            await syncZikrExternalSchedules(true);
+            const activeZikr = BANNER_ZIKRS[zikrIdx % BANNER_ZIKRS.length];
+            sendNativeNotification('زیکر و نۆتیفیکەیشنی دەرەکی', activeZikr, 1, 709999, activeZikr);
         }
 
         function openMenuDrawer() {
@@ -1262,6 +1426,7 @@
         }
 
         function selectMenuSection(secName, btn) {
+            activeSection = secName;
             document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
             const panel = document.getElementById('sec-' + secName);
             if (panel) panel.classList.add('active');
@@ -1272,25 +1437,106 @@
             if (btn) btn.classList.add('active');
 
             closeMenuDrawer();
-            if (secName === 'games') startCatcherGame();
+            if (secName === 'games') {
+                startCatcherGame();
+            } else if (catcherTimer) {
+                clearInterval(catcherTimer);
+                catcherTimer = null;
+            }
+            if (secName === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS);
+            if (secName === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS);
         }
 
         function nextZikr() {
-            zikrIdx = (zikrIdx + 1) % ZIKRS.length;
-            const currentZikr = ZIKRS[zikrIdx];
+            zikrIdx = (zikrIdx + 1) % BANNER_ZIKRS.length;
+            const currentZikr = BANNER_ZIKRS[zikrIdx];
             document.getElementById('zikrText').textContent = currentZikr;
             playSmoothTasbihTone(false);
             triggerHaptic(18);
+            speakZikrVoice(currentZikr);
             scheduleNativeLocalNotif('زیکر - Jzdanakam', currentZikr, 1, 709998);
         }
 
         function sendPeriodicZikrNative() {
-            const z = ZIKRS[zikrIdx % ZIKRS.length];
-            zikrIdx = (zikrIdx + 1) % ZIKRS.length;
+            const z = BANNER_ZIKRS[zikrIdx % BANNER_ZIKRS.length];
+            zikrIdx = (zikrIdx + 1) % BANNER_ZIKRS.length;
             const zikrEl = document.getElementById('zikrText');
             if (zikrEl) zikrEl.textContent = z;
-            sendNativeNotification('زیکری ٥ خولەک - Jzdanakam', z, 1, 709997);
-            syncZikrExternalSchedules();
+            sendNativeNotification('زیکری ٥ خولەک - Jzdanakam', z, 1, 709997, z);
+            syncZikrExternalSchedules(true);
+        }
+
+        function persistStateRaw() {
+            try {
+                localStorage.setItem(KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function incrementAzkarItem(id, target, speakPhrase, e) {
+            if (e) e.stopPropagation();
+            if (!state.azkarCounts || typeof state.azkarCounts !== 'object') {
+                state.azkarCounts = {};
+            }
+            const nextVal = parseAmt(state.azkarCounts[id]) + 1;
+            state.azkarCounts[id] = nextVal;
+            playSmoothTasbihTone(false);
+            triggerHaptic(nextVal === target ? [25, 20, 25] : 16);
+            if (speakPhrase) speakZikrVoice(speakPhrase);
+            persistStateRaw();
+            if (activeSection === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS);
+            if (activeSection === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS);
+        }
+
+        function resetAzkarItem(id, e) {
+            if (e) e.stopPropagation();
+            if (!state.azkarCounts || typeof state.azkarCounts !== 'object') {
+                state.azkarCounts = {};
+            }
+            state.azkarCounts[id] = 0;
+            playSmoothTasbihTone(true);
+            triggerHaptic(15);
+            persistStateRaw();
+            if (activeSection === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS);
+            if (activeSection === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS);
+        }
+
+        function resetAzkarGroup(group) {
+            const arr = group === 'evening' ? EVENING_SUNNAH_ITEMS : MORNING_SUNNAH_ITEMS;
+            if (!state.azkarCounts || typeof state.azkarCounts !== 'object') {
+                state.azkarCounts = {};
+            }
+            for (const item of arr) {
+                state.azkarCounts[item.id] = 0;
+            }
+            playSmoothTasbihTone(true);
+            triggerHaptic([20, 20, 20]);
+            persistStateRaw();
+            if (group === 'evening') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS);
+            else renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS);
+        }
+
+        function renderAzkarList(containerId, items) {
+            const box = document.getElementById(containerId);
+            if (!box) return;
+            const counts = state.azkarCounts && typeof state.azkarCounts === 'object' ? state.azkarCounts : {};
+            box.innerHTML = items.map(item => {
+                const cur = parseAmt(counts[item.id]);
+                const done = cur >= item.target;
+                const safeSpeak = String(item.speakLabel || item.title || '').replace(/'/g, "\\'");
+                return `
+                    <div class="azkar-card-item ${done ? 'completed' : ''}" onclick="incrementAzkarItem('${item.id}', ${item.target}, '${safeSpeak}', event)">
+                        <div class="azkar-title-line">${item.title}</div>
+                        <div class="azkar-rule-note">${item.rule}</div>
+                        <div class="azkar-footer">
+                            <span class="azkar-counter-pill">${cur} / ${item.target} ${done ? '✓' : ''}</span>
+                            <div style="display:flex; gap:6px;">
+                                <button type="button" class="btn-outline-mini" onclick="event.stopPropagation(); speakZikrVoice('${safeSpeak}')">🔊 دەنگ</button>
+                                <button type="button" class="btn-outline-mini" onclick="resetAzkarItem('${item.id}', event)">↺</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function applyTasbihPos() {
@@ -1301,6 +1547,12 @@
             orb.style.left = nl + 'px';
             orb.style.top = nt + 'px';
             orb.style.bottom = 'auto';
+        }
+
+        function updateTasbihDisplayOnly() {
+            const countEl = document.getElementById('tasbihCount');
+            if (countEl) countEl.textContent = state.tasbih || 0;
+            persistStateRaw();
         }
 
         (function initTasbih() {
@@ -1315,7 +1567,7 @@
                 state.tasbih = 0;
                 playSmoothTasbihTone(true);
                 triggerHaptic([20, 20, 20]);
-                save();
+                updateTasbihDisplayOnly();
             }, { passive: false });
 
             orb.addEventListener('pointerdown', e => {
@@ -1345,7 +1597,7 @@
                     playSmoothTasbihTone(false);
                     triggerHaptic(18);
                 }
-                save();
+                updateTasbihDisplayOnly();
             };
             orb.addEventListener('pointerup', done);
             orb.addEventListener('pointercancel', done);
@@ -1365,6 +1617,25 @@
             e.preventDefault();
             nextZikr();
         }, { passive: false });
+
+        function onScreenWakeOrReturn() {
+            syncDailyDate(false);
+            syncZikrExternalSchedules(false);
+            const currentZikr = BANNER_ZIKRS[zikrIdx % BANNER_ZIKRS.length];
+            const zikrEl = document.getElementById('zikrText');
+            if (zikrEl) zikrEl.textContent = currentZikr;
+            speakZikrVoice(currentZikr);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                onScreenWakeOrReturn();
+            }
+        });
+
+        window.addEventListener('pageshow', () => {
+            onScreenWakeOrReturn();
+        });
 
         function syncDailyDate(force = false) {
             const now = new Date();
@@ -1397,12 +1668,14 @@
                         debtTxs: Array.isArray(parsed.debtTxs) ? parsed.debtTxs : [],
                         tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
                         borsa: Array.isArray(parsed.borsa) && parsed.borsa.length ? parsed.borsa : JSON.parse(JSON.stringify(DEFAULT_BORSA)),
+                        azkarCounts: parsed.azkarCounts && typeof parsed.azkarCounts === 'object' ? parsed.azkarCounts : {},
                         auth: parsed.auth && typeof parsed.auth === 'object' ? parsed.auth : state.auth
                     };
                 }
             } catch (e) {}
             document.body.classList.toggle('light-mode', Boolean(state.lightMode));
             document.getElementById('themeBtn').textContent = state.lightMode ? '🌙' : '☀️';
+            document.getElementById('zikrText').textContent = BANNER_ZIKRS[zikrIdx % BANNER_ZIKRS.length];
             applyTasbihPos();
             syncDailyDate(true);
             syncAuthGate();
@@ -1410,7 +1683,7 @@
         }
 
         function save() {
-            localStorage.setItem(KEY, JSON.stringify(state));
+            persistStateRaw();
             render();
         }
 
@@ -1418,7 +1691,7 @@
             state.lightMode = !state.lightMode;
             document.body.classList.toggle('light-mode', state.lightMode);
             document.getElementById('themeBtn').textContent = state.lightMode ? '🌙' : '☀️';
-            save();
+            persistStateRaw();
         }
 
         function setCashType(t, btn) {
@@ -1580,8 +1853,8 @@
 
             const targetMs = new Date(`${date}T${time}:00`).getTime();
             const diffSec = Math.max(1, Math.floor((targetMs - Date.now()) / 1000));
-            sendNativeNotification('ئەرک - ' + title, `${date} لە کات ${time}`, diffSec);
-            syncZikrExternalSchedules();
+            sendNativeNotification('ئەرک - ' + title, `${date} لە کات ${time}`, diffSec, null, title);
+            syncZikrExternalSchedules(true);
         }
 
         function toggleTask(id) {
@@ -1591,7 +1864,7 @@
 
         function triggerTaskLockNow(id) {
             const t = state.tasks.find(x => x.id === id);
-            if (t) sendNativeNotification(t.title, `بەروار: ${t.date} • کات: ${t.time}`, 1);
+            if (t) sendNativeNotification(t.title, `بەروار: ${t.date} • کات: ${t.time}`, 1, null, t.title);
         }
 
         function delTask(id) {
@@ -1633,7 +1906,7 @@
                             return item;
                         });
                         save();
-                        sendNativeNotification('بۆرسەی جیهانی', 'نرخی دراوە جیهانییەکان نوێ کرانەوە ✓', 1);
+                        sendNativeNotification('بۆرسەی جیهانی', 'نرخی دراوە جیهانییەکان نوێ کرانەوە ✓', 1, null, '');
                     }
                 }
             } catch (e) {}
@@ -1666,6 +1939,7 @@
                 })),
                 tasks: state.tasks,
                 borsa: state.borsa,
+                azkarCounts: state.azkarCounts,
                 tasbih: parseAmt(state.tasbih)
             };
             return JSON.stringify(cleanBackup, null, 2);
@@ -1852,12 +2126,13 @@
                 state.debtTxs = restoredDebts;
                 if (restoredTasks.length) state.tasks = restoredTasks;
                 if (Array.isArray(parsed.borsa) && parsed.borsa.length) state.borsa = parsed.borsa;
+                if (parsed.azkarCounts && typeof parsed.azkarCounts === 'object') state.azkarCounts = parsed.azkarCounts;
                 if (parsed.tasbihCount !== undefined) state.tasbih = parseAmt(parsed.tasbihCount);
                 else if (parsed.tasbih !== undefined) state.tasbih = parseAmt(parsed.tasbih);
 
                 save();
                 closeRestoreModal();
-                sendNativeNotification('هێنانەوەی باکئەپ', `خەرجی/داهات: ${restoredCash.length} • قەرز: ${restoredDebts.length} ✓`, 1);
+                sendNativeNotification('هێنانەوەی باکئەپ', `خەرجی/داهات: ${restoredCash.length} • قەرز: ${restoredDebts.length} ✓`, 1, null, '');
             } catch (err) {
                 alert('دەق یان فایلی باکئەپەکە دروست نییە.');
             }
@@ -1901,6 +2176,7 @@
                 playerX = Math.max(0, Math.min(canvas.width - 60, ((e.clientX - r.left) / r.width) * canvas.width - 30));
             };
             catcherTimer = setInterval(() => {
+                if (activeSection !== 'games' || document.hidden) return;
                 if (Math.random() < 0.14) drops.push({ x: Math.random() * (canvas.width - 24), y: -20, spd: 2.6 + Math.random() * 2 });
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 ctx.fillStyle = '#fbbf24'; ctx.fillRect(playerX, canvas.height - 18, 60, 10);
@@ -1910,7 +2186,7 @@
                         catcherScore += 10; document.getElementById('catcherScore').textContent = 'خاڵ: ' + catcherScore; drops.splice(i, 1);
                     } else if (d.y > canvas.height + 20) drops.splice(i, 1);
                 }
-            }, 30);
+            }, 35);
         }
 
         let memOpen = [], memDone = [];
@@ -1958,6 +2234,9 @@
 
         function render() {
             document.getElementById('tasbihCount').textContent = state.tasbih || 0;
+            if (activeSection === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS);
+            if (activeSection === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS);
+
             let iqd = 0, usd = 0, gIQD = 0, gUSD = 0, tIQD = 0, tUSD = 0;
 
             for (const x of state.cashTxs) {
@@ -2009,12 +2288,17 @@
                     const amtNum = parseAmt(d.amount);
                     const amtStr = d.currency === 'USD' ? '$' + amtNum.toLocaleString('en-US') : Math.round(amtNum).toLocaleString('en-US') + ' IQD';
                     const kindText = d.type === 'debt_given' ? '🔵 قەرز لای خەڵک' : '🟠 قەرز لەسەرم';
+                    const strikeStyle = d.settled ? 'text-decoration:line-through;' : '';
+                    const amtClass = d.type === 'debt_given' ? 'debt-amt-big given' : 'debt-amt-big';
                     const noteLine = d.paidNote ? `<div class="tx-sub" style="color:var(--success);">${d.paidNote}</div>` : '';
                     return `
                         <div class="debt-row">
-                            <div>
-                                <div class="tx-name" style="${d.settled ? 'text-decoration:line-through; opacity:0.6;' : ''}">${kindText} • ${d.title}</div>
-                                <div class="tx-sub">${amtStr} • ${d.date} ${d.settled ? '• پاکتاو' : ''}</div>
+                            <div style="flex:1; min-width:0;">
+                                <div class="debt-main-line">
+                                    <div class="tx-name" style="${strikeStyle}">${kindText} • ${d.title}</div>
+                                    <div class="${amtClass}">${amtStr}</div>
+                                </div>
+                                <div class="tx-sub">${d.date} ${d.settled ? '• پاکتاو' : ''}</div>
                                 ${noteLine}
                             </div>
                             <div class="tx-right">
@@ -2067,10 +2351,11 @@
         load();
         initMemoryGame();
         init2048Game();
-        syncZikrExternalSchedules();
+        syncZikrExternalSchedules(true);
         setInterval(() => syncDailyDate(false), 60000);
         setInterval(sendPeriodicZikrNative, 5 * 60 * 1000);
         setInterval(() => {
+            if (!state.tasks.length) return;
             const now = new Date();
             const curDate = getLocalISO(now);
             const curTime = now.toTimeString().slice(0, 5);
@@ -2078,11 +2363,11 @@
                 if (!t.done && !t.notified && t.date === curDate && t.time && t.time <= curTime) {
                     t.notified = true;
                     save();
-                    sendNativeNotification(t.title, `کاتی ئەرکەکەت هاتووە (${t.time})`, 1);
+                    sendNativeNotification(t.title, `کاتی ئەرکەکەت هاتووە (${t.time})`, 1, null, t.title);
                     break;
                 }
             }
-        }, 10000);
+        }, 15000);
     </script>
 </body>
 </html>

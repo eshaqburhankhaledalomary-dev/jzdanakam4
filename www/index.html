@@ -7,6 +7,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Jzdanakam">
     <title>Jzdanakam - بەڕێوەبردنی دارایی</title>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <style>
         :root {
             --primary: #8b5cf6;
@@ -126,21 +129,13 @@
             background: rgba(56, 189, 248, 0.14);
         }
 
-        .otp-box {
-            background: var(--input-bg);
-            border: 1px dashed #38bdf8;
-            border-radius: 14px;
-            padding: 12px;
-            margin-bottom: 10px;
-        }
-
-        .otp-badge {
+        .auth-msg {
+            margin-top: 8px;
             font-size: 12px;
-            color: #38bdf8;
-            font-weight: 800;
-            margin-bottom: 8px;
-            direction: ltr;
+            font-weight: 700;
+            color: var(--gold);
             text-align: center;
+            min-height: 18px;
         }
 
         .auth-skip-btn {
@@ -697,36 +692,30 @@
                 </span>
                 <div>
                     <div style="font-weight:900; font-size:16px;">بەخێربێیت بۆ Jzdanakam</div>
-                    <div class="tx-sub">داخیل ببە بە ژمارە مۆبایل یان ئیمێل، یان بەبێ چوونەژوورەوە بەردەوام بە</div>
+                    <div class="tx-sub">بە ئیمێلی ڕاستەقینە بچۆ ژوورەوە یان ئەکاونت دروست بکە</div>
                 </div>
             </div>
 
             <div class="auth-tabs">
-                <button type="button" class="auth-tab active" id="tabPhone" onclick="setAuthMethod('phone')">📱 ژمارە مۆبایل</button>
-                <button type="button" class="auth-tab" id="tabEmail" onclick="setAuthMethod('email')">✉️ ئیمێل</button>
+                <button type="button" class="auth-tab active" id="tabLogin" onclick="setAuthTab('login')">چوونەژوورەوە</button>
+                <button type="button" class="auth-tab" id="tabSignup" onclick="setAuthTab('signup')">دروستکردنی ئەکاونت</button>
             </div>
 
-            <div id="authPhoneBox" class="field">
-                <label>ژمارە مۆبایل</label>
-                <input type="tel" id="authPhoneInput" class="ltr-num" inputmode="tel" lang="en" placeholder="+964 750 000 0000">
-            </div>
-
-            <div id="authEmailBox" class="field" style="display:none;">
-                <label>ناونیشانی ئیمێل</label>
+            <div class="field">
+                <label>ئیمێلی ڕاستەقینە</label>
                 <input type="email" id="authEmailInput" class="ltr-num" inputmode="email" lang="en" placeholder="name@example.com">
             </div>
 
-            <button type="button" class="btn-save" id="sendOtpBtn" onclick="sendOtpCode()">ناردنی کۆدی پشتڕاستکردنەوە</button>
-
-            <div id="otpVerifyBox" class="otp-box" style="display:none; margin-top:10px;">
-                <div class="otp-badge" id="otpDisplayHint">OTP: ------</div>
-                <label>کۆدی 6 ژمارەیی بنووسە</label>
-                <input type="text" id="otpCodeInput" class="ltr-num" inputmode="numeric" lang="en" maxlength="6" placeholder="123456">
-                <button type="button" class="btn-save" style="margin-top:8px;" onclick="verifyOtpAndLogin()">پشتڕاستکردنەوە و چوونەژوورەوە ✓</button>
+            <div class="field">
+                <label>وشەی نهێنی (لانی کەم 6 پیت/ژمارە)</label>
+                <input type="password" id="authPassInput" class="ltr-num" lang="en" placeholder="••••••••">
             </div>
 
-            <button type="button" class="auth-skip-btn" onclick="skipAuthLogin()">نەخێر خۆم داخیل ناکەم</button>
-            <div class="auth-hint">نۆتیفیکەیشنی زیکر لە لۆک سکریندا تەنها نۆتیفیکەیشنە بە دەنگی نۆتیفیکەیشن.</div>
+            <button type="button" class="btn-save" id="authSubmitBtn" onclick="submitEmailAuth()">چوونەژوورەوە بە ئیمێل ✓</button>
+            <div class="auth-msg" id="authStatusMsg"></div>
+
+            <button type="button" class="auth-skip-btn" onclick="skipAuthLogin()">بەردەوامبوون بەبێ ئەکاونت</button>
+            <div class="auth-hint">داتاکان لەسەر هەژماری Firebase سەیڤ دەبن و لە کاتی چوونەژوورەوەدا دەگەڕێنەوە.</div>
         </div>
     </div>
 
@@ -757,7 +746,7 @@
                 <div id="accountStatusLabel" style="font-weight:800;">هەژمار: بەبێ چوونەژوورەوە</div>
                 <div class="row-2" style="margin-top:8px; margin-bottom:0;">
                     <button type="button" class="btn-outline-mini" onclick="logoutAccount()">دەرچوون لە هەژمار</button>
-                    <button type="button" class="btn-danger-mini" onclick="deleteAccountData()">سڕینەوەی هەژمار</button>
+                    <button type="button" class="btn-outline-mini" onclick="openAuthGateFromMenu()">گۆڕینی ئەکاونت</button>
                 </div>
             </div>
 
@@ -1107,8 +1096,32 @@
     </div>
 
     <script>
-        const KEY = 'jzdanakam_v2026_mishary_notif_v1';
+        const KEY = 'jzdanakam_v2026_firebase_cloud_v1';
         const ZIKR_SOUND_FILE = 'mishary_zikr.caf';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDDYYCVFtGqB6kRfW9zBXnStYsR4okc7uA",
+            authDomain: "jzdanakam-app.firebaseapp.com",
+            projectId: "jzdanakam-app",
+            storageBucket: "jzdanakam-app.firebasestorage.app",
+            messagingSenderId: "931275974449",
+            appId: "1:931275974449:web:2fe84965b2ab974d66f218",
+            measurementId: "G-1762JX649W"
+        };
+
+        let fbApp = null, fbAuth = null, fbDb = null, currentUser = null;
+        try {
+            if (window.firebase && !firebase.apps.length) {
+                fbApp = firebase.initializeApp(firebaseConfig);
+            } else if (window.firebase && firebase.apps.length) {
+                fbApp = firebase.app();
+            }
+            if (fbApp) {
+                fbAuth = firebase.auth();
+                fbDb = firebase.firestore();
+            }
+        } catch (e) {}
+
         const BANNER_ZIKRS = [
             'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
             'سُبْحَانَ اللَّهِ الْعَظِيمِ',
@@ -1160,16 +1173,9 @@
             lightMode: false,
             tasbih: 0,
             tasbihPos: null,
-            auth: {
-                decided: false,
-                mode: 'guest',
-                value: '',
-                verified: false
-            }
+            guestAllowed: false
         };
-        let authInputMethod = 'phone';
-        let pendingOtpCode = '';
-        let pendingAuthValue = '';
+        let authMode = 'login';
         let currentCashType = 'expense';
         let currentDebtType = 'debt_given';
         let activePayingDebtId = null;
@@ -1179,89 +1185,146 @@
         let lastExternalSyncMs = 0;
         let sharedAudioCtx = null;
 
-        function setAuthMethod(method) {
-            authInputMethod = method === 'email' ? 'email' : 'phone';
-            document.getElementById('tabPhone').classList.toggle('active', authInputMethod === 'phone');
-            document.getElementById('tabEmail').classList.toggle('active', authInputMethod === 'email');
-            document.getElementById('authPhoneBox').style.display = authInputMethod === 'phone' ? 'block' : 'none';
-            document.getElementById('authEmailBox').style.display = authInputMethod === 'email' ? 'block' : 'none';
-            document.getElementById('otpVerifyBox').style.display = 'none';
-            pendingOtpCode = '';
+        function setAuthTab(mode) {
+            authMode = mode === 'signup' ? 'signup' : 'login';
+            document.getElementById('tabLogin').classList.toggle('active', authMode === 'login');
+            document.getElementById('tabSignup').classList.toggle('active', authMode === 'signup');
+            document.getElementById('authSubmitBtn').textContent = authMode === 'signup'
+                ? 'دروستکردنی ئەکاونت و سەیڤکردن ✓'
+                : 'چوونەژوورەوە بە ئیمێل ✓';
+            document.getElementById('authStatusMsg').textContent = '';
         }
 
-        function sendOtpCode() {
-            const rawVal = authInputMethod === 'phone'
-                ? document.getElementById('authPhoneInput').value
-                : document.getElementById('authEmailInput').value;
-            const cleaned = toEngDigits(String(rawVal || '')).trim();
-            if (!cleaned) return;
-
-            pendingAuthValue = cleaned;
-            pendingOtpCode = String(Math.floor(100000 + Math.random() * 900000));
-            document.getElementById('otpDisplayHint').textContent = `کۆدی پشتڕاستکردنەوە: ${pendingOtpCode}`;
-            document.getElementById('otpCodeInput').value = '';
-            document.getElementById('otpVerifyBox').style.display = 'block';
-            sendNativeNotification('کۆدی پشتڕاستکردنەوەی Jzdanakam', `کۆد: ${pendingOtpCode} بۆ ${cleaned}`, 1, null, 'default', false);
+        function setAuthMsg(msg) {
+            const el = document.getElementById('authStatusMsg');
+            if (el) el.textContent = String(msg || '');
         }
 
-        function verifyOtpAndLogin() {
-            const entered = toEngDigits(document.getElementById('otpCodeInput').value).trim();
-            if (!pendingOtpCode || entered !== pendingOtpCode) return;
-
-            state.auth = {
-                decided: true,
-                mode: authInputMethod,
-                value: pendingAuthValue,
-                verified: true
-            };
-            pendingOtpCode = '';
-            pendingAuthValue = '';
-            save();
-            syncAuthGate();
-            syncZikrExternalSchedules(true);
+        async function submitEmailAuth() {
+            const email = toEngDigits(document.getElementById('authEmailInput').value).trim();
+            const pass = String(document.getElementById('authPassInput').value || '');
+            if (!email || !email.includes('@')) {
+                return setAuthMsg('تکایە ئیمێلێکی ڕاستەقینە بنووسە.');
+            }
+            if (pass.length < 6) {
+                return setAuthMsg('وشەی نهێنی دەبێت لانی کەم 6 پیت یان ژمارە بێت.');
+            }
+            if (!fbAuth) {
+                return setAuthMsg('Firebase ئامادە نییە، ئینتەرنێت بپشکنە.');
+            }
+            setAuthMsg('چاوەڕوان بە...');
+            try {
+                if (authMode === 'signup') {
+                    await fbAuth.createUserWithEmailAndPassword(email, pass);
+                    setAuthMsg('ئەکاونت بە سەرکەوتوویی دروست کرا ✓');
+                } else {
+                    await fbAuth.signInWithEmailAndPassword(email, pass);
+                    setAuthMsg('بە سەرکەوتوویی چوویتە ژوورەوە ✓');
+                }
+            } catch (err) {
+                const code = err && err.code ? String(err.code) : '';
+                if (code.includes('email-already-in-use')) {
+                    setAuthMsg('ئەم ئیمێلە پێشتر تۆمار کراوە؛ لە تابـی چوونەژوورەوە داخیل ببە.');
+                } else if (code.includes('user-not-found') || code.includes('invalid-credential')) {
+                    setAuthMsg('ئیمێل یان وشەی نهێنی هەڵەیە.');
+                } else if (code.includes('invalid-email')) {
+                    setAuthMsg('فۆرماتی ئیمێلەکە دروست نییە.');
+                } else {
+                    setAuthMsg(err && err.message ? err.message : 'هەڵەیەک لە چوونەژوورەوە ڕوویدا.');
+                }
+            }
         }
 
         function skipAuthLogin() {
-            state.auth = { decided: true, mode: 'guest', value: '', verified: false };
-            save();
+            state.guestAllowed = true;
+            persistStateRaw();
             syncAuthGate();
             syncZikrExternalSchedules(true);
         }
 
-        function logoutAccount() {
-            state.auth = { decided: false, mode: 'guest', value: '', verified: false };
-            document.getElementById('otpVerifyBox').style.display = 'none';
-            document.getElementById('otpCodeInput').value = '';
-            save();
+        function openAuthGateFromMenu() {
             closeMenuDrawer();
+            state.guestAllowed = false;
             syncAuthGate();
         }
 
-        function deleteAccountData() {
-            state.auth = { decided: false, mode: 'guest', value: '', verified: false };
-            document.getElementById('authPhoneInput').value = '';
-            document.getElementById('authEmailInput').value = '';
-            document.getElementById('otpCodeInput').value = '';
-            document.getElementById('otpVerifyBox').style.display = 'none';
-            save();
+        async function logoutAccount() {
             closeMenuDrawer();
+            if (fbAuth && currentUser) {
+                try { await fbAuth.signOut(); } catch (e) {}
+            }
+            state.guestAllowed = false;
+            persistStateRaw();
             syncAuthGate();
         }
 
         function syncAuthGate() {
             const gate = document.getElementById('authGate');
             const labelEl = document.getElementById('accountStatusLabel');
-            const auth = state.auth || { decided: false, mode: 'guest', value: '', verified: false };
-
-            if (auth.mode === 'phone' && auth.value) {
-                labelEl.textContent = `مۆبایل: ${auth.value} ${auth.verified ? '(پشتڕاستکراو)' : ''}`;
-            } else if (auth.mode === 'email' && auth.value) {
-                labelEl.textContent = `ئیمێل: ${auth.value} ${auth.verified ? '(پشتڕاستکراو)' : ''}`;
+            if (currentUser && currentUser.email) {
+                labelEl.textContent = `هەژمار: ${currentUser.email}`;
+                gate.style.display = 'none';
             } else {
-                labelEl.textContent = 'هەژمار: بەبێ چوونەژوورەوە';
+                labelEl.textContent = state.guestAllowed ? 'هەژمار: بەبێ ئەکاونت' : 'هەژمار: چاوەڕوانی چوونەژوورەوە';
+                gate.style.display = state.guestAllowed ? 'none' : 'flex';
             }
+        }
 
-            gate.style.display = auth.decided ? 'none' : 'flex';
+        function buildCloudPayload() {
+            return {
+                cashTxs: state.cashTxs,
+                debtTxs: state.debtTxs,
+                tasks: state.tasks,
+                borsa: state.borsa,
+                azkarCounts: state.azkarCounts,
+                lightMode: Boolean(state.lightMode),
+                tasbih: parseAmt(state.tasbih),
+                updatedAt: new Date().toISOString()
+            };
+        }
+
+        async function syncStateToFirestore() {
+            if (!fbDb || !currentUser || !currentUser.uid) return;
+            try {
+                await fbDb.collection('users').doc(currentUser.uid).set(buildCloudPayload(), { merge: true });
+            } catch (e) {}
+        }
+
+        async function loadStateFromFirestore(uid) {
+            if (!fbDb || !uid) return;
+            try {
+                const doc = await fbDb.collection('users').doc(uid).get();
+                if (doc.exists && doc.data()) {
+                    const d = doc.data();
+                    state = {
+                        ...state,
+                        cashTxs: Array.isArray(d.cashTxs) ? d.cashTxs : [],
+                        debtTxs: Array.isArray(d.debtTxs) ? d.debtTxs : [],
+                        tasks: Array.isArray(d.tasks) ? d.tasks : [],
+                        borsa: Array.isArray(d.borsa) && d.borsa.length ? d.borsa : JSON.parse(JSON.stringify(DEFAULT_BORSA)),
+                        azkarCounts: d.azkarCounts && typeof d.azkarCounts === 'object' ? d.azkarCounts : {},
+                        lightMode: Boolean(d.lightMode),
+                        tasbih: parseAmt(d.tasbih)
+                    };
+                    document.body.classList.toggle('light-mode', Boolean(state.lightMode));
+                    document.getElementById('themeBtn').textContent = state.lightMode ? '🌙' : '☀️';
+                    persistStateRaw();
+                    render();
+                } else {
+                    await syncStateToFirestore();
+                }
+            } catch (e) {}
+        }
+
+        if (fbAuth) {
+            fbAuth.onAuthStateChanged(async user => {
+                currentUser = user || null;
+                syncAuthGate();
+                if (currentUser && currentUser.uid) {
+                    await loadStateFromFirestore(currentUser.uid);
+                    syncZikrExternalSchedules(true);
+                }
+            });
         }
 
         function getCapLocalNotif() {
@@ -1477,6 +1540,7 @@
             try {
                 localStorage.setItem(KEY, JSON.stringify(state));
             } catch (e) {}
+            syncStateToFirestore();
         }
 
         function incrementAzkarItem(id, target, speakPhrase, e) {
@@ -1675,8 +1739,7 @@
                         debtTxs: Array.isArray(parsed.debtTxs) ? parsed.debtTxs : [],
                         tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
                         borsa: Array.isArray(parsed.borsa) && parsed.borsa.length ? parsed.borsa : JSON.parse(JSON.stringify(DEFAULT_BORSA)),
-                        azkarCounts: parsed.azkarCounts && typeof parsed.azkarCounts === 'object' ? parsed.azkarCounts : {},
-                        auth: parsed.auth && typeof parsed.auth === 'object' ? parsed.auth : state.auth
+                        azkarCounts: parsed.azkarCounts && typeof parsed.azkarCounts === 'object' ? parsed.azkarCounts : {}
                     };
                 }
             } catch (e) {}

@@ -1299,12 +1299,16 @@
             morning: [
                 './mishary_morning.mp3',
                 'mishary_morning.mp3',
-                'https://download.tvquran.com/download/TvQuran.com__Adhkar_Sabah_Mashary.mp3'
+                './35766.mp3',
+                '35766.mp3',
+                'https://server8.mp3quran.net/afs/001.mp3'
             ],
             evening: [
                 './mishary_evening.mp3',
                 'mishary_evening.mp3',
-                'https://download.tvquran.com/download/TvQuran.com__Adhkar_Masa_Mashary.mp3'
+                './35766.mp3',
+                '35766.mp3',
+                'https://server8.mp3quran.net/afs/001.mp3'
             ]
         };
 
@@ -1406,8 +1410,8 @@
             const eStatus = document.getElementById('eveningAudioStatus');
             if (mBtn) mBtn.textContent = playingGroup === 'morning' ? '⏸ وەستاندن' : '▶ پەخش';
             if (eBtn) eBtn.textContent = playingGroup === 'evening' ? '⏸ وەستاندن' : '▶ پەخش';
-            const defaultMorning = playingGroup === 'morning' ? 'خەریکە بە دەنگی شێخ مشاری پەخش دەبێت...' : 'فایلی mishary_morning.mp3 لە www دابنێ یان ئینتەرنێت بپشکنە';
-            const defaultEvening = playingGroup === 'evening' ? 'خەریکە بە دەنگی شێخ مشاری پەخش دەبێت...' : 'فایلی mishary_evening.mp3 لە www دابنێ یان ئینتەرنێت بپشکنە';
+            const defaultMorning = playingGroup === 'morning' ? 'خەریکە بە دەنگی شێخ مشاری پەخش دەبێت...' : 'ئامادە بۆ پەخشکردن';
+            const defaultEvening = playingGroup === 'evening' ? 'خەریکە بە دەنگی شێخ مشاری پەخش دەبێت...' : 'ئامادە بۆ پەخشکردن';
             if (mStatus) mStatus.textContent = (playingGroup === 'morning' && customStatus) ? customStatus : defaultMorning;
             if (eStatus) eStatus.textContent = (playingGroup === 'evening' && customStatus) ? customStatus : defaultEvening;
         }
@@ -1426,7 +1430,7 @@
         function playFromSourceList(group, sources, index = 0) {
             if (index >= sources.length) {
                 playingGroup = null;
-                updateMisharyUI('فایلی دەنگی پەخش نەبوو؛ فایلە MP3ـەکە لە www دابنێ یان ئینتەرنێت بپشکنە.');
+                updateMisharyUI('پەخشکردن سەرکەوتوو نەبوو؛ ئینتەرنێت بپشکنە یان فایلەکە لە www دابنێ.');
                 return;
             }
             if (!misharyAudio) {

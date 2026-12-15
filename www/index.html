@@ -1297,14 +1297,14 @@
 
         const MISHARY_AUDIO_SOURCES = {
             morning: [
+                './mishary_morning.mp3',
                 'mishary_morning.mp3',
-                'https://download.tvquran.com/download/TvQuran.com__Adhkar_Sabah_Mashary.mp3',
-                'https://server8.mp3quran.net/afs/azkar/morning.mp3'
+                'https://download.tvquran.com/download/TvQuran.com__Adhkar_Sabah_Mashary.mp3'
             ],
             evening: [
+                './mishary_evening.mp3',
                 'mishary_evening.mp3',
-                'https://download.tvquran.com/download/TvQuran.com__Adhkar_Masa_Mashary.mp3',
-                'https://server8.mp3quran.net/afs/azkar/evening.mp3'
+                'https://download.tvquran.com/download/TvQuran.com__Adhkar_Masa_Mashary.mp3'
             ]
         };
 
@@ -1399,15 +1399,17 @@
         let misharyAudio = null;
         let playingGroup = null;
 
-        function updateMisharyUI() {
+        function updateMisharyUI(customStatus = null) {
             const mBtn = document.getElementById('morningPlayBtn');
             const eBtn = document.getElementById('eveningPlayBtn');
             const mStatus = document.getElementById('morningAudioStatus');
             const eStatus = document.getElementById('eveningAudioStatus');
             if (mBtn) mBtn.textContent = playingGroup === 'morning' ? '⏸ وەستاندن' : '▶ پەخش';
             if (eBtn) eBtn.textContent = playingGroup === 'evening' ? '⏸ وەستاندن' : '▶ پەخش';
-            if (mStatus) mStatus.textContent = playingGroup === 'morning' ? 'خەریکە بە دەنگی شێخ مشاری پەخش دەبێت...' : 'ئامادە بۆ پەخشکردن';
-            if (eStatus) eStatus.textContent = playingGroup === 'evening' ? 'خەریکە بە دەنگی شێخ مشاری پەخش دەبێت...' : 'ئامادە بۆ پەخشکردن';
+            const defaultMorning = playingGroup === 'morning' ? 'خەریکە بە دەنگی شێخ مشاری پەخش دەبێت...' : 'فایلی mishary_morning.mp3 لە www دابنێ یان ئینتەرنێت بپشکنە';
+            const defaultEvening = playingGroup === 'evening' ? 'خەریکە بە دەنگی شێخ مشاری پەخش دەبێت...' : 'فایلی mishary_evening.mp3 لە www دابنێ یان ئینتەرنێت بپشکنە';
+            if (mStatus) mStatus.textContent = (playingGroup === 'morning' && customStatus) ? customStatus : defaultMorning;
+            if (eStatus) eStatus.textContent = (playingGroup === 'evening' && customStatus) ? customStatus : defaultEvening;
         }
 
         function stopMisharyRecitation() {
@@ -1424,9 +1426,7 @@
         function playFromSourceList(group, sources, index = 0) {
             if (index >= sources.length) {
                 playingGroup = null;
-                updateMisharyUI();
-                const statusEl = document.getElementById(group === 'evening' ? 'eveningAudioStatus' : 'morningAudioStatus');
-                if (statusEl) statusEl.textContent = 'فایلی دەنگی پەخش نەبوو؛ ئینتەرنێت یان فایلی دەنگی بپشکنە.';
+                updateMisharyUI('فایلی دەنگی پەخش نەبوو؛ فایلە MP3ـەکە لە www دابنێ یان ئینتەرنێت بپشکنە.');
                 return;
             }
             if (!misharyAudio) {

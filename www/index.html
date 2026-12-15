@@ -95,7 +95,7 @@
             z-index: 10500;
             background: var(--bg-body);
             background-color: var(--bg-solid);
-            display: flex;
+            display: none;
             align-items: center;
             justify-content: center;
             padding: 18px;
@@ -302,6 +302,18 @@
             font-size: 12px;
         }
 
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 13px;
+            margin-bottom: 9px;
+            background: var(--input-bg);
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            gap: 10px;
+        }
+
         #receiptModal, #restoreModal, #payDebtModal {
             position: fixed;
             inset: 0;
@@ -476,6 +488,31 @@
             gap: 8px;
         }
 
+        .mishary-bar {
+            background: var(--input-bg);
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mishary-title {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .mishary-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
         .type-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
         .type-pill {
             padding: 10px 12px;
@@ -558,17 +595,6 @@
             cursor: pointer;
         }
 
-        .btn-danger-mini {
-            padding: 8px 10px;
-            border-radius: 11px;
-            border: 1px solid rgba(244, 63, 94, 0.35);
-            background: var(--danger-bg);
-            color: var(--danger);
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
         .totals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .total-box { padding: 13px; border-radius: 16px; border: 1px solid var(--border); }
         .total-box.d-giv { background: var(--blue-bg); }
@@ -606,6 +632,12 @@
         .azkar-card-item.completed {
             border-color: var(--success);
             background: var(--success-bg);
+        }
+
+        .azkar-card-item.completed .azkar-arabic-text,
+        .azkar-card-item.completed .azkar-title-line,
+        .azkar-card-item.completed .azkar-rule-note {
+            text-decoration: line-through;
         }
 
         .azkar-arabic-text {
@@ -892,8 +924,8 @@
                 <span>🎮 یاری</span>
                 <span>›</span>
             </button>
-            <button class="menu-item" data-sec="backup" onclick="selectMenuSection('backup', this)">
-                <span>💾 باکئەپ (جیا لە قەرز و خەرجی)</span>
+            <button class="menu-item" data-sec="settings" onclick="selectMenuSection('settings', this)">
+                <span>⚙️ ستینگ</span>
                 <span>›</span>
             </button>
         </div>
@@ -955,7 +987,6 @@
                 <span style="direction:ltr;">Jzdanakam</span>
             </div>
             <div class="header-actions">
-                <button class="icon-pill" id="themeBtn">☀️</button>
                 <div class="date-pill" id="todayDate"></div>
                 <button class="icon-pill" id="openMenuTopBtn" title="بەشەکان">☰</button>
             </div>
@@ -1076,6 +1107,16 @@
                     <span>🌅 زکری بەیانیان</span>
                     <button type="button" class="btn-outline-mini" style="padding:6px 10px;" onclick="resetAzkarGroup('morning')">سفرکردنەوە ↺</button>
                 </div>
+                <div class="mishary-bar">
+                    <div>
+                        <div class="mishary-title">🎙️ دەنگی شێخ مشاری ڕاشد عەفاسی — زکری بەیانیان</div>
+                        <div class="mishary-sub" id="morningAudioStatus">ئامادە بۆ پەخشکردن</div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" class="btn-mini" id="morningPlayBtn" onclick="toggleMisharyRecitation('morning')">▶ پەخش</button>
+                        <button type="button" class="btn-outline-mini" onclick="stopMisharyRecitation()">⏹ ڕاگرتن</button>
+                    </div>
+                </div>
                 <div class="tx-sub" style="margin-bottom:10px;">
                     کاتی سوننەت: دوای نوێژی بەیانی تا خۆرهەڵاتن. لەسەر هەر زیکرێک دابگرە تا تەسبیحی خۆی ژمارەکەی بژمێرێت.
                 </div>
@@ -1088,6 +1129,16 @@
                 <div class="card-header">
                     <span>🌇 زکری ئێواران</span>
                     <button type="button" class="btn-outline-mini" style="padding:6px 10px;" onclick="resetAzkarGroup('evening')">سفرکردنەوە ↺</button>
+                </div>
+                <div class="mishary-bar">
+                    <div>
+                        <div class="mishary-title">🎙️ دەنگی شێخ مشاری ڕاشد عەفاسی — زکری ئێواران</div>
+                        <div class="mishary-sub" id="eveningAudioStatus">ئامادە بۆ پەخشکردن</div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" class="btn-mini" id="eveningPlayBtn" onclick="toggleMisharyRecitation('evening')">▶ پەخش</button>
+                        <button type="button" class="btn-outline-mini" onclick="stopMisharyRecitation()">⏹ ڕاگرتن</button>
+                    </div>
                 </div>
                 <div class="tx-sub" style="margin-bottom:10px;">
                     کاتی سوننەت: دوای نوێژی عەسر تا خۆرئاوابوون. لەسەر هەر زیکرێک دابگرە تا تەسبیحی خۆی ژمارەکەی بژمێرێت.
@@ -1194,16 +1245,47 @@
             </div>
         </div>
 
-        <div id="sec-backup" class="section-panel">
+        <div id="sec-settings" class="section-panel">
+            <div class="card">
+                <div class="card-header">⚙️ ستینگ و ڕێکخستنەکان</div>
+
+                <div class="setting-row">
+                    <div>
+                        <div class="tx-name">مۆدی ڕووناک و تاریک</div>
+                        <div class="tx-sub" id="themeModeDesc">ئێستا: دۆخی تاریک</div>
+                    </div>
+                    <button type="button" class="btn-outline-mini" id="settingsThemeBtn" onclick="toggleTheme()">☀️ گۆڕین</button>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <div class="tx-name">نۆتیفیکەیشنی iOS و زیکری خشتەبەند</div>
+                        <div class="tx-sub" id="notifPermDesc">پشکنین و داواکردنی ڕێگەپێدانی Allow</div>
+                    </div>
+                    <button type="button" class="btn-mini" onclick="requestNotifPerm()">چالاککردن</button>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <div class="tx-name">هەژماری Firebase</div>
+                        <div class="tx-sub" id="settingsAccountDesc">بەبێ چوونەژوورەوە</div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" class="btn-outline-mini" onclick="openAuthGateFromMenu()">گۆڕین</button>
+                        <button type="button" class="btn-outline-mini" onclick="logoutAccount()">دەرچوون</button>
+                    </div>
+                </div>
+            </div>
+
             <div class="card">
                 <div class="card-header">💾 باکئەپ و هێنانەوە (جیاکردنەوەی قەرز و خەرجی)</div>
                 <div class="tx-sub" style="margin-bottom:10px;">
                     لەم باکئەپەدا خەرجی/داهات (`cashTxs`) و قەرزەکان (`debtTxs`) بە جیا هەڵدەگیرێن تا هەرگیز تێکەڵ نەبن.
                 </div>
                 <div class="row-3" style="margin-bottom:0;">
-                    <button type="button" class="btn-outline-mini" onclick="downloadBackupFile()">💾 داگرتنی باکئەپ</button>
-                    <button type="button" class="btn-outline-mini" onclick="exportBackup()">📥 کۆپیکردنی باکئەپ</button>
-                    <button type="button" class="btn-save" style="padding:10px; font-size:12px;" onclick="openRestoreModal()">📤 هێنانەوەی باکئەپ</button>
+                    <button type="button" class="btn-outline-mini" onclick="downloadBackupFile()">💾 داگرتن</button>
+                    <button type="button" class="btn-outline-mini" onclick="exportBackup()">📥 کۆپی</button>
+                    <button type="button" class="btn-save" style="padding:10px; font-size:12px;" onclick="openRestoreModal()">📤 هێنانەوە</button>
                 </div>
             </div>
         </div>
@@ -1212,6 +1294,19 @@
     <script>
         const KEY = 'jzdanakam_v2026_firebase_cloud_v1';
         const ZIKR_SOUND_FILE = 'mishary_zikr.caf';
+
+        const MISHARY_AUDIO_SOURCES = {
+            morning: [
+                'mishary_morning.mp3',
+                'https://download.tvquran.com/download/TvQuran.com__Adhkar_Sabah_Mashary.mp3',
+                'https://server8.mp3quran.net/afs/azkar/morning.mp3'
+            ],
+            evening: [
+                'mishary_evening.mp3',
+                'https://download.tvquran.com/download/TvQuran.com__Adhkar_Masa_Mashary.mp3',
+                'https://server8.mp3quran.net/afs/azkar/evening.mp3'
+            ]
+        };
 
         const firebaseConfig = {
             apiKey: "AIzaSyDDYYCVFtGqB6kRfH9z0XnStYsR4okc7uA",
@@ -1287,7 +1382,10 @@
             lightMode: false,
             tasbih: 0,
             tasbihPos: null,
-            guestAllowed: false
+            guestAllowed: false,
+            hasSignedInBefore: false,
+            savedEmail: '',
+            notifPromptAsked: false
         };
         let authMode = 'login';
         let currentCashType = 'expense';
@@ -1298,6 +1396,82 @@
         let lastDateISO = '';
         let lastExternalSyncMs = 0;
         let sharedAudioCtx = null;
+        let misharyAudio = null;
+        let playingGroup = null;
+
+        function updateMisharyUI() {
+            const mBtn = document.getElementById('morningPlayBtn');
+            const eBtn = document.getElementById('eveningPlayBtn');
+            const mStatus = document.getElementById('morningAudioStatus');
+            const eStatus = document.getElementById('eveningAudioStatus');
+            if (mBtn) mBtn.textContent = playingGroup === 'morning' ? '⏸ وەستاندن' : '▶ پەخش';
+            if (eBtn) eBtn.textContent = playingGroup === 'evening' ? '⏸ وەستاندن' : '▶ پەخش';
+            if (mStatus) mStatus.textContent = playingGroup === 'morning' ? 'خەریکە بە دەنگی شێخ مشاری پەخش دەبێت...' : 'ئامادە بۆ پەخشکردن';
+            if (eStatus) eStatus.textContent = playingGroup === 'evening' ? 'خەریکە بە دەنگی شێخ مشاری پەخش دەبێت...' : 'ئامادە بۆ پەخشکردن';
+        }
+
+        function stopMisharyRecitation() {
+            if (misharyAudio) {
+                try {
+                    misharyAudio.pause();
+                    misharyAudio.currentTime = 0;
+                } catch (e) {}
+            }
+            playingGroup = null;
+            updateMisharyUI();
+        }
+
+        function playFromSourceList(group, sources, index = 0) {
+            if (index >= sources.length) {
+                playingGroup = null;
+                updateMisharyUI();
+                const statusEl = document.getElementById(group === 'evening' ? 'eveningAudioStatus' : 'morningAudioStatus');
+                if (statusEl) statusEl.textContent = 'فایلی دەنگی پەخش نەبوو؛ ئینتەرنێت یان فایلی دەنگی بپشکنە.';
+                return;
+            }
+            if (!misharyAudio) {
+                misharyAudio = new Audio();
+            }
+            misharyAudio.onerror = () => {
+                if (playingGroup === group) {
+                    playFromSourceList(group, sources, index + 1);
+                }
+            };
+            misharyAudio.onended = () => {
+                if (playingGroup === group) {
+                    playingGroup = null;
+                    updateMisharyUI();
+                }
+            };
+            try {
+                misharyAudio.src = sources[index];
+                misharyAudio.currentTime = 0;
+                const p = misharyAudio.play();
+                if (p && typeof p.catch === 'function') {
+                    p.catch(() => {
+                        if (playingGroup === group) {
+                            playFromSourceList(group, sources, index + 1);
+                        }
+                    });
+                }
+            } catch (e) {
+                playFromSourceList(group, sources, index + 1);
+            }
+        }
+
+        function toggleMisharyRecitation(group) {
+            const targetGroup = group === 'evening' ? 'evening' : 'morning';
+            if (playingGroup === targetGroup && misharyAudio && !misharyAudio.paused) {
+                misharyAudio.pause();
+                playingGroup = null;
+                updateMisharyUI();
+                return;
+            }
+            playingGroup = targetGroup;
+            updateMisharyUI();
+            const list = MISHARY_AUDIO_SOURCES[targetGroup] || [];
+            playFromSourceList(targetGroup, list, 0);
+        }
 
         function setAuthTab(mode) {
             authMode = mode === 'signup' ? 'signup' : 'login';
@@ -1330,9 +1504,15 @@
             try {
                 if (authMode === 'signup') {
                     await fbAuth.createUserWithEmailAndPassword(email, pass);
+                    state.hasSignedInBefore = true;
+                    state.savedEmail = email;
+                    persistStateRaw();
                     setAuthMsg('ئەکاونت بە سەرکەوتوویی دروست کرا ✓');
                 } else {
                     await fbAuth.signInWithEmailAndPassword(email, pass);
+                    state.hasSignedInBefore = true;
+                    state.savedEmail = email;
+                    persistStateRaw();
                     setAuthMsg('بە سەرکەوتوویی چوویتە ژوورەوە ✓');
                 }
             } catch (err) {
@@ -1353,13 +1533,15 @@
             state.guestAllowed = true;
             persistStateRaw();
             syncAuthGate();
+            promptFirstLaunchIOSNotif();
             syncZikrExternalSchedules(true);
         }
 
         function openAuthGateFromMenu() {
             closeMenuDrawer();
             state.guestAllowed = false;
-            syncAuthGate();
+            state.hasSignedInBefore = false;
+            document.getElementById('authGate').style.display = 'flex';
         }
 
         async function logoutAccount() {
@@ -1368,20 +1550,41 @@
                 try { await fbAuth.signOut(); } catch (e) {}
             }
             state.guestAllowed = false;
+            state.hasSignedInBefore = false;
+            state.savedEmail = '';
             persistStateRaw();
+            document.getElementById('authGate').style.display = 'flex';
             syncAuthGate();
+        }
+
+        function updateSettingsLabels() {
+            const themeDesc = document.getElementById('themeModeDesc');
+            const themeBtn = document.getElementById('settingsThemeBtn');
+            const accDesc = document.getElementById('settingsAccountDesc');
+            const accMenu = document.getElementById('accountStatusLabel');
+            const currentAccText = (currentUser && currentUser.email)
+                ? `هەژمار: ${currentUser.email}`
+                : (state.hasSignedInBefore ? (state.savedEmail ? `هەژمار: ${state.savedEmail}` : 'هەژمار: چالاک') : (state.guestAllowed ? 'هەژمار: بەبێ ئەکاونت' : 'هەژمار: چاوەڕوانی چوونەژوورەوە'));
+            if (accMenu) accMenu.textContent = currentAccText;
+            if (accDesc) accDesc.textContent = currentAccText;
+            if (themeDesc) themeDesc.textContent = state.lightMode ? 'ئێستا: دۆخی ڕووناک' : 'ئێستا: دۆخی تاریک';
+            if (themeBtn) themeBtn.textContent = state.lightMode ? '🌙 تاریک' : '☀️ ڕووناک';
         }
 
         function syncAuthGate() {
             const gate = document.getElementById('authGate');
-            const labelEl = document.getElementById('accountStatusLabel');
             if (currentUser && currentUser.email) {
-                labelEl.textContent = `هەژمار: ${currentUser.email}`;
+                state.hasSignedInBefore = true;
+                state.savedEmail = currentUser.email;
+                gate.style.display = 'none';
+            } else if (state.hasSignedInBefore) {
+                gate.style.display = 'none';
+            } else if (state.guestAllowed) {
                 gate.style.display = 'none';
             } else {
-                labelEl.textContent = state.guestAllowed ? 'هەژمار: بەبێ ئەکاونت' : 'هەژمار: چاوەڕوانی چوونەژوورەوە';
-                gate.style.display = state.guestAllowed ? 'none' : 'flex';
+                gate.style.display = 'flex';
             }
+            updateSettingsLabels();
         }
 
         function buildCloudPayload() {
@@ -1418,10 +1621,12 @@
                         borsa: Array.isArray(d.borsa) && d.borsa.length ? d.borsa : JSON.parse(JSON.stringify(DEFAULT_BORSA)),
                         azkarCounts: d.azkarCounts && typeof d.azkarCounts === 'object' ? d.azkarCounts : {},
                         lightMode: Boolean(d.lightMode),
-                        tasbih: parseAmt(d.tasbih)
+                        tasbih: parseAmt(d.tasbih),
+                        hasSignedInBefore: true,
+                        savedEmail: (currentUser && currentUser.email) || state.savedEmail || ''
                     };
                     document.body.classList.toggle('light-mode', Boolean(state.lightMode));
-                    document.getElementById('themeBtn').textContent = state.lightMode ? '🌙' : '☀️';
+                    updateSettingsLabels();
                     persistStateRaw();
                     render();
                 } else {
@@ -1436,6 +1641,7 @@
                 syncAuthGate();
                 if (currentUser && currentUser.uid) {
                     await loadStateFromFirestore(currentUser.uid);
+                    promptFirstLaunchIOSNotif();
                     syncZikrExternalSchedules(true);
                 }
             });
@@ -1445,6 +1651,22 @@
             return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications
                 ? window.Capacitor.Plugins.LocalNotifications
                 : null;
+        }
+
+        async function promptFirstLaunchIOSNotif() {
+            if (state.notifPromptAsked) return;
+            state.notifPromptAsked = true;
+            persistStateRaw();
+            const capNotif = getCapLocalNotif();
+            if (capNotif && typeof capNotif.requestPermissions === 'function') {
+                try {
+                    const res = await capNotif.requestPermissions();
+                    const permDesc = document.getElementById('notifPermDesc');
+                    if (permDesc && res && res.display) {
+                        permDesc.textContent = `دۆخی مۆڵەت: ${res.display}`;
+                    }
+                } catch (e) {}
+            }
         }
 
         function toEngDigits(s) {
@@ -1477,20 +1699,6 @@
                 sharedAudioCtx.resume().catch(() => {});
             }
             return sharedAudioCtx;
-        }
-
-        function speakZikrVoice(textToSpeak) {
-            if (document.hidden) return;
-            const phrase = String(textToSpeak || '').trim();
-            if (!phrase || !('speechSynthesis' in window)) return;
-            try {
-                window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(phrase);
-                utter.lang = 'ar-SA';
-                utter.rate = 0.94;
-                utter.pitch = 1.0;
-                window.speechSynthesis.speak(utter);
-            } catch (e) {}
         }
 
         function playSmoothTasbihTone(isReset = false) {
@@ -1559,12 +1767,9 @@
             } catch (e) {}
         }
 
-        function sendNativeNotification(title, body, delaySec = 1, customId = null, soundFile = 'default', allowSpeech = false) {
+        function sendNativeNotification(title, body, delaySec = 1, customId = null, soundFile = 'default') {
             if (!document.hidden) {
                 playPleasantAlarmMelody();
-                if (allowSpeech && body) {
-                    speakZikrVoice(body);
-                }
             }
             triggerHaptic([50, 35, 50]);
             scheduleNativeLocalNotif(title, body, delaySec, customId, soundFile);
@@ -1593,13 +1798,21 @@
         }
 
         async function requestNotifPerm() {
+            state.notifPromptAsked = true;
+            persistStateRaw();
             const capNotif = getCapLocalNotif();
             if (capNotif && typeof capNotif.requestPermissions === 'function') {
-                await capNotif.requestPermissions().catch(() => {});
+                try {
+                    const res = await capNotif.requestPermissions();
+                    const permDesc = document.getElementById('notifPermDesc');
+                    if (permDesc && res && res.display) {
+                        permDesc.textContent = `دۆخی مۆڵەت: ${res.display}`;
+                    }
+                } catch (e) {}
             }
             await syncZikrExternalSchedules(true);
             const activeZikr = BANNER_ZIKRS[zikrIdx % BANNER_ZIKRS.length];
-            sendNativeNotification('زیکر و نۆتیفیکەیشنی دەرەکی', activeZikr, 1, 709999, ZIKR_SOUND_FILE, false);
+            sendNativeNotification('زیکر و نۆتیفیکەیشنی دەرەکی', activeZikr, 1, 709999, ZIKR_SOUND_FILE);
         }
 
         function openMenuDrawer() {
@@ -1611,6 +1824,9 @@
         }
 
         function selectMenuSection(secName, btn) {
+            if (activeSection !== secName && (activeSection === 'morning_azkar' || activeSection === 'evening_azkar')) {
+                stopMisharyRecitation();
+            }
             activeSection = secName;
             document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
             const panel = document.getElementById('sec-' + secName);
@@ -1628,8 +1844,9 @@
                 clearInterval(catcherTimer);
                 catcherTimer = null;
             }
-            if (secName === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS);
-            if (secName === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS);
+            if (secName === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS, 'morning');
+            if (secName === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS, 'evening');
+            if (secName === 'settings') updateSettingsLabels();
         }
 
         function nextZikr() {
@@ -1646,7 +1863,7 @@
             zikrIdx = (zikrIdx + 1) % BANNER_ZIKRS.length;
             const zikrEl = document.getElementById('zikrText');
             if (zikrEl) zikrEl.textContent = z;
-            sendNativeNotification('زیکری ٥ خولەک - Jzdanakam', z, 1, 709997, ZIKR_SOUND_FILE, false);
+            sendNativeNotification('زیکری ٥ خولەک - Jzdanakam', z, 1, 709997, ZIKR_SOUND_FILE);
             syncZikrExternalSchedules(true);
         }
 
@@ -1657,7 +1874,7 @@
             syncStateToFirestore();
         }
 
-        function incrementAzkarItem(id, target, speakPhrase, e) {
+        function incrementAzkarItem(id, target, group, e) {
             if (e) e.stopPropagation();
             if (!state.azkarCounts || typeof state.azkarCounts !== 'object') {
                 state.azkarCounts = {};
@@ -1666,10 +1883,9 @@
             state.azkarCounts[id] = nextVal;
             playSmoothTasbihTone(false);
             triggerHaptic(nextVal === target ? [25, 20, 25] : 16);
-            if (speakPhrase) speakZikrVoice(speakPhrase);
             persistStateRaw();
-            if (activeSection === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS);
-            if (activeSection === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS);
+            if (activeSection === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS, 'morning');
+            if (activeSection === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS, 'evening');
         }
 
         function resetAzkarItem(id, e) {
@@ -1681,8 +1897,8 @@
             playSmoothTasbihTone(true);
             triggerHaptic(15);
             persistStateRaw();
-            if (activeSection === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS);
-            if (activeSection === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS);
+            if (activeSection === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS, 'morning');
+            if (activeSection === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS, 'evening');
         }
 
         function resetAzkarGroup(group) {
@@ -1696,33 +1912,33 @@
             playSmoothTasbihTone(true);
             triggerHaptic([20, 20, 20]);
             persistStateRaw();
-            if (group === 'evening') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS);
-            else renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS);
+            if (group === 'evening') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS, 'evening');
+            else renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS, 'morning');
         }
 
-        function renderAzkarList(containerId, items) {
+        function renderAzkarList(containerId, items, group) {
             const box = document.getElementById(containerId);
             if (!box) return;
             const counts = state.azkarCounts && typeof state.azkarCounts === 'object' ? state.azkarCounts : {};
             box.innerHTML = items.map(item => {
                 const cur = parseAmt(counts[item.id]);
                 const done = cur >= item.target;
-                const safeSpeak = String(item.arabicText || item.title || '').replace(/'/g, "\\'");
                 return `
-                    <div class="azkar-card-item ${done ? 'completed' : ''}" onclick="incrementAzkarItem('${item.id}', ${item.target}, '${safeSpeak}', event)">
+                    <div class="azkar-card-item ${done ? 'completed' : ''}" onclick="incrementAzkarItem('${item.id}', ${item.target}, '${group}', event)">
                         <div class="azkar-arabic-text">${item.arabicText}</div>
                         <div class="azkar-title-line">${item.title}</div>
                         <div class="azkar-rule-note">${item.rule}</div>
                         <div class="azkar-footer">
                             <span class="azkar-counter-pill">${cur} / ${item.target} ${done ? '✓' : ''}</span>
                             <div style="display:flex; gap:6px;">
-                                <button type="button" class="btn-outline-mini" onclick="event.stopPropagation(); speakZikrVoice('${safeSpeak}')">🔊 دەنگ</button>
+                                <button type="button" class="btn-outline-mini" onclick="event.stopPropagation(); toggleMisharyRecitation('${group}')">🎙️ مشاری</button>
                                 <button type="button" class="btn-outline-mini" onclick="resetAzkarItem('${item.id}', event)">↺</button>
                             </div>
                         </div>
                     </div>
                 `;
             }).join('');
+            updateMisharyUI();
         }
 
         function applyTasbihPos() {
@@ -1794,11 +2010,6 @@
             openMenuDrawer();
         }, { passive: false });
 
-        document.getElementById('themeBtn').addEventListener('pointerdown', e => {
-            e.preventDefault();
-            toggleTheme();
-        }, { passive: false });
-
         document.getElementById('zikrBannerBtn').addEventListener('pointerdown', e => {
             e.preventDefault();
             nextZikr();
@@ -1815,6 +2026,8 @@
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) {
                 onScreenWakeOrReturn();
+            } else {
+                stopMisharyRecitation();
             }
         });
 
@@ -1858,7 +2071,6 @@
                 }
             } catch (e) {}
             document.body.classList.toggle('light-mode', Boolean(state.lightMode));
-            document.getElementById('themeBtn').textContent = state.lightMode ? '🌙' : '☀️';
             document.getElementById('zikrText').textContent = BANNER_ZIKRS[zikrIdx % BANNER_ZIKRS.length];
             applyTasbihPos();
             syncDailyDate(true);
@@ -1874,7 +2086,7 @@
         function toggleTheme() {
             state.lightMode = !state.lightMode;
             document.body.classList.toggle('light-mode', state.lightMode);
-            document.getElementById('themeBtn').textContent = state.lightMode ? '🌙' : '☀️';
+            updateSettingsLabels();
             persistStateRaw();
         }
 
@@ -2037,7 +2249,7 @@
 
             const targetMs = new Date(`${date}T${time}:00`).getTime();
             const diffSec = Math.max(1, Math.floor((targetMs - Date.now()) / 1000));
-            sendNativeNotification('ئەرک - ' + title, `${date} لە کات ${time}`, diffSec, null, 'default', false);
+            sendNativeNotification('ئەرک - ' + title, `${date} لە کات ${time}`, diffSec, null, 'default');
             syncZikrExternalSchedules(true);
         }
 
@@ -2048,7 +2260,7 @@
 
         function triggerTaskLockNow(id) {
             const t = state.tasks.find(x => x.id === id);
-            if (t) sendNativeNotification(t.title, `بەروار: ${t.date} • کات: ${t.time}`, 1, null, 'default', false);
+            if (t) sendNativeNotification(t.title, `بەروار: ${t.date} • کات: ${t.time}`, 1, null, 'default');
         }
 
         function delTask(id) {
@@ -2090,7 +2302,7 @@
                             return item;
                         });
                         save();
-                        sendNativeNotification('بۆرسەی جیهانی', 'نرخی دراوە جیهانییەکان نوێ کرانەوە ✓', 1, null, 'default', false);
+                        sendNativeNotification('بۆرسەی جیهانی', 'نرخی دراوە جیهانییەکان نوێ کرانەوە ✓', 1, null, 'default');
                     }
                 }
             } catch (e) {}
@@ -2316,7 +2528,7 @@
 
                 save();
                 closeRestoreModal();
-                sendNativeNotification('هێنانەوەی باکئەپ', `خەرجی/داهات: ${restoredCash.length} • قەرز: ${restoredDebts.length} ✓`, 1, null, 'default', false);
+                sendNativeNotification('هێنانەوەی باکئەپ', `خەرجی/داهات: ${restoredCash.length} • قەرز: ${restoredDebts.length} ✓`, 1, null, 'default');
             } catch (err) {
                 alert('دەق یان فایلی باکئەپەکە دروست نییە.');
             }
@@ -2418,8 +2630,9 @@
 
         function render() {
             document.getElementById('tasbihCount').textContent = state.tasbih || 0;
-            if (activeSection === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS);
-            if (activeSection === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS);
+            updateSettingsLabels();
+            if (activeSection === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS, 'morning');
+            if (activeSection === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS, 'evening');
 
             let iqd = 0, usd = 0, gIQD = 0, gUSD = 0, tIQD = 0, tUSD = 0;
 
@@ -2535,6 +2748,9 @@
         load();
         initMemoryGame();
         init2048Game();
+        if (state.hasSignedInBefore || state.guestAllowed) {
+            promptFirstLaunchIOSNotif();
+        }
         syncZikrExternalSchedules(true);
         setInterval(() => syncDailyDate(false), 60000);
         setInterval(sendPeriodicZikrNative, 5 * 60 * 1000);
@@ -2547,7 +2763,7 @@
                 if (!t.done && !t.notified && t.date === curDate && t.time && t.time <= curTime) {
                     t.notified = true;
                     save();
-                    sendNativeNotification(t.title, `کاتی ئەرکەکەت هاتووە (${t.time})`, 1, null, 'default', false);
+                    sendNativeNotification(t.title, `کاتی ئەرکەکەت هاتووە (${t.time})`, 1, null, 'default');
                     break;
                 }
             }

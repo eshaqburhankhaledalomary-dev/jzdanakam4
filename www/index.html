@@ -80,12 +80,12 @@
             -webkit-overflow-scrolling: touch;
         }
 
-        button, .type-pill, .menu-item, .zikr-banner, .dir-btn, .game-tab-btn, .mem-card, .azkar-card-item {
+        button, .type-pill, .menu-item, .dir-btn, .game-tab-btn, .mem-card {
             touch-action: manipulation;
             transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
         }
 
-        button:active, .type-pill:active, .menu-item:active, .zikr-banner:active, .dir-btn:active, .game-tab-btn:active, .mem-card:active {
+        button:active, .type-pill:active, .menu-item:active, .dir-btn:active, .game-tab-btn:active, .mem-card:active {
             transform: scale(0.985);
         }
 
@@ -189,63 +189,6 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-        }
-
-        #floatingTasbih {
-            position: fixed;
-            bottom: calc(22px + env(safe-area-inset-bottom));
-            left: 16px;
-            width: 66px;
-            height: 66px;
-            border-radius: 22px;
-            background: linear-gradient(145deg, #4f46e5 0%, #7c3aed 55%, #0284c7 100%);
-            border: 1.5px solid rgba(255, 255, 255, 0.55);
-            box-shadow: 0 12px 24px rgba(79, 70, 229, 0.38);
-            color: #ffffff;
-            z-index: 9500;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: grab;
-            touch-action: none;
-            will-change: transform, left, top;
-        }
-
-        .ft-count {
-            font-size: 17px;
-            font-weight: 900;
-            line-height: 1.05;
-            pointer-events: none;
-            direction: ltr;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .ft-lbl {
-            font-size: 9.5px;
-            font-weight: 800;
-            margin-top: 2px;
-            pointer-events: none;
-            opacity: 0.95;
-        }
-
-        .ft-reset {
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            width: 22px;
-            height: 22px;
-            border-radius: 8px;
-            background: #0f172a;
-            color: #fbbf24;
-            border: 1px solid rgba(251, 191, 36, 0.7);
-            font-size: 11px;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            touch-action: manipulation;
         }
 
         #menuDrawer {
@@ -420,24 +363,6 @@
             font-variant-numeric: tabular-nums;
         }
 
-        .zikr-banner {
-            background: rgba(15, 23, 42, 0.32);
-            border: 1px solid rgba(254, 240, 138, 0.28);
-            border-radius: 16px;
-            padding: 10px 12px;
-            text-align: center;
-            cursor: pointer;
-            margin-bottom: 12px;
-            backdrop-filter: blur(8px);
-        }
-
-        .zikr-text {
-            font-size: 14px;
-            font-weight: 800;
-            color: #fef9c3;
-            letter-spacing: 0.2px;
-        }
-
         .wallet-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -486,31 +411,6 @@
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-        }
-
-        .mishary-bar {
-            background: var(--input-bg);
-            border: 1px solid var(--border-strong);
-            border-radius: 16px;
-            padding: 12px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .mishary-title {
-            font-size: 12.5px;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .mishary-sub {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-top: 2px;
         }
 
         .type-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
@@ -651,82 +551,6 @@
             border-radius: 12px;
             display: block;
             margin-bottom: 8px;
-        }
-
-        .azkar-card-item {
-            background: var(--input-bg);
-            border: 1px solid var(--border-strong);
-            border-radius: 18px;
-            padding: 13px 14px;
-            margin-bottom: 10px;
-            cursor: pointer;
-        }
-
-        .azkar-card-item.completed {
-            border-color: var(--success);
-            background: var(--success-bg);
-        }
-
-        .azkar-card-item.completed .azkar-arabic-text,
-        .azkar-card-item.completed .azkar-title-line,
-        .azkar-card-item.completed .azkar-rule-note {
-            text-decoration: line-through;
-        }
-
-        .azkar-arabic-text {
-            font-size: 16.5px;
-            font-weight: 900;
-            color: var(--gold);
-            line-height: 1.7;
-            margin-bottom: 4px;
-        }
-
-        body.light-mode .azkar-arabic-text {
-            color: #b45309;
-        }
-
-        .azkar-title-line {
-            font-size: 13.5px;
-            font-weight: 800;
-            color: var(--text-main);
-            line-height: 1.45;
-        }
-
-        .azkar-rule-note {
-            font-size: 11.5px;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-
-        .azkar-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-top: 10px;
-            flex-wrap: wrap;
-        }
-
-        .azkar-counter-pill {
-            padding: 6px 13px;
-            border-radius: 12px;
-            border: 1px solid rgba(245, 158, 11, 0.45);
-            background: var(--gold-bg);
-            color: var(--gold);
-            font-size: 13.5px;
-            font-weight: 900;
-            direction: ltr;
-            font-variant-numeric: tabular-nums;
-        }
-
-        body.light-mode .azkar-counter-pill {
-            color: #b45309;
-        }
-
-        .azkar-card-item.completed .azkar-counter-pill {
-            border-color: var(--success);
-            background: rgba(16, 185, 129, 0.2);
-            color: var(--success);
         }
 
         .debt-main-line {
@@ -898,12 +722,6 @@
         </div>
     </div>
 
-    <div id="floatingTasbih">
-        <button class="ft-reset" id="ftResetBtn" title="سفرکردنەوە">↺</button>
-        <div class="ft-count" id="tasbihCount">0</div>
-        <div class="ft-lbl">📿 تەسبیح</div>
-    </div>
-
     <div id="menuDrawer" onclick="if(event.target===this) closeMenuDrawer()">
         <div class="menu-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -937,16 +755,8 @@
                 <span>🤝 قەرزەکان</span>
                 <span>›</span>
             </button>
-            <button class="menu-item" data-sec="morning_azkar" onclick="selectMenuSection('morning_azkar', this)">
-                <span>🌅 زکری بەیانیان</span>
-                <span>›</span>
-            </button>
-            <button class="menu-item" data-sec="evening_azkar" onclick="selectMenuSection('evening_azkar', this)">
-                <span>🌇 زکری ئێواران</span>
-                <span>›</span>
-            </button>
             <button class="menu-item" data-sec="tasks" onclick="selectMenuSection('tasks', this)">
-                <span>🔔 ئەرک و نۆتیفیکەیشنی لۆک سکرین</span>
+                <span>🔔 ئەرک و نۆتیفیکەیشن</span>
                 <span>›</span>
             </button>
             <button class="menu-item" data-sec="borsa" onclick="selectMenuSection('borsa', this)">
@@ -1023,10 +833,6 @@
                 <div class="date-pill" id="todayDate"></div>
                 <button class="icon-pill" id="openMenuTopBtn" title="بەشەکان">☰</button>
             </div>
-        </div>
-
-        <div class="zikr-banner" id="zikrBannerBtn">
-            <div class="zikr-text" id="zikrText">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
         </div>
 
         <div class="wallet-grid">
@@ -1134,52 +940,6 @@
             </div>
         </div>
 
-        <div id="sec-morning_azkar" class="section-panel">
-            <div class="card">
-                <div class="card-header">
-                    <span>🌅 زکری بەیانیان</span>
-                    <button type="button" class="btn-outline-mini" style="padding:6px 10px;" onclick="resetAzkarGroup('morning')">سفرکردنەوە ↺</button>
-                </div>
-                <div class="mishary-bar">
-                    <div>
-                        <div class="mishary-title">🎙️ دەنگی شێخ مشاری ڕاشد عەفاسی — زکری بەیانیان</div>
-                        <div class="mishary-sub" id="morningAudioStatus">ئامادە بۆ پەخشکردن</div>
-                    </div>
-                    <div style="display:flex; gap:6px;">
-                        <button type="button" class="btn-mini" id="morningPlayBtn" onclick="toggleMisharyRecitation('morning')">▶ پەخش</button>
-                        <button type="button" class="btn-outline-mini" onclick="stopMisharyRecitation()">⏹ ڕاگرتن</button>
-                    </div>
-                </div>
-                <div class="tx-sub" style="margin-bottom:10px;">
-                    کاتی سوننەت: دوای نوێژی بەیانی تا خۆرهەڵاتن. لەسەر هەر زیکرێک دابگرە تا تەسبیحی خۆی ژمارەکەی بژمێرێت.
-                </div>
-                <div id="morningAzkarList"></div>
-            </div>
-        </div>
-
-        <div id="sec-evening_azkar" class="section-panel">
-            <div class="card">
-                <div class="card-header">
-                    <span>🌇 زکری ئێواران</span>
-                    <button type="button" class="btn-outline-mini" style="padding:6px 10px;" onclick="resetAzkarGroup('evening')">سفرکردنەوە ↺</button>
-                </div>
-                <div class="mishary-bar">
-                    <div>
-                        <div class="mishary-title">🎙️ دەنگی شێخ مشاری ڕاشد عەفاسی — زکری ئێواران</div>
-                        <div class="mishary-sub" id="eveningAudioStatus">ئامادە بۆ پەخشکردن</div>
-                    </div>
-                    <div style="display:flex; gap:6px;">
-                        <button type="button" class="btn-mini" id="eveningPlayBtn" onclick="toggleMisharyRecitation('evening')">▶ پەخش</button>
-                        <button type="button" class="btn-outline-mini" onclick="stopMisharyRecitation()">⏹ ڕاگرتن</button>
-                    </div>
-                </div>
-                <div class="tx-sub" style="margin-bottom:10px;">
-                    کاتی سوننەت: دوای نوێژی عەسر تا خۆرئاوابوون. لەسەر هەر زیکرێک دابگرە تا تەسبیحی خۆی ژمارەکەی بژمێرێت.
-                </div>
-                <div id="eveningAzkarList"></div>
-            </div>
-        </div>
-
         <div id="sec-tasks" class="section-panel">
             <div class="card">
                 <div class="card-header">
@@ -1187,10 +947,12 @@
                     <button class="btn-mini" onclick="requestNotifPerm()">چالاککردن</button>
                 </div>
                 <div class="field">
-                    <label>وێنەی شتەکە (بە کامێرا بگرە)</label>
+                    <label>وێنەی شتەکە</label>
                     <input type="file" id="taskCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleTaskCameraCapture(event)">
+                    <input type="file" id="taskGalleryInput" accept="image/*" style="display:none;" onchange="handleTaskCameraCapture(event)">
                     <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                        <button type="button" class="btn-outline-mini" onclick="openTaskCamera()">📷 گرتنی وێنەی شتەکە</button>
+                        <button type="button" class="btn-outline-mini" id="btnTaskCamera" onclick="openTaskCamera()">📷 کامێرا</button>
+                        <button type="button" class="btn-outline-mini" id="btnTaskGallery" onclick="openTaskGallery()">🖼️ گەلەری</button>
                         <span class="tx-sub" id="taskPhotoStatus">هیچ وێنەیەک نەگیراوە</span>
                     </div>
                 </div>
@@ -1202,16 +964,16 @@
 
                 <div class="field">
                     <label>ناوی ئەرک (لە ژێر وێنەکەدا دەنووسرێت و دەردەکەوێت)</label>
-                    <input type="text" id="taskTitle" placeholder="ناوی ئەرک بنووسە...">
+                    <input type="text" id="taskTitle" placeholder="ناوی ئەرک بنووسە..." oninput="saveTaskDraftForm()">
                 </div>
                 <div class="row-2">
                     <div>
                         <label>بەروار</label>
-                        <input type="date" id="taskDate">
+                        <input type="date" id="taskDate" onchange="saveTaskDraftForm()">
                     </div>
                     <div>
                         <label>کات (بە دڵی خۆت)</label>
-                        <input type="time" id="taskTime">
+                        <input type="time" id="taskTime" onchange="saveTaskDraftForm()">
                     </div>
                 </div>
                 <button class="btn-save" onclick="addTask()">پاشەکەوتکردنی ئەرک و وێنە +</button>
@@ -1306,7 +1068,7 @@
 
                 <div class="setting-row">
                     <div>
-                        <div class="tx-name">نۆتیفیکەیشنی iOS و زیکری خشتەبەند</div>
+                        <div class="tx-name">نۆتیفیکەیشنی iOS بۆ ئەرکەکان</div>
                         <div class="tx-sub" id="notifPermDesc">پشکنین و داواکردنی ڕێگەپێدانی Allow</div>
                     </div>
                     <button type="button" class="btn-mini" onclick="requestNotifPerm()">چالاککردن</button>
@@ -1340,24 +1102,8 @@
 
     <script>
         const KEY = 'jzdanakam_v2026_firebase_cloud_v1';
-        const ZIKR_SOUND_FILE = 'mishary_zikr.caf';
-
-        const MISHARY_AUDIO_SOURCES = {
-            morning: [
-                './mishary_morning.mp3',
-                'mishary_morning.mp3',
-                './35766.mp3',
-                '35766.mp3',
-                'https://server8.mp3quran.net/afs/001.mp3'
-            ],
-            evening: [
-                './mishary_evening.mp3',
-                'mishary_evening.mp3',
-                './35766.mp3',
-                '35766.mp3',
-                'https://server8.mp3quran.net/afs/001.mp3'
-            ]
-        };
+        const DRAFT_PHOTO_KEY = 'jzdanakam_draft_task_photo_v1';
+        const DRAFT_FORM_KEY = 'jzdanakam_draft_task_form_v1';
 
         const firebaseConfig = {
             apiKey: "AIzaSyDDYYCVFtGqB6kRfH9z0XnStYsR4okc7uA",
@@ -1382,40 +1128,6 @@
             }
         } catch (e) {}
 
-        const BANNER_ZIKRS = [
-            'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
-            'سُبْحَانَ اللَّهِ الْعَظِيمِ',
-            'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ',
-            'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',
-            'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',
-            'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ'
-        ];
-
-        const MORNING_SUNNAH_ITEMS = [
-            { id: 'ms_1', arabicText: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', title: 'تەسبیح و ستایشی بەیانی', rule: 'سوننەتە ١٠٠ جار لە بەیانیاندا بخوێنرێت', target: 100 },
-            { id: 'ms_2', arabicText: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ', title: 'تەهلیلی بەیانی', rule: 'بە دەقی سوننەتی ١٠٠ جار لە بەیانیاندا', target: 100 },
-            { id: 'ms_3', arabicText: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ', title: 'سەڵاواتدان لەسەر پێغەمبەر ﷺ', rule: 'سوننەتە ١٠ جار یان زیاتر لە بەیانیاندا بخوێنرێت', target: 10 },
-            { id: 'ms_4', arabicText: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', title: 'داوای لێخۆشبوون و تەوبە', rule: 'زیکری کورتی ئیستیغفار بۆ بەیانیان', target: 10 },
-            { id: 'ms_5', arabicText: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', title: 'حەوقەلە (پشتبەستن بە هێزی خوا)', rule: 'زیکری کورتی سوننەتی', target: 10 },
-            { id: 'ms_6', arabicText: 'سُبْحَانَ اللَّهِ الْعَظِيمِ', title: 'تەسبیحی گەورەیی خوا', rule: 'زیکری کورتی سوننەتی', target: 10 },
-            { id: 'ms_7', arabicText: 'سوورەتی ئێخلاس و فەلەق و ناس', title: 'خوێندنی سوورەتە پارێزەرەکان', rule: 'سوننەتە ٣ جار لە بەیانیاندا بخوێنرێن', target: 3 },
-            { id: 'ms_8', arabicText: 'ئایەتولکورسی', title: 'خوێندنی ئایەتولکورسی', rule: 'سوننەتە ١ جار لە بەیانیاندا بخوێنرێت', target: 1 },
-            { id: 'ms_9', arabicText: 'زیکری دەستپێکی بەیانی (أصبحنا...)', title: 'زیکری هاتنە ناو بەیانی', rule: 'سوننەتە ١ جار بە دەقی بەیانی بخوێنرێت', target: 1 },
-            { id: 'ms_10', arabicText: 'سەیدولئیستیغفار', title: 'دوعای سەیدولئیستیغفار', rule: 'سوننەتە ١ جار لە بەیانیاندا بخوێنرێت', target: 1 }
-        ];
-
-        const EVENING_SUNNAH_ITEMS = [
-            { id: 'es_1', arabicText: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', title: 'تەسبیح و ستایشی ئێوارە', rule: 'سوننەتە ١٠٠ جار لە ئێواراندا بخوێنرێت', target: 100 },
-            { id: 'es_2', arabicText: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ', title: 'سەڵاواتدان لەسەر پێغەمبەر ﷺ', rule: 'سوننەتە ١٠ جار یان زیاتر لە ئێواراندا بخوێنرێت', target: 10 },
-            { id: 'es_3', arabicText: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', title: 'داوای لێخۆشبوون و تەوبە', rule: 'زیکری کورتی ئیستیغفار بۆ ئێواران', target: 10 },
-            { id: 'es_4', arabicText: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', title: 'حەوقەلە (پشتبەستن بە هێزی خوا)', rule: 'زیکری کورتی سوننەتی', target: 10 },
-            { id: 'es_5', arabicText: 'سُبْحَانَ اللَّهِ الْعَظِيمِ', title: 'تەسبیحی گەورەیی خوا', rule: 'زیکری کورتی سوننەتی', target: 10 },
-            { id: 'es_6', arabicText: 'سوورەتی ئێخلاس و فەلەق و ناس', title: 'خوێندنی سوورەتە پارێزەرەکان', rule: 'سوننەتە ٣ جار لە ئێواراندا بخوێنرێن', target: 3 },
-            { id: 'es_7', arabicText: 'ئایەتولکورسی', title: 'خوێندنی ئایەتولکورسی', rule: 'سوننەتە ١ جار لە ئێواراندا بخوێنرێت', target: 1 },
-            { id: 'es_8', arabicText: 'زیکری دەستپێکی ئێوارە (أمسينا...)', title: 'زیکری هاتنە ناو ئێوارە', rule: 'سوننەتە ١ جار بە دەقی ئێوارە بخوێنرێت', target: 1 },
-            { id: 'es_9', arabicText: 'سەیدولئیستیغفار', title: 'دوعای سەیدولئیستیغفار', rule: 'سوننەتە ١ جار لە ئێواراندا بخوێنرێت', target: 1 }
-        ];
-
         const DEFAULT_BORSA = [
             { symbol: 'XAU/USD', name: 'زێڕی جیهانی (ئۆنسە)', price: 2745.50 },
             { symbol: 'WTI OIL', name: 'نەوتی خاو', price: 71.40 },
@@ -1429,10 +1141,7 @@
             debtTxs: [],
             tasks: [],
             borsa: JSON.parse(JSON.stringify(DEFAULT_BORSA)),
-            azkarCounts: {},
             lightMode: false,
-            tasbih: 0,
-            tasbihPos: null,
             guestAllowed: false,
             hasSignedInBefore: false,
             savedEmail: '',
@@ -1443,29 +1152,72 @@
         let currentDebtType = 'debt_given';
         let activePayingDebtId = null;
         let activeSection = 'home';
-        let zikrIdx = 0;
         let lastDateISO = '';
-        let lastExternalSyncMs = 0;
         let sharedAudioCtx = null;
-        let misharyAudio = null;
-        let playingGroup = null;
         let draftTaskPhotoDataUrl = '';
+        let isCapturingPhoto = false;
 
-        function openTaskCamera() {
-            const inp = document.getElementById('taskCameraInput');
-            if (!inp) return;
-            inp.value = '';
-            inp.click();
+        function getCapCameraPlugin() {
+            return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Camera
+                ? window.Capacitor.Plugins.Camera
+                : null;
         }
 
-        function compressImageFileToDataUrl(file, maxSide = 720, quality = 0.72) {
+        function setCameraButtonsDisabled(disabled) {
+            const cBtn = document.getElementById('btnTaskCamera');
+            const gBtn = document.getElementById('btnTaskGallery');
+            if (cBtn) cBtn.disabled = disabled;
+            if (gBtn) gBtn.disabled = disabled;
+        }
+
+        function saveTaskDraftForm() {
+            try {
+                const payload = {
+                    title: document.getElementById('taskTitle')?.value || '',
+                    date: document.getElementById('taskDate')?.value || '',
+                    time: document.getElementById('taskTime')?.value || ''
+                };
+                localStorage.setItem(DRAFT_FORM_KEY, JSON.stringify(payload));
+            } catch (e) {}
+        }
+
+        function restoreTaskDraftForm() {
+            try {
+                const raw = localStorage.getItem(DRAFT_FORM_KEY);
+                if (!raw) return;
+                const d = JSON.parse(raw);
+                const tEl = document.getElementById('taskTitle');
+                const dEl = document.getElementById('taskDate');
+                const tmEl = document.getElementById('taskTime');
+                if (tEl && d.title && !tEl.value) tEl.value = d.title;
+                if (dEl && d.date && !dEl.value) dEl.value = d.date;
+                if (tmEl && d.time && !tmEl.value) tmEl.value = d.time;
+            } catch (e) {}
+        }
+
+        function renderDraftPhotoPreview(dataUrl) {
+            const box = document.getElementById('taskDraftPhotoBox');
+            const img = document.getElementById('taskDraftPhotoImg');
+            const statusEl = document.getElementById('taskPhotoStatus');
+            if (dataUrl) {
+                if (img) img.src = dataUrl;
+                if (box) box.style.display = 'block';
+                if (statusEl) statusEl.textContent = 'وێنەی شتەکە ئامادەیە ✓';
+            } else {
+                if (img) img.src = '';
+                if (box) box.style.display = 'none';
+                if (statusEl) statusEl.textContent = 'هیچ وێنەیەک نەگیراوە';
+            }
+        }
+
+        function compressImageSourceToDataUrl(src, maxSide = 480, quality = 0.55) {
             return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = ev => {
-                    const img = new Image();
-                    img.onload = () => {
-                        let w = img.width || maxSide;
-                        let h = img.height || maxSide;
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    try {
+                        let w = img.naturalWidth || img.width || maxSide;
+                        let h = img.naturalHeight || img.height || maxSide;
                         if (w > h && w > maxSide) {
                             h = Math.round((h * maxSide) / w);
                             w = maxSide;
@@ -1478,117 +1230,111 @@
                         canvas.height = Math.max(1, h);
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        resolve(canvas.toDataURL('image/jpeg', quality));
-                    };
-                    img.onerror = reject;
-                    img.src = String(ev.target.result || '');
+                        const result = canvas.toDataURL('image/jpeg', quality);
+                        resolve(result);
+                    } catch (err) {
+                        reject(err);
+                    }
                 };
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
+                img.onerror = err => reject(err);
+                img.src = src;
             });
+        }
+
+        async function captureWithNativeCamera(sourceType) {
+            const capCam = getCapCameraPlugin();
+            if (!capCam || typeof capCam.getPhoto !== 'function') return false;
+            if (isCapturingPhoto) return true;
+
+            isCapturingPhoto = true;
+            setCameraButtonsDisabled(true);
+            saveTaskDraftForm();
+            const statusEl = document.getElementById('taskPhotoStatus');
+            if (statusEl) statusEl.textContent = 'خەریکە کامێرا دەکرێتەوە...';
+
+            try {
+                const photo = await capCam.getPhoto({
+                    quality: 55,
+                    width: 640,
+                    height: 640,
+                    allowEditing: false,
+                    resultType: 'uri',
+                    source: sourceType
+                });
+                const uri = photo && (photo.webPath || photo.path || photo.base64String);
+                if (!uri) throw new Error('no_uri');
+
+                const src = photo.base64String
+                    ? `data:image/${photo.format || 'jpeg'};base64,${photo.base64String}`
+                    : (window.Capacitor && window.Capacitor.convertFileSrc && photo.path && !photo.webPath)
+                        ? window.Capacitor.convertFileSrc(photo.path)
+                        : uri;
+
+                draftTaskPhotoDataUrl = await compressImageSourceToDataUrl(src, 480, 0.55);
+                try { localStorage.setItem(DRAFT_PHOTO_KEY, draftTaskPhotoDataUrl); } catch (e) {}
+                renderDraftPhotoPreview(draftTaskPhotoDataUrl);
+                return true;
+            } catch (err) {
+                const msg = String(err && (err.message || err) || '').toLowerCase();
+                if (!msg.includes('cancel') && !msg.includes('dismiss')) {
+                    if (statusEl) statusEl.textContent = 'کێشەیەک لە کامێرا ڕوویدا؛ دووبارە هەوڵ بدە.';
+                } else if (statusEl && !draftTaskPhotoDataUrl) {
+                    statusEl.textContent = 'هیچ وێنەیەک نەگیراوە';
+                }
+                return true;
+            } finally {
+                isCapturingPhoto = false;
+                setCameraButtonsDisabled(false);
+            }
+        }
+
+        async function openTaskCamera() {
+            const handledByNative = await captureWithNativeCamera('CAMERA');
+            if (handledByNative) return;
+            saveTaskDraftForm();
+            const inp = document.getElementById('taskCameraInput');
+            if (!inp) return;
+            inp.value = '';
+            inp.click();
+        }
+
+        async function openTaskGallery() {
+            const handledByNative = await captureWithNativeCamera('PHOTOS');
+            if (handledByNative) return;
+            saveTaskDraftForm();
+            const inp = document.getElementById('taskGalleryInput');
+            if (!inp) return;
+            inp.value = '';
+            inp.click();
         }
 
         async function handleTaskCameraCapture(e) {
             const file = e && e.target && e.target.files && e.target.files[0];
             if (!file) return;
+            setCameraButtonsDisabled(true);
             const statusEl = document.getElementById('taskPhotoStatus');
             if (statusEl) statusEl.textContent = 'خەریکە وێنە ئامادە دەکرێت...';
+            const objectUrl = URL.createObjectURL(file);
             try {
-                draftTaskPhotoDataUrl = await compressImageFileToDataUrl(file, 720, 0.72);
-                const box = document.getElementById('taskDraftPhotoBox');
-                const img = document.getElementById('taskDraftPhotoImg');
-                if (img) img.src = draftTaskPhotoDataUrl;
-                if (box) box.style.display = 'block';
-                if (statusEl) statusEl.textContent = 'وێنەی شتەکە گیرا ✓';
+                draftTaskPhotoDataUrl = await compressImageSourceToDataUrl(objectUrl, 480, 0.55);
+                try { localStorage.setItem(DRAFT_PHOTO_KEY, draftTaskPhotoDataUrl); } catch (err) {}
+                renderDraftPhotoPreview(draftTaskPhotoDataUrl);
             } catch (err) {
-                if (statusEl) statusEl.textContent = 'هەڵە لە وەرگرتنی وێنە';
+                if (statusEl) statusEl.textContent = 'کامێرا میمۆری کەم بوو؛ لە گەلەری هەڵبژێرە یان دووبارە بکەرەوە';
+            } finally {
+                URL.revokeObjectURL(objectUrl);
+                setCameraButtonsDisabled(false);
             }
         }
 
         function clearTaskDraftPhoto() {
             draftTaskPhotoDataUrl = '';
-            const inp = document.getElementById('taskCameraInput');
-            const box = document.getElementById('taskDraftPhotoBox');
-            const img = document.getElementById('taskDraftPhotoImg');
-            const statusEl = document.getElementById('taskPhotoStatus');
-            if (inp) inp.value = '';
-            if (img) img.src = '';
-            if (box) box.style.display = 'none';
-            if (statusEl) statusEl.textContent = 'هیچ وێنەیەک نەگیراوە';
-        }
-
-        function updateMisharyUI(customStatus = null) {
-            const mBtn = document.getElementById('morningPlayBtn');
-            const eBtn = document.getElementById('eveningPlayBtn');
-            const mStatus = document.getElementById('morningAudioStatus');
-            const eStatus = document.getElementById('eveningAudioStatus');
-            if (mBtn) mBtn.textContent = playingGroup === 'morning' ? '⏸ وەستاندن' : '▶ پەخش';
-            if (eBtn) eBtn.textContent = playingGroup === 'evening' ? '⏸ وەستاندن' : '▶ پەخش';
-            const defaultMorning = playingGroup === 'morning' ? 'خەریکە بە دەنگی شێخ مشاری پەخش دەبێت...' : 'ئامادە بۆ پەخشکردن';
-            const defaultEvening = playingGroup === 'evening' ? 'خەریکە بە دەنگی شێخ مشاری پەخش دەبێت...' : 'ئامادە بۆ پەخشکردن';
-            if (mStatus) mStatus.textContent = (playingGroup === 'morning' && customStatus) ? customStatus : defaultMorning;
-            if (eStatus) eStatus.textContent = (playingGroup === 'evening' && customStatus) ? customStatus : defaultEvening;
-        }
-
-        function stopMisharyRecitation() {
-            if (misharyAudio) {
-                try {
-                    misharyAudio.pause();
-                    misharyAudio.currentTime = 0;
-                } catch (e) {}
-            }
-            playingGroup = null;
-            updateMisharyUI();
-        }
-
-        function playFromSourceList(group, sources, index = 0) {
-            if (index >= sources.length) {
-                playingGroup = null;
-                updateMisharyUI('پەخشکردن سەرکەوتوو نەبوو؛ ئینتەرنێت بپشکنە یان فایلەکە لە www دابنێ.');
-                return;
-            }
-            if (!misharyAudio) {
-                misharyAudio = new Audio();
-            }
-            misharyAudio.onerror = () => {
-                if (playingGroup === group) {
-                    playFromSourceList(group, sources, index + 1);
-                }
-            };
-            misharyAudio.onended = () => {
-                if (playingGroup === group) {
-                    playingGroup = null;
-                    updateMisharyUI();
-                }
-            };
-            try {
-                misharyAudio.src = sources[index];
-                misharyAudio.currentTime = 0;
-                const p = misharyAudio.play();
-                if (p && typeof p.catch === 'function') {
-                    p.catch(() => {
-                        if (playingGroup === group) {
-                            playFromSourceList(group, sources, index + 1);
-                        }
-                    });
-                }
-            } catch (e) {
-                playFromSourceList(group, sources, index + 1);
-            }
-        }
-
-        function toggleMisharyRecitation(group) {
-            const targetGroup = group === 'evening' ? 'evening' : 'morning';
-            if (playingGroup === targetGroup && misharyAudio && !misharyAudio.paused) {
-                misharyAudio.pause();
-                playingGroup = null;
-                updateMisharyUI();
-                return;
-            }
-            playingGroup = targetGroup;
-            updateMisharyUI();
-            const list = MISHARY_AUDIO_SOURCES[targetGroup] || [];
-            playFromSourceList(targetGroup, list, 0);
+            try { localStorage.removeItem(DRAFT_PHOTO_KEY); } catch (err) {}
+            const camInp = document.getElementById('taskCameraInput');
+            const galInp = document.getElementById('taskGalleryInput');
+            if (camInp) camInp.value = '';
+            if (galInp) galInp.value = '';
+            renderDraftPhotoPreview('');
         }
 
         function setAuthTab(mode) {
@@ -1652,7 +1398,6 @@
             persistStateRaw();
             syncAuthGate();
             promptFirstLaunchIOSNotif();
-            syncZikrExternalSchedules(true);
         }
 
         function openAuthGateFromMenu() {
@@ -1706,14 +1451,21 @@
         }
 
         function buildCloudPayload() {
+            const safeTasks = state.tasks.map(t => ({
+                id: t.id,
+                title: t.title,
+                photo: (t.photo && t.photo.length < 180000) ? t.photo : '',
+                date: t.date,
+                time: t.time,
+                done: Boolean(t.done),
+                notified: Boolean(t.notified)
+            }));
             return {
                 cashTxs: state.cashTxs,
                 debtTxs: state.debtTxs,
-                tasks: state.tasks,
+                tasks: safeTasks,
                 borsa: state.borsa,
-                azkarCounts: state.azkarCounts,
                 lightMode: Boolean(state.lightMode),
-                tasbih: parseAmt(state.tasbih),
                 updatedAt: new Date().toISOString()
             };
         }
@@ -1737,9 +1489,7 @@
                         debtTxs: Array.isArray(d.debtTxs) ? d.debtTxs : [],
                         tasks: Array.isArray(d.tasks) ? d.tasks : [],
                         borsa: Array.isArray(d.borsa) && d.borsa.length ? d.borsa : JSON.parse(JSON.stringify(DEFAULT_BORSA)),
-                        azkarCounts: d.azkarCounts && typeof d.azkarCounts === 'object' ? d.azkarCounts : {},
                         lightMode: Boolean(d.lightMode),
-                        tasbih: parseAmt(d.tasbih),
                         hasSignedInBefore: true,
                         savedEmail: (currentUser && currentUser.email) || state.savedEmail || ''
                     };
@@ -1760,7 +1510,6 @@
                 if (currentUser && currentUser.uid) {
                     await loadStateFromFirestore(currentUser.uid);
                     promptFirstLaunchIOSNotif();
-                    syncZikrExternalSchedules(true);
                 }
             });
         }
@@ -1790,7 +1539,7 @@
         function toEngDigits(s) {
             return String(s || '')
                 .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
-                .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+                .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶٧٨٩'.indexOf(d)));
         }
 
         function parseAmt(v) {
@@ -1817,28 +1566,6 @@
                 sharedAudioCtx.resume().catch(() => {});
             }
             return sharedAudioCtx;
-        }
-
-        function playSmoothTasbihTone(isReset = false) {
-            try {
-                const ctx = getAudioContext();
-                if (!ctx) return;
-                const now = ctx.currentTime;
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(isReset ? 523.25 : 659.25, now);
-                if (isReset) {
-                    osc.frequency.exponentialRampToValueAtTime(392.0, now + 0.14);
-                }
-                gain.gain.setValueAtTime(0.0001, now);
-                gain.gain.linearRampToValueAtTime(0.05, now + 0.015);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + (isReset ? 0.16 : 0.08));
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start(now);
-                osc.stop(now + (isReset ? 0.17 : 0.09));
-            } catch (e) {}
         }
 
         function playPleasantAlarmMelody() {
@@ -1893,28 +1620,6 @@
             scheduleNativeLocalNotif(title, body, delaySec, customId, soundFile);
         }
 
-        async function syncZikrExternalSchedules(force = false) {
-            const nowMs = Date.now();
-            if (!force && nowMs - lastExternalSyncMs < 4 * 60 * 1000) return;
-            const capNotif = getCapLocalNotif();
-            if (!capNotif || typeof capNotif.schedule !== 'function') return;
-            lastExternalSyncMs = nowMs;
-            try {
-                const batch = [];
-                for (let step = 1; step <= 24; step++) {
-                    const zikrLine = BANNER_ZIKRS[(zikrIdx + step - 1) % BANNER_ZIKRS.length];
-                    batch.push({
-                        id: 710000 + step,
-                        title: 'زیکر - Jzdanakam',
-                        body: zikrLine,
-                        sound: ZIKR_SOUND_FILE,
-                        schedule: { at: new Date(nowMs + step * 5 * 60 * 1000) }
-                    });
-                }
-                await capNotif.schedule({ notifications: batch });
-            } catch (e) {}
-        }
-
         async function requestNotifPerm() {
             state.notifPromptAsked = true;
             persistStateRaw();
@@ -1928,9 +1633,7 @@
                     }
                 } catch (e) {}
             }
-            await syncZikrExternalSchedules(true);
-            const activeZikr = BANNER_ZIKRS[zikrIdx % BANNER_ZIKRS.length];
-            sendNativeNotification('زیکر و نۆتیفیکەیشنی دەرەکی', activeZikr, 1, 709999, ZIKR_SOUND_FILE);
+            sendNativeNotification('نۆتیفیکەیشنی ئەرکەکان', 'نۆتیفیکەیشنی ئەرکەکان چالاک کرا ✓', 1, null, 'default');
         }
 
         function openMenuDrawer() {
@@ -1942,9 +1645,6 @@
         }
 
         function selectMenuSection(secName, btn) {
-            if (activeSection !== secName && (activeSection === 'morning_azkar' || activeSection === 'evening_azkar')) {
-                stopMisharyRecitation();
-            }
             activeSection = secName;
             document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
             const panel = document.getElementById('sec-' + secName);
@@ -1962,27 +1662,7 @@
                 clearInterval(catcherTimer);
                 catcherTimer = null;
             }
-            if (secName === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS, 'morning');
-            if (secName === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS, 'evening');
             if (secName === 'settings') updateSettingsLabels();
-        }
-
-        function nextZikr() {
-            zikrIdx = (zikrIdx + 1) % BANNER_ZIKRS.length;
-            const currentZikr = BANNER_ZIKRS[zikrIdx];
-            document.getElementById('zikrText').textContent = currentZikr;
-            playSmoothTasbihTone(false);
-            triggerHaptic(18);
-            scheduleNativeLocalNotif('زیکر - Jzdanakam', currentZikr, 1, 709998, ZIKR_SOUND_FILE);
-        }
-
-        function sendPeriodicZikrNative() {
-            const z = BANNER_ZIKRS[zikrIdx % BANNER_ZIKRS.length];
-            zikrIdx = (zikrIdx + 1) % BANNER_ZIKRS.length;
-            const zikrEl = document.getElementById('zikrText');
-            if (zikrEl) zikrEl.textContent = z;
-            sendNativeNotification('زیکری ٥ خولەک - Jzdanakam', z, 1, 709997, ZIKR_SOUND_FILE);
-            syncZikrExternalSchedules(true);
         }
 
         function persistStateRaw() {
@@ -1992,160 +1672,28 @@
             syncStateToFirestore();
         }
 
-        function incrementAzkarItem(id, target, group, e) {
-            if (e) e.stopPropagation();
-            if (!state.azkarCounts || typeof state.azkarCounts !== 'object') {
-                state.azkarCounts = {};
-            }
-            const nextVal = parseAmt(state.azkarCounts[id]) + 1;
-            state.azkarCounts[id] = nextVal;
-            playSmoothTasbihTone(false);
-            triggerHaptic(nextVal === target ? [25, 20, 25] : 16);
-            persistStateRaw();
-            if (activeSection === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS, 'morning');
-            if (activeSection === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS, 'evening');
-        }
-
-        function resetAzkarItem(id, e) {
-            if (e) e.stopPropagation();
-            if (!state.azkarCounts || typeof state.azkarCounts !== 'object') {
-                state.azkarCounts = {};
-            }
-            state.azkarCounts[id] = 0;
-            playSmoothTasbihTone(true);
-            triggerHaptic(15);
-            persistStateRaw();
-            if (activeSection === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS, 'morning');
-            if (activeSection === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS, 'evening');
-        }
-
-        function resetAzkarGroup(group) {
-            const arr = group === 'evening' ? EVENING_SUNNAH_ITEMS : MORNING_SUNNAH_ITEMS;
-            if (!state.azkarCounts || typeof state.azkarCounts !== 'object') {
-                state.azkarCounts = {};
-            }
-            for (const item of arr) {
-                state.azkarCounts[item.id] = 0;
-            }
-            playSmoothTasbihTone(true);
-            triggerHaptic([20, 20, 20]);
-            persistStateRaw();
-            if (group === 'evening') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS, 'evening');
-            else renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS, 'morning');
-        }
-
-        function renderAzkarList(containerId, items, group) {
-            const box = document.getElementById(containerId);
-            if (!box) return;
-            const counts = state.azkarCounts && typeof state.azkarCounts === 'object' ? state.azkarCounts : {};
-            box.innerHTML = items.map(item => {
-                const cur = parseAmt(counts[item.id]);
-                const done = cur >= item.target;
-                return `
-                    <div class="azkar-card-item ${done ? 'completed' : ''}" onclick="incrementAzkarItem('${item.id}', ${item.target}, '${group}', event)">
-                        <div class="azkar-arabic-text">${item.arabicText}</div>
-                        <div class="azkar-title-line">${item.title}</div>
-                        <div class="azkar-rule-note">${item.rule}</div>
-                        <div class="azkar-footer">
-                            <span class="azkar-counter-pill">${cur} / ${item.target} ${done ? '✓' : ''}</span>
-                            <div style="display:flex; gap:6px;">
-                                <button type="button" class="btn-outline-mini" onclick="event.stopPropagation(); toggleMisharyRecitation('${group}')">🎙️ مشاری</button>
-                                <button type="button" class="btn-outline-mini" onclick="resetAzkarItem('${item.id}', event)">↺</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            updateMisharyUI();
-        }
-
-        function applyTasbihPos() {
-            const orb = document.getElementById('floatingTasbih');
-            if (!orb || !state.tasbihPos) return;
-            const nl = Math.min(Math.max(8, window.innerWidth - orb.offsetWidth - 8), Math.max(8, Number(state.tasbihPos.left) || 14));
-            const nt = Math.min(Math.max(60, window.innerHeight - orb.offsetHeight - 80), Math.max(60, Number(state.tasbihPos.top) || 140));
-            orb.style.left = nl + 'px';
-            orb.style.top = nt + 'px';
-            orb.style.bottom = 'auto';
-        }
-
-        function updateTasbihDisplayOnly() {
-            const countEl = document.getElementById('tasbihCount');
-            if (countEl) countEl.textContent = state.tasbih || 0;
-            persistStateRaw();
-        }
-
-        (function initTasbih() {
-            const orb = document.getElementById('floatingTasbih');
-            const resetBtn = document.getElementById('ftResetBtn');
-            if (!orb) return;
-            let dragging = false, moved = false, sx = 0, sy = 0, origL = 0, origT = 0;
-
-            resetBtn.addEventListener('pointerdown', e => {
-                e.stopPropagation();
-                e.preventDefault();
-                state.tasbih = 0;
-                playSmoothTasbihTone(true);
-                triggerHaptic([20, 20, 20]);
-                updateTasbihDisplayOnly();
-            }, { passive: false });
-
-            orb.addEventListener('pointerdown', e => {
-                if (e.target === resetBtn) return;
-                orb.setPointerCapture(e.pointerId);
-                const r = orb.getBoundingClientRect();
-                dragging = true; moved = false;
-                sx = e.clientX; sy = e.clientY; origL = r.left; origT = r.top;
-            });
-
-            orb.addEventListener('pointermove', e => {
-                if (!dragging) return;
-                const dx = e.clientX - sx, dy = e.clientY - sy;
-                if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
-                if (!moved) return;
-                const nl = Math.min(Math.max(8, window.innerWidth - orb.offsetWidth - 8), Math.max(8, origL + dx));
-                const nt = Math.min(Math.max(60, window.innerHeight - orb.offsetHeight - 80), Math.max(60, origT + dy));
-                orb.style.left = nl + 'px'; orb.style.top = nt + 'px'; orb.style.bottom = 'auto';
-                state.tasbihPos = { left: nl, top: nt };
-            });
-
-            const done = () => {
-                if (!dragging) return;
-                dragging = false;
-                if (!moved) {
-                    state.tasbih = (state.tasbih || 0) + 1;
-                    playSmoothTasbihTone(false);
-                    triggerHaptic(18);
-                }
-                updateTasbihDisplayOnly();
-            };
-            orb.addEventListener('pointerup', done);
-            orb.addEventListener('pointercancel', done);
-        })();
-
         document.getElementById('openMenuTopBtn').addEventListener('pointerdown', e => {
             e.preventDefault();
             openMenuDrawer();
         }, { passive: false });
 
-        document.getElementById('zikrBannerBtn').addEventListener('pointerdown', e => {
-            e.preventDefault();
-            nextZikr();
-        }, { passive: false });
-
         function onScreenWakeOrReturn() {
             syncDailyDate(false);
-            syncZikrExternalSchedules(false);
-            const currentZikr = BANNER_ZIKRS[zikrIdx % BANNER_ZIKRS.length];
-            const zikrEl = document.getElementById('zikrText');
-            if (zikrEl) zikrEl.textContent = currentZikr;
+            restoreTaskDraftForm();
+            try {
+                const savedDraft = localStorage.getItem(DRAFT_PHOTO_KEY);
+                if (savedDraft && !draftTaskPhotoDataUrl) {
+                    draftTaskPhotoDataUrl = savedDraft;
+                    renderDraftPhotoPreview(draftTaskPhotoDataUrl);
+                }
+            } catch (e) {}
         }
 
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) {
                 onScreenWakeOrReturn();
             } else {
-                stopMisharyRecitation();
+                saveTaskDraftForm();
             }
         });
 
@@ -2183,15 +1731,18 @@
                         cashTxs: Array.isArray(parsed.cashTxs) ? parsed.cashTxs : [],
                         debtTxs: Array.isArray(parsed.debtTxs) ? parsed.debtTxs : [],
                         tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
-                        borsa: Array.isArray(parsed.borsa) && parsed.borsa.length ? parsed.borsa : JSON.parse(JSON.stringify(DEFAULT_BORSA)),
-                        azkarCounts: parsed.azkarCounts && typeof parsed.azkarCounts === 'object' ? parsed.azkarCounts : {}
+                        borsa: Array.isArray(parsed.borsa) && parsed.borsa.length ? parsed.borsa : JSON.parse(JSON.stringify(DEFAULT_BORSA))
                     };
+                }
+                const savedDraft = localStorage.getItem(DRAFT_PHOTO_KEY);
+                if (savedDraft) {
+                    draftTaskPhotoDataUrl = savedDraft;
                 }
             } catch (e) {}
             document.body.classList.toggle('light-mode', Boolean(state.lightMode));
-            document.getElementById('zikrText').textContent = BANNER_ZIKRS[zikrIdx % BANNER_ZIKRS.length];
-            applyTasbihPos();
+            renderDraftPhotoPreview(draftTaskPhotoDataUrl);
             syncDailyDate(true);
+            restoreTaskDraftForm();
             syncAuthGate();
             render();
         }
@@ -2366,13 +1917,13 @@
             };
             state.tasks.unshift(newTask);
             document.getElementById('taskTitle').value = '';
+            try { localStorage.removeItem(DRAFT_FORM_KEY); } catch (e) {}
             clearTaskDraftPhoto();
             save();
 
             const targetMs = new Date(`${date}T${time}:00`).getTime();
             const diffSec = Math.max(1, Math.floor((targetMs - Date.now()) / 1000));
             sendNativeNotification('ئەرک - ' + finalTitle, `${date} لە کات ${time}`, diffSec, null, 'default');
-            syncZikrExternalSchedules(true);
         }
 
         function toggleTask(id) {
@@ -2456,9 +2007,7 @@
                     paidNote: String(d.paidNote || '')
                 })),
                 tasks: state.tasks,
-                borsa: state.borsa,
-                azkarCounts: state.azkarCounts,
-                tasbih: parseAmt(state.tasbih)
+                borsa: state.borsa
             };
             return JSON.stringify(cleanBackup, null, 2);
         }
@@ -2553,67 +2102,6 @@
                     }
                 }
 
-                if (!restoredCash.length && !restoredDebts.length && Array.isArray(parsed.transactions)) {
-                    for (let i = 0; i < parsed.transactions.length; i++) {
-                        const x = parsed.transactions[i];
-                        if (!x) continue;
-                        const isDebt = x.type === 'debt_given' || x.type === 'debt_taken' || x.kind === 'debt';
-                        if (isDebt) {
-                            restoredDebts.push({
-                                id: String(x.id || 'rdebt_' + Date.now() + '_' + i),
-                                kind: 'debt',
-                                type: x.type === 'debt_taken' ? 'debt_taken' : 'debt_given',
-                                amount: parseAmt(x.amount),
-                                currency: x.currency === 'USD' ? 'USD' : 'IQD',
-                                title: String(x.title || ''),
-                                date: String(x.date || getLocalISO()),
-                                settled: Boolean(x.settled),
-                                paidNote: String(x.note || x.paidNote || '')
-                            });
-                        } else {
-                            restoredCash.push({
-                                id: String(x.id || 'rcash_' + Date.now() + '_' + i),
-                                kind: 'cash',
-                                type: x.type === 'income' ? 'income' : 'expense',
-                                amount: parseAmt(x.amount),
-                                currency: x.currency === 'USD' ? 'USD' : 'IQD',
-                                title: x.note ? `${x.title || ''} (${x.note})` : String(x.title || ''),
-                                date: String(x.date || getLocalISO())
-                            });
-                        }
-                    }
-                }
-
-                if (!restoredCash.length && !restoredDebts.length && Array.isArray(parsed.txs)) {
-                    for (let i = 0; i < parsed.txs.length; i++) {
-                        const x = parsed.txs[i];
-                        if (!x) continue;
-                        if (x.kind === 'debt' || x.type === 'debt_given' || x.type === 'debt_taken') {
-                            restoredDebts.push({
-                                id: String(x.id || 'rdebt_' + Date.now() + '_' + i),
-                                kind: 'debt',
-                                type: x.type === 'debt_taken' ? 'debt_taken' : 'debt_given',
-                                amount: parseAmt(x.amount),
-                                currency: x.currency === 'USD' ? 'USD' : 'IQD',
-                                title: String(x.title || ''),
-                                date: String(x.date || getLocalISO()),
-                                settled: Boolean(x.settled),
-                                paidNote: String(x.paidNote || '')
-                            });
-                        } else {
-                            restoredCash.push({
-                                id: String(x.id || 'rcash_' + Date.now() + '_' + i),
-                                kind: 'cash',
-                                type: x.type === 'income' ? 'income' : 'expense',
-                                amount: parseAmt(x.amount),
-                                currency: x.currency === 'USD' ? 'USD' : 'IQD',
-                                title: String(x.title || ''),
-                                date: String(x.date || getLocalISO())
-                            });
-                        }
-                    }
-                }
-
                 if (Array.isArray(parsed.tasks) && parsed.tasks.length) {
                     for (let i = 0; i < parsed.tasks.length; i++) {
                         const tk = parsed.tasks[i];
@@ -2627,28 +2115,12 @@
                             notified: Boolean(tk.notified)
                         });
                     }
-                } else if (Array.isArray(parsed.dailyTasks) && parsed.dailyTasks.length) {
-                    for (let i = 0; i < parsed.dailyTasks.length; i++) {
-                        const tk = parsed.dailyTasks[i];
-                        restoredTasks.push({
-                            id: String(tk.id || 'rtk_' + Date.now() + '_' + i),
-                            title: String(tk.title || ''),
-                            photo: String(tk.photo || ''),
-                            date: String(tk.date || getLocalISO()),
-                            time: String(tk.time || '09:30'),
-                            done: Boolean(tk.done),
-                            notified: Boolean(tk.done)
-                        });
-                    }
                 }
 
                 state.cashTxs = restoredCash;
                 state.debtTxs = restoredDebts;
                 if (restoredTasks.length) state.tasks = restoredTasks;
                 if (Array.isArray(parsed.borsa) && parsed.borsa.length) state.borsa = parsed.borsa;
-                if (parsed.azkarCounts && typeof parsed.azkarCounts === 'object') state.azkarCounts = parsed.azkarCounts;
-                if (parsed.tasbihCount !== undefined) state.tasbih = parseAmt(parsed.tasbihCount);
-                else if (parsed.tasbih !== undefined) state.tasbih = parseAmt(parsed.tasbih);
 
                 save();
                 closeRestoreModal();
@@ -2753,10 +2225,7 @@
         }
 
         function render() {
-            document.getElementById('tasbihCount').textContent = state.tasbih || 0;
             updateSettingsLabels();
-            if (activeSection === 'morning_azkar') renderAzkarList('morningAzkarList', MORNING_SUNNAH_ITEMS, 'morning');
-            if (activeSection === 'evening_azkar') renderAzkarList('eveningAzkarList', EVENING_SUNNAH_ITEMS, 'evening');
 
             let iqd = 0, usd = 0, gIQD = 0, gUSD = 0, tIQD = 0, tUSD = 0;
 
@@ -2880,9 +2349,7 @@
         if (state.hasSignedInBefore || state.guestAllowed) {
             promptFirstLaunchIOSNotif();
         }
-        syncZikrExternalSchedules(true);
         setInterval(() => syncDailyDate(false), 60000);
-        setInterval(sendPeriodicZikrNative, 5 * 60 * 1000);
         setInterval(() => {
             if (!state.tasks.length) return;
             const now = new Date();
